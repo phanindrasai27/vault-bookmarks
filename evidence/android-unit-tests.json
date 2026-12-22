@@ -1,0 +1,10 @@
+{
+  "command": "./gradlew testDebugUnitTest assembleDebug",
+  "java_version": 17,
+  "compile_sdk": 35,
+  "test_suites": 13,
+  "tests": 84,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}
