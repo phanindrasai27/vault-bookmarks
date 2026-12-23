@@ -183,14 +183,18 @@ class ClassifierTest {
         for (attempt in 1..(ClassifyQueue.MAX_ATTEMPTS + 1)) {
             now += 1_000_000L
             queue.retryLater("b1", now, "still weak")
-            queue.entry("b1")?.let { seen.add(it.nextAttemptAt - now) }
+            queue.entry("b1")?.takeIf { !it.givenUp }?.let { seen.add(it.nextAttemptAt - now) }
         }
         assertEquals(ClassifyQueue.MAX_ATTEMPTS, seen.size)
         assertEquals(ClassifyQueue.backoffMillis(1), seen.first())
         assertEquals(ClassifyQueue.backoffMillis(ClassifyQueue.MAX_ATTEMPTS), seen.last())
         assertTrue(seen.last() > seen.first())
-        // Past the cap the app stops asking: the item keeps its guess and stops costing battery.
-        assertNull(queue.entry("b1"))
+        // Past the cap the app stops asking: the item keeps its guess and stops costing battery. The
+        // entry stays behind as a marker, because an absent entry reads as "never attempted" and the
+        // next drain would queue the row again with a fresh count.
+        val spent = queue.entry("b1")
+        assertTrue(spent!!.givenUp)
+        assertTrue(queue.due(now + 100_000_000L).none { it.id == "b1" })
     }
 
     @Test

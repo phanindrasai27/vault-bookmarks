@@ -115,7 +115,7 @@ The GitHub token and the Groq key are encrypted with a key held by the Android k
 
 ## What it does not do
 
-- **A shared file stays on the phone.** It is copied into the app's storage and never reaches the repository, so the note does not link it. The note's own text says it is a file and not a page, that the file is kept on the phone and not in the vault, that the note points at nothing you can open from here, and that uninstalling the app loses the file.
+- **A shared file stays on the phone.** It is copied into the app's storage and never reaches the repository, so the note does not link it and uninstalling the app loses it. Any capture that carries a file gets a `## Files` section in its note naming each file and saying it is kept on the phone and not in the vault, written whatever else the capture carries: a browser share can bring a link and a file together, and the note would otherwise say nothing about the file. When the capture is nothing but a file, the note's own text says it is a file and not a page, and that the note points at nothing you can open from here.
 - Instagram captions and YouTube transcripts.
 - The HTML reader is a heuristic, not a readability engine. Pages that need JavaScript, or that put the text behind a login, give little or nothing, and the note says so.
 - Search matches words. A question phrased in your own words scores worse than one phrased in the page's. Neither search is semantic.

@@ -47,7 +47,9 @@ class VaultSync(
             // Tags he set are his; everything else goes through the three tiers, now that the text is in hand.
             classifier.one(done)
         }
-        for (bookmark in enriched) store.upsert(bookmark)
+        // Topics only, onto the row as it is now: a sync that finishes while the classifier thinks
+        // must not undo a push, and a drain must not undo a sync.
+        for (bookmark in enriched) store.updateTopics(bookmark.id, bookmark.topics)
 
         // Only a capture with a link can be a duplicate. Links.canonicalKey("") is the empty string, so
         // leaving blank links in here made every text-only capture share one key: the first note pushed
@@ -138,9 +140,9 @@ class VaultSync(
                     api.put(path, next, NoteBuilder.highlightMessage(path), file.sha)
                     written += 1
                 }
-                store.upsert(bookmark.copy(highlightSynced = true, error = null))
+                store.markHighlightSynced(bookmark.id, bookmark.highlight)
             } catch (e: Exception) {
-                store.upsert(bookmark.copy(error = e.message ?: "Could not add the highlight to $path"))
+                store.setError(bookmark.id, e.message ?: "Could not add the highlight to $path")
             }
         }
         return written
@@ -155,7 +157,7 @@ class VaultSync(
         val missing = store.all().filter { it.text.isNullOrBlank() && it.platform != "instagram" }
         for (bookmark in missing) {
             val done = enricher.enrich(bookmark.copy(enriched = false))
-            if (!done.text.isNullOrBlank() || done.fetchError == null) store.upsert(done)
+            if (!done.text.isNullOrBlank() || done.fetchError == null) store.applyEnrichment(bookmark.id, done)
         }
     }
 
