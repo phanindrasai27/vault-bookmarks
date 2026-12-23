@@ -18,6 +18,7 @@ import dev.vaultbookmarks.app.ui.AskScreen
 import dev.vaultbookmarks.app.ui.BookmarksTheme
 import dev.vaultbookmarks.app.ui.LibraryScreen
 import dev.vaultbookmarks.app.ui.SettingsScreen
+import dev.vaultbookmarks.app.ui.Today
 import dev.vaultbookmarks.app.ui.TodayScreen
 import dev.vaultbookmarks.app.ui.TopicsScreen
 import org.junit.Assert.assertEquals
@@ -33,6 +34,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.io.FileOutputStream
+import java.time.LocalDate
 
 /**
  * Renders the app's own screens on the JVM and writes them to PNGs.
@@ -49,6 +51,16 @@ class ScreenshotTest {
 
     private val width = 1080
     private val height = 2340
+
+    /**
+     * The day every render is taken on.
+     *
+     * The Today screen prints the date and picks its card by epoch day, so a render taken from the wall
+     * clock is a different picture tomorrow: the test would fail at midnight for a reason nobody caused,
+     * and the committed image would stop matching for the same reason. Pinning the day keeps the render
+     * true on any date.
+     */
+    private val pinnedDay: LocalDate = LocalDate.of(2026, 12, 24)
 
     @Before
     fun seed() {
@@ -169,8 +181,17 @@ class ScreenshotTest {
 
     @Test
     fun today() {
+        // The card rotates with the epoch day, so the test names the save it expects rather than
+        // letting the data source decide which one the image is of. If the seed data or the rotation
+        // changes, this fails here instead of writing a picture that quietly differs from the one in
+        // docs/screens.
+        assertEquals(
+            "the pinned day no longer picks the save 01-today was taken from",
+            "Why full-text search still beats embeddings for small corpora",
+            Today.pick(Graph.store.items.value, pinnedDay.toEpochDay())?.title,
+        )
         render("01-today") {
-            TodayScreen(onOpen = {}, onAdd = {}, onSearch = {})
+            TodayScreen(onOpen = {}, onAdd = {}, onSearch = {}, day = pinnedDay)
         }
     }
 
