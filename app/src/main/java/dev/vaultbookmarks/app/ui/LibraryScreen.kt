@@ -39,7 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.vaultbookmarks.app.Graph
-import dev.vaultbookmarks.app.capture.ClassifyWork
+import dev.vaultbookmarks.app.classify.ClassifyWork
 import dev.vaultbookmarks.app.capture.Links
 import dev.vaultbookmarks.app.data.Bookmark
 import dev.vaultbookmarks.app.search.CategorizationQueue
@@ -191,7 +191,7 @@ fun LibraryScreen(waiting: Int, topic: String?, onTopicChange: (String?) -> Unit
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 2.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            items(periods(), key = { it.first.name }) { (name, value) ->
+            items(periods(), key = { it.second.name }) { (name, value) ->
                 FilterChip(
                     selected = period == value,
                     onClick = { period = value },
