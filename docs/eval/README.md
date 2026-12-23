@@ -33,6 +33,7 @@ measurements starts here, not there.
 | `ceiling-run.md`, `matched-comparison.md`, `paraphrase-and-arms.md`, `reader-battery.md` | the run records, including the ones a later run superseded and the corrections that superseded them |
 | `runs/falsifier-no-answer-removed.md`, `runs/falsifier-elliptical-per-item.json`, `runs/falsifier-anchor-per-item.json` | the falsifier's record: the run summary with its gate tables, and the two per-item logs that hold the row behind every rate, with the paragraph hash, context start, span offsets, span score and null score |
 | `runs/oracle-masked.txt`, `runs/oracle-unmasked.txt` | the two oracle runs' full output, whose counter lines carry the span-position figure: 70 of 80 reader calls outside the context unmasked, 0 of 80 masked, with identical decision counts |
+| `noanswer-out/distilbert-fixed/` | the third reader's anchor and elliptical runs in one process: `dump_distilbert.py` on the Xenova distilbert community export, model sha256 `22f2b002`, 67,004,982 bytes, export revision `2887f9bb`; the run summary and both per-item logs, the anchor being the ceiling that row gets in section 9 |
 | `runs/open-defect-cross-model-rows.md` | the record of a disagreement between a second model export's counts and this one's, resolved as two quantisations rather than a decoder defect |
 
 ## What they need
