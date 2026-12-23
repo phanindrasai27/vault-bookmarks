@@ -421,7 +421,7 @@ head trained with a null stays unconfident where the null would have won is ther
 untested by this run.
 
 **What the run shows, on this report's own files.** Removing the no-answer path does not turn the reader into
-a reader. With the comparison deleted, the 26.9 MB reader returns the answering phrase 2 times in 39, interval
+a reader. With the comparison deleted, the 26.6 MB reader returns the answering phrase 2 times in 39, interval
 1.4 to 16.9, and lands inside the sentence that carries it 16 times in 39, interval 27.1 to 56.6, both Wilson
 at 95%. Against the same reader on ordinary questions in the same condition, 11 of 30 at the phrase and 27 of
 30 at the sentence, both counted by character range, it recovers 14.0% of the distance to the ceiling on the
@@ -688,6 +688,19 @@ ceiling arm, which asks a large hosted model the same questions and needs a key 
 of theirs is committed, so this report claims no ceiling, and `ceiling-run.md` records why the one run it
 does record is not a result. The oracle control was written after a review pointed out that an earlier
 draft cited numbers no script produced.
+
+**The reader, and what it took to check it.** The reader is `mobilebert-qa-int8.onnx`, 26.6 MB, sha256
+`86bbda1ada9f0f1cb78348ad65aeaf988436de19239f4b99bd90b258913f49ba`. It is not in this repository because of
+its size, and it was **rebuilt rather than restored**: the export recipe in `docs/eval/README.md` builds it from
+`csarron/mobilebert-uncased-squad-v2` at revision `6d49c30d06c6042041039f6fe076b011f0c2053c`, `torch.onnx` at
+opset 14 and then onnxruntime dynamic quantisation to QInt8, with the tokenizer from the same revision.
+Rebuilding with the current toolchain produces a 30.5 MB file rather than the 26.6 MB one the runs used, so the
+recipe reproduces the model's behaviour and not its bytes - which is why the comparison against the published
+26.6 MB export is a reproduction rather than a coincidence of sizes. Gate 2 in
+`docs/eval/runs/falsifier-no-answer-removed.md` is the check on that: the published counts for arms a, b and c
+come back as 12/40 and 3/40, 5/40 and 0/40, 5/40 and 2/40. The item set is untouched by any of this in either
+direction, because the forty elliptical questions are `paraphrase.json` and the battery is `battery.json`, both
+committed and read by the scripts rather than produced by the export.
 
 The no-answer-removed run is in the tree as `noanswer.py`, with its run records and per-item logs under
 `docs/eval/noanswer-out/`, and the per-item answers for the arms and oracle runs under `docs/eval/answers/`,
