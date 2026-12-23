@@ -37,6 +37,16 @@ the dependence rather than the estimate. The rest of the report is the
 evidence for that, the pilot battery that produced it, and one methodological correction to a published
 number, Ushno's 41.4%.
 
+The metric cannot see the thing the class was built to test. Coverage is computed over the passages
+a card shows; the class is defined by zero content-word overlap with a single answering sentence,
+and a passage can carry the question's words without containing that sentence. So the elliptical
+class scores a median 0.67, the same as questions written from the fact alone, and twenty of thirty-
+eight items sit at or above the in-corpus minimum. A gate on passage coverage is not measuring the
+property that makes these questions hard. That no single sufficiency signal suffices is itself now a
+general finding: Chen et al. (2026) report the same collapse across six datasets and combine three
+signals, which makes what follows a calibration point for one fixed threshold rather than a verdict
+on coverage as such.
+
 ## 1. Why the cheap gate is worth measuring
 
 A local assistant over a folder of documents fails in two ways: it answers what the documents cannot
@@ -286,6 +296,30 @@ the answering sentence, not find that the page says it.
 
 ## 6. What the reader result means
 
+Two things in this section are a replication rather than a result. That a reader collapses when the
+question shares no words with the answering sentence, with the paragraph in hand, has been measured
+at scale and more than once. Sugawara et al. (2018) split twelve reading-comprehension sets on
+whether the gold answer sits in the sentence most lexically similar to the question; on SQuAD the
+questions where it does not score 66.4 F1 against 80.6 for the rest, and their combined hard subset
+scores 45.2. Gan and Ng (2019) show that paraphrasing the question, with the context unchanged and
+the meaning preserved, costs a SQuAD-trained BERT 3.2 F1. Dasigi et al. (2019) report 70.5 F1
+against an estimated human 93.4 on questions that require coreference, with the gold paragraph
+given. Asai and Choi (2021) locate the cost in the answerability decision rather than in the span:
+given a gold paragraph and told whether to abstain, their models beat a single annotator, and
+predicting answerability itself remains the headroom. What this section adds to that literature is
+an operating point, not a mechanism. The instrument is a 26.6 MB int8 reader; the class was built to
+share no content word with its gold sentence, which is a stronger manipulation than the hard splits
+above; and the paragraph was handed over rather than retrieved. Under those conditions the reader
+returns the answering sentence twice in forty and abstains thirty-five times. The direction is what
+the work above predicts. Whether the abstention is the no-answer head or the span head has since
+been settled by removing the comparison and re-running the same paragraphs (6.1): the forced span is
+right twice in thirty-nine, and on thirty-two of the thirty-seven misses it scores below the null
+the same model gave with the head on. At this size the refusal and the missing span are one failure
+rather than one binding the other, which is a weaker result than the falsifier was designed to find
+and a more useful one. What remains unmeasured is not that small readers abstain when the context is
+sufficient, which Joren et al. (2024) report for lower-performing models, but that they abstain on a
+class defined by zero content-word overlap with the gold sentence.
+
 The arms are the phone-sized alternative: a 26.6 MB int8 MobileBERT SQuAD 2.0 reader, and a static
 embedding pass that costs 1.3 ms a query. Both were measured on one desktop core. Nothing in this report
 is a phone measurement, and the app that ships does not run either of them on the answer path: it sends
@@ -395,13 +429,16 @@ as a claim about refusal. On extraction it does not hold, and a product that wan
 the decision should prefer the cheaper arm.
 
 **How this compares to the published work.** Asai and Choi's oracle protocol hands a reader the gold
-paragraph, and then the gold paragraph with the answer type named, as a way of separating what the reader
-cannot find from what it will not commit to; Sugawara's split separates questions a baseline can answer from
-superficial cues, the first few tokens of the question or the entity type of the answer, from questions that
-need the passage read. This run is the smallest-scale version of both probes: one
-reader of 26.6 MB, forty questions, three pages, one corpus owner. It is a calibration point at that scale and
-nothing more. The published figures from both papers come from different corpora, different readers and orders
-of magnitude more items, and nothing here should be read as confirming or disputing them.
+paragraph, and then the gold paragraph with the answer type named, as a way of separating what the
+reader cannot find from what it will not commit to; Sugawara's split uses two heuristics, one that
+truncates the question to its first few tokens and one that asks whether the gold answer appears in
+the context sentence most lexically similar to the question, and the hard subset is the conjunction
+of the two; the second is the one that bears on this class, because it is the split on whether the
+answering sentence shares the question's words. This run is the smallest-scale version of both
+probes: one reader of 26.6 MB, forty questions, three pages, one corpus owner. It is a calibration
+point at that scale and nothing more. The published figures from both papers come from different
+corpora, different readers and orders of magnitude more items, and nothing here should be read as
+confirming or disputing them.
 
 **What is not run.** The blind judge, twenty items per condition, asked whether the span answers the question
 and whether it restates the question, needs a hosted model call and was not run; it is named here rather than
@@ -419,6 +456,80 @@ reproduce item for item. The model is not in the repository because of its size,
 the paragraph hash, the context start, the span offsets, the span text, the span score, the null score and
 both metrics, which is what lets someone check every rate in
 `docs/eval/runs/falsifier-no-answer-removed.md` by counting fields rather than re-running.
+
+## Related work
+
+Five literatures touch this report, and it belongs to none of them cleanly.
+
+**Question form and lexical overlap.** Sugawara et al. (2018) established that one of the most
+predictive properties of a reading-comprehension question is whether its answer sits in the sentence
+most lexically similar to it: on SQuAD, questions where it does not score 66.4 F1 against 80.6 for
+the rest, and their combined hard subset, 15.7% of the set, scores 45.2 across twelve datasets.
+Shinoda et al. (2021) make the same quantity continuous as question-context lexical overlap and show
+that BERT's exact match falls as overlap drops, with overlap at or below 0.3 as the hard bin; they
+also show that question-generation augmentation improves the easy bin and degrades the hard one,
+because the generators are themselves biased toward copying context words. NoLiMa (Modarressi et
+al., 2025) turns the property into a benchmark: needle and question share almost no vocabulary, and
+eleven of thirteen long-context models fall below half their short-context baseline at 32K tokens.
+This report differs in object rather than in phenomenon. Those works measure how accuracy varies
+with overlap across a dataset. The class here is constructed to share no content word with its
+answering sentence, and it is used to test a refusal rule rather than a reader.
+
+**Paraphrase and adversarial question writing.** Gan and Ng (2019) paraphrase SQuAD questions and
+show that a model above human performance loses 3.2 F1 on 1,062 semantically equivalent paraphrases
+with the context unchanged, and considerably more on 56 adversarial ones. Bartolo et al. (2020)
+collect 36,000 questions adversarially against models in the loop; a RoBERTa trained on them still
+reaches only 39.9 F1 on questions it cannot answer when trained on SQuAD. Both establish that a
+reader's success depends on the question's wording. That dependence is the premise this report
+measures a gate against, rather than a reader.
+
+**Coreference, ellipsis and underspecification.** Quoref (Dasigi et al., 2019) is the cleanest
+demonstration that the failure survives a correct passage: 24,000 coreference questions with surface
+cues suppressed by a model-in-the-loop adversary, the gold paragraph given, and a best model score
+of 70.5 F1 against an estimated human 93.4. Wu et al. (2021) then show that success on Quoref does
+not reflect coreference ability at all, and that a set built to reflect the natural distribution
+remains hard. Abg-CoQA (Guo et al., 2021) does the same for conversation, with 994 ambiguous turns
+among 8,615, of which 49% are coreference; the best system detects ambiguity at 23.6 F1 and answers
+after clarification at 40.1 against a human 75.2. CREAD (Tseng et al., 2021) treats coreference and
+query rewriting jointly, and Hardt (2023) builds matched ellipsis and non-ellipsis pairs and finds
+models fail on all but the simplest structures. The counterweight is Aralikatte et al. (2019):
+reframed as extractive QA, ellipsis resolution improves from 70.00 to 86.01 F1 on sluice ellipsis
+and from 72.89 to 78.66 on verb phrase ellipsis. A reader trained for the form does well, which
+locates the failure in the training distribution rather than in the architecture. AmbigQA (Min et
+al., 2020) and SituatedQA (Zhang and Choi, 2021) cover the adjacent case, where the question is
+underspecified rather than elliptical.
+
+**Answerability and abstention.** Asai and Choi (2021) is the closest antecedent to section 6: with
+a gold paragraph and the answer type supplied, their models beat a single annotator, so the
+remaining cost is the decision whether to answer at all. Sulem et al. (2021) show a SQuAD 2.0 model
+failing out of domain even on unanswerable questions with no same-type entity present. Joren et al.
+(2024) give the small-model result directly: lower-performing models "hallucinate or abstain often,
+even with sufficient context". Sinha and McDonald (2026) separate the answering decision from
+extraction quality and show the two move independently. Reyes-Montesinos et al. (2025) show that the
+ability to decide answerability always costs answer-finding, which is the trade-off a gate is trying
+to buy. The contrast with section 6.1 is worth naming: for large models Sinha and McDonald find the
+answering decision and extraction quality moving independently, while at 26.6 MB they collapse into
+one failure, which is a fact about size rather than about the task.
+
+**Sufficiency signals and the coverage gate.** Chen et al. (2026) name the construction defect this
+report worries about: removing evidence, or pairing evidence with an unrelated question, can reveal
+the label through lexical overlap or evidence position, and they control it with paired
+substitution, deletion and question-swap edits. They conclude that no single signal suffices and
+combine three, one of which is whether every part of the question is covered. Abdumalikov et al.
+(2024) show answerability detectors collapsing from 98% to 1% on irrelevant excerpts with high
+semantic overlap. Zhong et al. (2025) reach a similar conclusion to this report's headline on the
+full SQuAD 2.0 validation set, with a learned calibration rather than a fixed threshold. The object
+here is narrower than any of them: a fixed lexical coverage threshold, computed over the passages a
+tool actually shows, on a small local corpus.
+
+**Retrieval succeeding while answering fails.** The gap is named in the multi-hop literature. Mo et
+al. (2026) find that 27.3% of reasoning hops on MuSiQue retrieve the gold passage but fail to
+extract the fact the step needs, and that retrieval interventions move retrieval failures by 8.6% to
+25.3% while moving extraction failures by -0.5%. Their cause is a gap in the corpus rather than a
+failure of the reader, which is why it does not subsume this report, but it establishes the
+vocabulary for measuring the two separately.
+
+---
 
 ## 7. What this does not support
 
@@ -488,6 +599,11 @@ of the 29 questions that study answered returned the sentence containing the gol
 frozen threshold of T = 0.40 this report uses for its arm a, on 120-word chunks and the same embedding
 model.
 
+Ushno describes that 0.414 as a lower-bound proxy for sentence quality, since a gold phrase with
+surface variants counts as a miss, and this report adopts his reading: the gap between the two
+methods is smaller than the raw comparison implies, which is a further reason the comparison had to
+be made on matched chunks.
+
 The obvious correction, that 41.4% is a property of their corpus, is also wrong. With their own retrieval
 on our corpus their method reaches 35.7% conditional and 33.3% end-to-end, and 41.4% sits inside that
 interval, so the method transfers. What changed the number was the chunk: their 120-word window against
@@ -533,13 +649,81 @@ say what they are, and do not claim to have answered.
 
 ## References
 
+Abdumalikov, R., Minervini, P., Kementchedjhieva, Y. (2024). *Answerability in Retrieval-Augmented
+Open-Domain Question Answering.* arXiv:2403.01461. https://arxiv.org/abs/2403.01461
+
+Aralikatte, R., Lamm, M., Hardt, D., Sogaard, A. (2019). *Ellipsis Resolution as Question Answering:
+An Evaluation.* arXiv:1908.11141. https://arxiv.org/abs/1908.11141
+
+Asai, Choi. "Challenges in Information-Seeking QA: Unanswerable Questions and Paragraph Retrieval."
+ACL 2021. https://aclanthology.org/2021.acl-long.118/
+
+Bartolo, M., Roberts, A., Welbl, J., Riedel, S., Stenetorp, P. (2020). *Beat the AI: Investigating
+Adversarial Human Annotation for Reading Comprehension.* Transactions of the ACL, 8, 662-678.
+https://arxiv.org/abs/2002.00293
+
+Chen, S., Hua, P., Xiao, Y. (2026). *Relevance Is Not Sufficient Evidence: Detecting Evidence Gaps
+Before Generation in RAG.* arXiv:2609.37469. https://arxiv.org/abs/2609.37469
+
+Dasigi, P., Liu, N. F., Marasovic, A., Smith, N. A., Gardner, M. (2019). *Quoref: A Reading
+Comprehension Dataset with Questions Requiring Coreferential Reasoning.* ACL 2019.
+https://aclanthology.org/D19-1606/
+
+Gan, W. C., Ng, H. T. (2019). *Improving the Robustness of Question Answering Systems to Question
+Paraphrasing.* ACL 2019. https://aclanthology.org/P19-1610/
+
+Guo, M., Zhang, M., Reddy, S., Alikhani, M. (2021). *Abg-CoQA: Clarifying Ambiguity in
+Conversational Question Answering.* AKBC 2021. https://www.akbc.ws/2021/assets/pdfs/SlDZ1o8FsJU.pdf
+
+Hardt, D. (2023). *Ellipsis-Dependent Reasoning: a New Challenge for Large Language Models.* ACL
+2023 (short papers). https://aclanthology.org/2023.acl-short.4/
+
+Joren, H., et al. (2024). *Sufficient Context: A New Lens on Retrieval Augmented Generation
+Systems.* arXiv:2411.06037. https://arxiv.org/abs/2411.06037
+
+Min, S., Michael, J., Hajishirzi, H., Zettlemoyer, L. (2020). *AmbigQA: Answering Ambiguous Open-
+domain Questions.* EMNLP 2020. https://arxiv.org/abs/2004.10645
+
+Mo, K., Mo, N., Zhu, R. (2026). *Diagnosing the Fact-Grounding Gap in Multi-Hop Question Answering.*
+EMNLP 2026. https://aclanthology.org/2026.emnlp-main.834/
+
+Modarressi, A., Deilamsalehy, H., Dernoncourt, F., Bui, T., Rossi, R. A., Yoon, S., Schutze, H.
+(2025). *NoLiMa: Long-Context Evaluation Beyond Literal Matching.* arXiv:2502.05167.
+https://arxiv.org/abs/2502.05167
+
+Reyes-Montesinos, J., Rodrigo, A., Penas, A. (2025). *None of the above: comparing scenarios for
+answerability detection in question answering systems.* Applied Intelligence.
+https://doi.org/10.1007/s10489-025-06765-y
+
+Shinoda, K., Sugawara, S., Aizawa, A. (2021). *Can Question Generation Debias Question Answering
+Models? A Case Study on Question-Context Lexical Overlap.* Proceedings of the 3rd Workshop on
+Machine Reading for Question Answering (MRQA). https://aclanthology.org/2021.mrqa-1.6/
+
+Sinha, P., McDonald, K. (2026). *Dissociating Answerability from Extraction in LLM Question
+Answering over Radiology Reports.* arXiv:2610.17576. https://arxiv.org/abs/2610.17576
+
+Sugawara, Inui, Sekine, Aizawa. "What Makes Reading Comprehension Questions Easier?" EMNLP 2018.
+https://aclanthology.org/D18-1453/
+
+Sulem, E., Hay, J., Roth, D. (2021). *Do We Know What We Don't Know? Studying Unanswerable Questions
+beyond SQuAD 2.0.* Findings of EMNLP 2021. https://aclanthology.org/2021.findings-emnlp.385/
+
+Tseng, B.-H., Bhargava, S., Lu, J., Moniz, J. R. A., Piraviperumal, D., Li, L., Yu, H. (2021).
+*CREAD: Combined Resolution of Ellipses and Anaphora in Dialogues.* NAACL 2021.
+https://aclanthology.org/2021.naacl-main.265/
+
 Ushno, J. A. (2026). *Right Document, Wrong Sentence: A Pre-registered Abstention Study of a Local
 Multi-Document Research Assistant, in Which a Frozen Threshold Refused 90 Percent of Unanswerable
 Questions and the Extracted Sentence Held the Answer Only 41 Percent of the Time.* Zenodo preprint,
 18 November 2026. https://doi.org/10.5281/zenodo.24328894
 
-Sugawara, Inui, Sekine, Aizawa. "What Makes Reading Comprehension Questions Easier?" EMNLP 2018.
-https://aclanthology.org/D18-1453/
+Wu, M., Moosavi, N. S., Roth, D., Gurevych, I. (2021). *Coreference Reasoning in Machine Reading
+Comprehension.* arXiv:2012.15573. https://arxiv.org/abs/2012.15573
 
-Asai, Choi. "Challenges in Information-Seeking QA: Unanswerable Questions and Paragraph Retrieval." ACL 2021.
-https://aclanthology.org/2021.acl-long.118/
+Zhang, M. J. Q., Choi, E. (2021). *SituatedQA: Incorporating Extra-Linguistic Contexts into QA.*
+EMNLP 2021. https://aclanthology.org/2021.emnlp-main.586/
+
+Zhong, Z. S., Chen, J., Zhong, E., Sun, X. (2025). *Evidence-Calibrated RAG for Unanswerable
+Question Answering: Retrieval Coverage, Abstention Calibration, and Hallucination-Proxy Analysis on
+SQuAD 2.0.* Journal of Technology Informatics and Engineering, 4(2).
+https://doi.org/10.51903/jtie.v4i2.536
