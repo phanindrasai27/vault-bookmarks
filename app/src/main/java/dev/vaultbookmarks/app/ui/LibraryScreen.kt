@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.vaultbookmarks.app.Graph
+import dev.vaultbookmarks.app.capture.ClassifyWork
 import dev.vaultbookmarks.app.capture.Links
 import dev.vaultbookmarks.app.data.Bookmark
 import dev.vaultbookmarks.app.search.CategorizationQueue
@@ -82,7 +83,9 @@ fun LibraryScreen(waiting: Int, topic: String?, onTopicChange: (String?) -> Unit
     fun retryWaiting() {
         scope.launch {
             queue.waitingIds.forEach { Graph.store.requeue(it) }
-            Sync.enqueue(context)
+            // Tagging, not pushing. A retry that went through sync needed a GitHub token and a repo,
+            // which is exactly what a phone with the queue full may not have.
+            ClassifyWork.enqueue(context)
         }
     }
 
