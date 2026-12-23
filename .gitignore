@@ -7,3 +7,7 @@ local.properties
 .DS_Store
 captures/
 .kotlin/
+
+# Python, for the eval scripts
+__pycache__/
+*.pyc
