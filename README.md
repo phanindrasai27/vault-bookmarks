@@ -22,9 +22,11 @@ The debug build is signed with the debug key. Keep it on your own phone; it is n
 
 **Add one by hand.** + in Library, or Add a link on Home, opens the one screen with a form: a link, an optional line in your words, and tags. It is the only place a line can be typed or a tag chosen.
 
+**Home.** One saved item a day, the same one all day. Add a link and the way into search are both here.
+
 **Find.** Library searches the whole save: the title, the link, the domain, your line, your highlight, the page's text and the categories. Chips filter by category and by date. Anything with no category sits in Uncategorized rather than disappearing.
 
-**Ask.** Ask your clips takes a question, shows the passages that match, and, if you added a model key, a written answer checked against them.
+**Ask.** Open search from Home. Ask your clips takes a question, shows the passages that match, and, if you added a model key, a written answer checked against them.
 
 **Settings** holds the GitHub token, the repository, the model key and the notes folder.
 
