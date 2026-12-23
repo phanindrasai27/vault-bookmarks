@@ -125,28 +125,8 @@ class VaultSync(
      * the sha it came with. A failure leaves the clip pushed and waiting, never failed, because a note
      * that is in the vault must never be re-created as a second one.
      */
-    private suspend fun writeHighlights(api: GitHubApi): Int {
-        var written = 0
-        val waiting = store.all().filter {
-            it.state == Bookmark.STATE_PUSHED && !it.highlightSynced &&
-                it.highlight.isNotBlank() && !it.fileName.isNullOrBlank()
-        }
-        for (bookmark in waiting) {
-            val path = bookmark.fileName ?: continue
-            try {
-                val file = api.file(path) ?: continue
-                val next = NoteBuilder.withHighlight(file.text, bookmark.highlight)
-                if (next != null) {
-                    api.put(path, next, NoteBuilder.highlightMessage(path), file.sha)
-                    written += 1
-                }
-                store.markHighlightSynced(bookmark.id, bookmark.highlight)
-            } catch (e: Exception) {
-                store.setError(bookmark.id, e.message ?: "Could not add the highlight to $path")
-            }
-        }
-        return written
-    }
+    private suspend fun writeHighlights(api: GitHubApi): Int =
+        HighlightWriter(store, GitHubNoteFiles(api)).write()
 
     /**
      * Every clip keeps its text, because that is what a question is answered from. Clips saved before
