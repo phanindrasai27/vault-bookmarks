@@ -440,14 +440,16 @@ sentence somewhere between a quarter and a half of the time and then fails to li
 
 **The returned-unit field is not used anywhere in this report, because its implementations disagree.** In the
 DistilBERT record it agrees with the placement rule on all 39 items, the same 17 and the same set, so the field
-is not wrong in itself; the two MobileBERT producers compute it differently. Where it disagrees it errs in both
-directions. In the MobileBERT file it counts 17
-where `location` counts 16, the extra being item 23, whose span runs out of the gold sentence into the next one
-and merely carries the gold phrase's text; the same field drops item 14, whose span is the gold sentence with a
-hyphen the decoder spaced. In the bert file it counts 23 where `location` counts 21, adding items 15 and 33. A
-field that is wrong in both directions on two independently produced files is a convenience rather than a
-measurement, and it is why every sentence figure in this section is counted by character range, the rule
-section 7.1's strata of 13, 3 and 23 also use.
+is not wrong in itself; the two MobileBERT producers compute it differently. Where it disagrees it adds and
+never drops: in the MobileBERT file it counts 17 where `location` counts 16, the extra being item 23, whose span
+runs out of the gold sentence into the next one and merely carries the gold phrase's text, and nothing is
+contained that the field misses; in the bert file it counts 23 where `location` counts 21, adding items 15 and
+33 and dropping nothing. One drop did once occur, item 14, whose span is the gold sentence with a hyphen the
+decoder spaced - and that was the frozen scorer's defect rather than the field's, recorded in section 7.1 and
+fixed, which is why the corrected MobileBERT file shows item 14 in both sets. A field that adds on two
+independently produced files and agrees exactly on a third is a convenience rather than a measurement, and it is
+why every sentence figure in this section is counted by character range, the rule section 7.1's strata of 13, 3
+and 23 also use.
 
 **The cheap arm, at the same metric.** An earlier draft of this section compared the static-embedding arm's
 sentence rate, 13 of 39, against the forced reader's phrase rate, 2 of 39, and concluded that the cheap arm was
@@ -577,10 +579,12 @@ It does not show that a larger reader would fail on elliptical questions, though
 at the sentence by the rule used in section 7, against its own anchor of 28 of 30 by that rule. Both figures
 come from that reader's committed per-item file. The 4 and the 23 an earlier draft printed are that file's own
 fields, `masked.exact` and `masked.sent_head_off_right`: 3 is its exact count under the frozen scorer and 4
-under the corrected one, while 23 is the returned-unit field, which is not the metric this report uses. That field
-errs in both directions and in both files. On the MobileBERT file it drops item 14 and adds item 23, netting one over `location`'s 16;
-on this one it adds items 15 and 33, netting two over 21. That is why `location` is the metric and the
-returned-unit field is a convenience nobody should print.
+under the corrected one, while 23 is the returned-unit field, which is not the metric this report uses. On the
+corrected MobileBERT file that field adds item 23 and drops nothing, netting one over `location`'s 16; on this
+one it adds items 15 and 33 and drops nothing, netting two over 21; and on the DistilBERT file it agrees exactly.
+The single item it has ever dropped is 14, under the frozen scorer, whose hyphen defect section 7.1 records and
+which the corrected scorer fixes. That is why `location` is the metric and the returned-unit field is a
+convenience nobody should print.
 
 **What the head-off condition leaves unproven.** The comparison that would settle whether the head-off
 condition simulates a reader that never refuses is a within-model one, and it is not available from committed
