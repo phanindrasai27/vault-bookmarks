@@ -86,6 +86,7 @@ battery = {
  "out_of_corpus": [{"question": q} for q in OUT],
  "near_miss": [{"doc": n[0], "question": n[1], **({"note": n[2]} if len(n) > 2 else {})} for n in NEAR],
 }
-json.dump(battery, open("battery.json", "w"), indent=1, ensure_ascii=False)
+with open("battery.json", "w", encoding="utf-8") as f:
+    json.dump(battery, f, indent=1, ensure_ascii=False)
+    f.write("\n")
 print("wrote battery.json: in", len(IN), "out", len(OUT), "near", len(NEAR), "gold phrases verified verbatim")
-
