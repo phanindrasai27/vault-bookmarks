@@ -488,9 +488,9 @@ the decoder renders with spaces as a mismatch, so one item failed containment wh
 the answer; that is fixed and has a regression test. The forced spans land in the right place and overlap the
 gold phrase 13 times in 39, sit in the right place with the wrong content 3 times, and in the wrong place 23
 times. A span placed at random lands inside the gold sentence 12.6% of the time on average - the mean of the
-per-item chance floors, which sum to 4.90 expected hits over the 39 - and the exact rate is at or below that
-floor under the deleted comparison: 3 observed against 4.90 expected, p = 0.90 by the exact Poisson-binomial
-tail over the per-item floors.
+per-item chance floors, which sum to 4.90 expected hits over the 39 - and under the deleted comparison the
+exact rate sits at or below the chance floor: 3 observed against 4.90 expected, p = 0.90 by the exact
+Poisson-binomial tail over the per-item floors.
 
 **7.2 What is not run.** The blind judge has been run on the deletion arm's spans and on neither of the two
 SQuAD 1 readers', whose spans come from the second lane's run; its first round is described in section 8.
