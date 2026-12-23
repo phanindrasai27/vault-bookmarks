@@ -356,12 +356,12 @@ is the same behaviour. Both are the same item set scored by different code on di
 that is the only comparison here across two runs. The span-versus-null check in 7.1 therefore spoke about the
 exact phrase, not about the whole result, and that is narrower than this report first said.
 
-**On the exact phrase the forced model understates extraction.** One of 39 for the deleted comparison, four
-of 39 for a reader that never had one. Small counts, and the direction is the one the gate predicted: a span
-head trained with a null stays unconfident where the null would have won, so forcing a decision from it
-returns fewer exact phrases than a reader that never had the option to abstain. The sentence to withdraw is
-the one this report first wrote, that the reader "does not extract even when the answering sentence is in
-front of it". It extracts at the phrase boundary about a tenth of the time, which is not a collapse.
+**On the exact phrase the direction matches the prediction and the count does not establish it.** One of 39
+for the deleted comparison against four of 39 for a reader that never had one, Fisher exact p = 0.18. The
+direction is the one the gate predicted, that a span head trained with a null stays unconfident where the null
+would have won, but with thirty-nine items a difference of three hits is not distinguishable from noise and
+this report does not claim it. The sentence to withdraw is the one this report first wrote, that the reader
+"does not extract even when the answering sentence is in front of it".
 
 **The ceiling was measured on the wrong class, and that is a sensitivity neither the criteria nor this report
 stated.** The anchor used the in-corpus class, and section 2 says that class was written around a gold phrase
@@ -372,27 +372,49 @@ counts already in the table above and the fact-alone anchor, 18 of 30 at the sen
 the same-size SQuAD 1 reader; a reader who wants the arithmetic can redo it from those four numbers, and the
 point is that a pre-registered criterion turned on a choice of class that was made without noticing.
 
-**What survives is more specific than what it replaces.** On the exact phrase, two SQuAD 1 readers of
-different families and sizes both return four of thirty-nine, and they are not the same four: the same-size
-reader hits items 2, 8, 22 and 34, and DistilBERT hits 2, 7, 18 and 20, sharing only item 2. The count is
-stable and the identity is not, which is the finding rather than a caveat on it: the failure sits at the
-phrase boundary rather than in particular questions. Punctuation-normalised exact counts equal the raw ones
-for all three readers, so the decoder artefact described in 7.1 does not touch this table.
+**What the table supports, cell by cell.** Two claims and no more.
 
-That is the least model-sensitive quantity in this lane, and it locates the residual failure: the reader finds
-the right sentence about a third of the time and returns the exact phrase about a tenth, and the second gap is
-what remains when the refusal is taken out of the way. The published floor is the refusal decision, and what
-remains is a phrase-boundary failure of about ten percent that survives in readers which cannot refuse,
-across two model families and two sizes. That is a narrower and more defensible claim than a collapse, and it
-is the claim this report now makes.
+The first is the validity of the deletion run. A SQuAD 2.0 reader with the comparison deleted and a SQuAD 1
+reader that never had one are indistinguishable on the sentence metric, 13 of 39 against 12 of 39, Fisher
+exact p = 0.50. Deleting the comparison therefore did not make the reader worse, and the head-off run measured
+the reader rather than the edit. That is what section 10's falsifier needed and it is solid.
 
-**Each number carries its sensitivity.** The sentence figures move with the reader, 12 of 39 and 20 of 39
-across the two forced readers, so the sentence rate is a property of the instrument. The exact figure does
-not: four of thirty-nine twice, from two families, so the exact rate is a property of the task at this scale.
-The weakest numbers in the table are the ceilings of about three quarters, 18 of 30 and 19 of 30, and of
-about a third, 4 of 30 and 9 of 30; they rest on thirty items each and should be read as about three quarters
-and about a third rather than as rates. The four of thirty-nine is the strongest number here and it is the one
-this section leads with.
+The second is that each reader sits below its own ceiling on the same metric. Eight of the ten cells are
+significant and this report prints the cells rather than a range:
+
+| reader | sentence, in-corpus ceiling | sentence, fact-alone ceiling | exact, in-corpus ceiling | exact, fact-alone ceiling |
+| --- | --- | --- | --- | --- |
+| forced SQuAD 2.0 | 16/39 against 25/30, p = 0.0004 | not measured | 2/39 against 11/30, p = 0.0011 | not measured |
+| MobileBERT SQuAD 1 | 12/39 against 24/30, p < 0.0001 | 18/30, p = 0.014 | 4/39 against 10/30, p = 0.020 | 4/30, p = 0.49 |
+| DistilBERT SQuAD 1 | 20/39 against 24/30, p = 0.013 | 19/30, p = 0.225 | 4/39 against 12/30, p = 0.004 | 9/30, p = 0.039 |
+
+The two cells that are not significant are both against the lower, fact-alone ceiling: the same-size reader's
+exact rate is 4 of 39 against a fact-alone ceiling of 4 of 30, and DistilBERT's sentence rate is within noise
+of 19 of 30. So the defensible statement is that the reader is below its own ceiling on both metrics for one
+family and on one metric for the other, and not that a phrase-boundary failure of a particular size survives
+in readers which cannot refuse.
+
+**What this report can and cannot say.** It can say that removing the refusal decision leaves extraction at a
+third to a half of what the same reader does on the same questions, and the exact-phrase rate at about a tenth,
+in two model families, with the direction consistent and the magnitude varying by reader. It cannot say that
+any particular model difference in the table above is real: the two SQuAD 1 readers differ by twenty points on
+the sentence metric, 12 of 39 against 20 of 39, at p = 0.053, which is not significant either. Two equal exact
+rates in two families are two equal rates, not a replicated effect, and an earlier draft of this section said
+otherwise.
+
+One property of the table is stable and worth naming: both SQuAD 1 readers return four of thirty-nine exact
+and they are not the same four. The same-size reader hits items 2, 8, 22 and 34, DistilBERT hits 2, 7, 18 and
+20, sharing only item 2. The count coincides and the identity does not, which is what a phrase-boundary
+failure rather than an item-specific one would look like, and it is offered as a description rather than as a
+test. Punctuation-normalised exact counts equal the raw ones for all three readers, so the decoder artefact
+described in 7.1 does not touch this table.
+
+**Each number carries its sensitivity.** The sentence rate moves with the reader, 12 of 39 and 20 of 39
+across the two forced readers, at p = 0.053, so the sentence rate is a property of the instrument and the
+difference between those two readers is not established. The exact rate does not move across families, four
+of thirty-nine twice, which is two equal rates rather than a replication. The ceilings that rest on thirty
+items print with their counts, 18 and 19 of 30, 4 and 9 of 30, because a rate on thirty items with a gap of
+one or two items behind it should not be quoted without them.
 
 **7.1 The deletion run, in detail.** The span search was masked to context positions in both conditions,
 because the committed `oracle.py` searched the whole encoding and its argmax could land inside the question:
@@ -528,9 +550,12 @@ refuse most of the elliptical class refuse most of the typed class with it: at 0
   case.
 - **The reader floor in section 6, which has now been run and gives a narrower answer than it was built to
   give.** A reader that structurally cannot refuse returns the gold sentence 12 times in 39 and the exact
-  phrase 4 times in 39, against 13 and 1 when the comparison is merely deleted from a SQuAD 2.0 reader, and a
-  second family returns 20 and 4. The refusal accounts for most of the sentence floor and not all of it, and
-  the residual failure is at the phrase boundary at about a tenth of items rather than a collapse (section 7).
+  phrase 4 times in 39; a second family returns 20 and 4. The first is indistinguishable from the same
+  reader with the comparison merely deleted, 13 of 39, at p = 0.50, so the deletion run measured the reader
+  rather than the edit. Each reader sits below its own ceiling on at least one metric and the cells are
+  printed in section 7, with the two that are not significant named there. What the refusal decision accounts
+  for is most of the sentence floor, not all of it, and the exact-phrase rate under forced extraction is about
+  a tenth with the direction consistent across two families and the magnitude varying by reader.
 
 For the reader floor the falsifying experiment is the one named in section 6: a reader with the
 no-answer path removed, scored on the same forty oracle paragraphs. If it returned the answering
