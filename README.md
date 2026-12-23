@@ -48,12 +48,12 @@ The debug build is signed with the debug key. Keep it on your own phone; it is n
 
 ### Categories
 
-- Assigned on the phone, with no key and no network. A rule table of 45 topics reads the host first, so a github.com link is software before a word of the page is read, then the path, the title, your line and the page's text.
+- Assigned on the phone, with no key and no network. The rule table has 37 word rules, 39 hosts and 8 path segments, 47 topics between them. It reads the host first, with the heaviest weight of the fields it scores, so a github.com link is software before a word of the page is read, then the path, the title, your line and the page's text.
 - A host or title match stands on its own. One word in the body of a page is kept as a guess and queued for a second opinion.
 - With a Groq key, a model picks from a fixed list of 52 topics. It runs when a capture arrives and again at sync, and its answer wins over the rules.
 - The host is api.groq.com. Settings says so next to the key.
 - What the model receives: the title, the link, your line if you wrote one, and at most 1,200 characters of the page's text.
-- What the model cannot settle goes on a retry queue: 15 minutes, then 1 hour, 6 hours and a day, up to 8 attempts. The item keeps its guess, stays searchable, and is asked again when a key is saved or the page's text finally arrives.
+- What the model cannot settle goes on a retry queue: 15 minutes, then 1 hour, 6 hours and a day, with up to 8 retries after the first try. The item keeps its guess, stays searchable, and is asked again when a key is saved or the page's text finally arrives.
 - Tags you set yourself are never replaced.
 - Uncategorized is a group in Library, not a failure. An item that went through and came back with nothing stays there.
 
