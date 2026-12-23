@@ -80,13 +80,24 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
 
-            <!-- Selected text, from any app that offers it: "Save" in the selection menu. -->
+        </activity>
+
+        <!--
+            Selected text, from any app that offers it. This is an alias rather than an intent filter on
+            ShareActivity itself so the selection menu can say "Save" while the share sheet keeps saying
+            Bookmarks, which is the name the README tells people to look for.
+        -->
+        <activity-alias
+            android:name=".SaveSelection"
+            android:targetActivity=".ShareActivity"
+            android:exported="true"
+            android:label="Save">
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <!-- A capture that shows nothing: the shortcut and the tile both open it. -->
         <activity

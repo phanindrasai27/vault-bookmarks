@@ -4,6 +4,7 @@ import android.content.Context
 import dev.vaultbookmarks.app.Graph
 import dev.vaultbookmarks.app.data.Attachment
 import dev.vaultbookmarks.app.data.Bookmark
+import dev.vaultbookmarks.app.data.BookmarkStore
 import dev.vaultbookmarks.app.sync.Sync
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,8 +33,16 @@ object Capture {
     fun save(context: Context, shared: SharePayload.Shared): Change? {
         val kept = copyAttachments(context, shared)
         val draft = CapturePlan.bookmark(shared, kept, UUID.randomUUID().toString(), stamp()) ?: return null
-        val store = Graph.store
+        val change = record(Graph.store, draft) { categorize(it) }
+        Sync.enqueue(context)
+        return change
+    }
 
+    /**
+     * The local half of a save, with the classifier handed in, so the wiring itself can be tested
+     * without a device: the row is written first, then classified.
+     */
+    fun record(store: BookmarkStore, draft: Bookmark, categorize: (Bookmark) -> Unit): Change {
         // The same page saved twice is one row. Words and files have no key to match on, so they are
         // always their own row: two different selections are two different things he kept.
         val existing = if (draft.url.isNotBlank()) {
@@ -45,7 +54,6 @@ object Capture {
         if (existing == null) {
             store.upsert(draft)
             categorize(draft)
-            Sync.enqueue(context)
             return Change(draft, created = true, before = null)
         }
 
@@ -61,7 +69,6 @@ object Capture {
         )
         store.upsert(merged)
         categorize(merged)
-        Sync.enqueue(context)
         return Change(merged, created = false, before = existing)
     }
 

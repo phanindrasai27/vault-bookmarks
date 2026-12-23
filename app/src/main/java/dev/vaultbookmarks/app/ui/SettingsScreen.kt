@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import dev.vaultbookmarks.app.Graph
+import dev.vaultbookmarks.app.classify.ClassifyWork
 import dev.vaultbookmarks.app.data.Bookmark
 import dev.vaultbookmarks.app.data.Prefs
 import dev.vaultbookmarks.app.sync.GitHubApi
@@ -198,6 +199,9 @@ fun SettingsScreen(onSync: () -> Unit) {
                         groqKey = ""
                         hasGroq = true
                         status = "Groq key saved"
+                        // A key makes every queued item answerable now, so ask now rather than leaving
+                        // them until each one's next scheduled attempt.
+                        ClassifyWork.enqueue(context)
                     }
                 },
                 enabled = groqKey.isNotBlank(),
