@@ -65,7 +65,10 @@ class BookmarkStore(private val file: File) {
      * row that is gone stays gone.
      */
     fun updateTopics(id: String, topics: List<String>) = synchronized(lock) {
-        if (_items.value.none { it.id == id }) return@synchronized
+        val current = _items.value.firstOrNull { it.id == id } ?: return@synchronized
+        // His own tags win. The classifier works from a snapshot taken at save time, and he can have
+        // typed tags for this link in the sheet while a model call for an earlier save was in flight.
+        if (current.topicsManual) return@synchronized
         write(_items.value.map { if (it.id == id) it.copy(topics = topics) else it })
     }
 

@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -53,6 +54,7 @@ private const val TAB_SETTINGS = 4
 @Composable
 fun BookmarksApp() {
     val context = LocalContext.current
+    val classifyScope = rememberCoroutineScope()
     var tab by rememberSaveable { mutableStateOf(TAB_TODAY) }
     var topicFilter by rememberSaveable { mutableStateOf<String?>(null) }
     val incoming by CaptureBus.incoming.collectAsState()
@@ -203,6 +205,9 @@ fun BookmarksApp() {
                     else -> existing.copy(highlight = highlight.trim(), highlightSynced = false)
                 }
                 Graph.store.upsert(merged)
+                // A link added by hand is categorised the way a shared one is. The sheet does not wait
+                // for it: the row is already on disk, and the worker drains anything this pass misses.
+                classifyScope.launch { runCatching { Graph.categorize(merged) } }
                 CaptureBus.clear()
                 Sync.enqueue(context)
             },

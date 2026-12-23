@@ -1,7 +1,5 @@
 package dev.vaultbookmarks.app
 
-import android.content.Intent
-import dev.vaultbookmarks.app.capture.Links
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -19,28 +17,6 @@ object CaptureBus {
 
     private val _incoming = MutableStateFlow<Shared?>(null)
     val incoming: StateFlow<Shared?> = _incoming
-
-    fun fromIntent(intent: Intent?) {
-        if (intent == null) return
-        if (intent.action != Intent.ACTION_SEND) return
-        if (intent.type?.startsWith("text/") != true) return
-        val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString().orEmpty().trim()
-        if (text.isEmpty()) return
-        val url = Links.findUrl(text)
-        if (url == null) {
-            // Chrome's selection share sends the selected text and no link at all. It is a highlight
-            // waiting for the page it came from, not a link, and the sheet asks for the anchor.
-            val selection = Links.selection(text) ?: return
-            _incoming.value = Shared(url = "", text = text, fromShare = true, highlight = selection)
-            return
-        }
-        _incoming.value = Shared(
-            url = Links.normalize(url),
-            text = text,
-            fromShare = true,
-            highlight = Links.highlight(text),
-        )
-    }
 
     /**
      * The in-app add action. `prefill` is the link that was on the clipboard at the moment he tapped,
