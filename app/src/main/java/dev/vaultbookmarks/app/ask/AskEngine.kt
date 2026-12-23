@@ -62,8 +62,9 @@ class AskEngine(
              * it; nothing branches on it.
              * There used to be a `confident` flag here and the card keyed its caveat to it, which meant
              * the caveat vanished on exactly the questions it existed for. Measured over the shown
-             * passages, fourteen of forty elliptical questions cleared the bar. The flag is gone rather
-             * than left dormant, so nobody can key a claim to it again.
+             * passages, 12 of the 38 elliptical questions that were scored cleared the bar: two of the
+             * forty were refused by the 1.2 BM25 floor before coverage was computed. The flag is gone
+             * rather than left dormant, so nobody can key a claim to it again.
              */
             val coverage: Double,
         ) : Extract()
