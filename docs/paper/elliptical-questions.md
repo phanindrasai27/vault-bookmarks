@@ -355,27 +355,35 @@ unit contains the phrase, agree in total and disagree on items 14 and 23.
 | --- | --- | --- | --- |
 | MobileBERT SQuAD 2.0, comparison deleted | 16 of 39, 41.0% (27.1-56.6) | 27 of 30, 90.0% (74-97) | < 0.0001 |
 | DistilBERT SQuAD 1, no refusal path | 17 of 39, 43.6% (29-59) | 27 of 30, 90.0% (74-97) | 5.4e-05 |
+| MobileBERT SQuAD 1, no refusal path | 22 of 39, 56.4% (41-71) | 27 of 30, 90.0% (74-97) | 2.0e-03 |
 
-Both rows have a committed producer and a committed anchor. Row one is this report's own run, recomputed
-from `docs/eval/noanswer-out/mobilebert-fixed/`; row two is the second lane's script on its community export,
-committed at `docs/eval/noanswer-out/distilbert-fixed/`. The two agree on the count of 16 against 16 and differ
-on four items at the span boundaries, so the table is one instrument rather than two. That the two sources
-agree is the quantisation result rather than a coincidence of counts, and it is the sentence to carry away from
-the table: a sentence-metric ceiling that survives a change of quantiser is evidence. Each row was run in one
+All three rows have a committed producer and a committed anchor. Row one is this report's own run, recomputed
+from `docs/eval/noanswer-out/mobilebert-fixed/`; rows two and three are the second lane's script on its own
+exports, committed at `docs/eval/noanswer-out/distilbert-fixed/` and
+`docs/eval/noanswer-out/mobilebert-squad1-fixed/`. Row one's two tallies agree on the count of 16 and differ on
+four items at the span boundaries, so the table is one instrument because one script produced every row and not
+because the counts coincide. That the two MobileBERT exports agree on the count is the quantisation result
+rather than a coincidence, and it is the sentence to carry away from the table: a sentence-metric ceiling that
+survives a change of quantiser is evidence. Each row was run in one
 process, anchor first, as the committed records were, so each of its two figures can be checked item by item.
 
-A third reader was measured by the second lane, a MobileBERT SQuAD 1 export at 22 of 39 against 27 of 30, and
-it is **not printed here**: no per-item log for it is committed, so nobody can recompute it, and a row that
-cannot be checked is worth less than a table that says why it is missing. Its absence is why the cross-reader
-claim below is about two readers and not three.
+The third row is the same lane's export of MobileBERT SQuAD 1, the reader that cannot refuse because it never
+had a null to compare against: `model_int8.onnx`, 26,533,878 bytes, sha256
+`d6e5e68e3a42e8d43d93319a7de4f2c729dbb0e94b4dd0b5e710f87ec91311b3`, exported from
+`csarron/mobilebert-uncased-squad-v1` at revision `a55778db96b874cd5b2629199000cc8c52b5738a` with
+`torch.onnx.export` at opset 14 and quantised to int8, its per-item log committed at
+`docs/eval/noanswer-out/mobilebert-squad1-fixed/` and the export script committed beside it. The export is not
+byte-reproducible across library versions; the sha is of the file these numbers came from, which is the only
+promise the record makes. Its anchor exact count is 11 of 30 and its elliptical exact count 8 of 39, and
+neither is printed in the table: the exact metric moves across quantisers and one column should not hold three
+instruments.
 
-Both rows sit far below their own 27 of 30. On this metric the two readers **cannot be told apart at this
-sample size** - p = 0.50 for 17 against 16, one-sided - and that is a null about the instrument rather than a
-result about either reader. At thirty-nine items a difference of one item is not measurable, so what the table
-establishes is that the condition left extraction where it was, not that one reader beat another; a reader who
-takes the p = 0.50 as the comparison that survived has the direction of the claim backwards. Row two is offered for the sentence metric only: its
-exact counts are 6 of 39 and 14 of 30 and are not printed, because the exact metric moves across quantisations
-and one column of this table should not hold two instruments.
+All three rows sit far below their own 27 of 30. On this metric the three readers **cannot be told apart at
+this sample size** - p = 0.183 for 22 against 17, p = 0.129 for 22 against 16, and p = 0.50 for 17 against 16,
+one-sided - and that is a null about the instrument rather than a result about any reader. At thirty-nine items
+a spread of a few items is not measurable, so what the table establishes is that the condition left extraction
+where it was, not that one reader beat another; a reader who takes any of these as the comparison that survived
+has the direction of the claim backwards.
 
 That is a weaker claim about the head-off condition than an equivalence, and a harder one to attack: it says
 the condition left extraction where it was, not that the condition was validated.
@@ -406,15 +414,16 @@ moves 11 to 14, three net on four items changing direction, and the elliptical c
 export can be trusted for a span-in-sentence claim and not for an exact-match claim, which is a fact about the
 metric rather than about the model, and it is not offered as a validation of the decode.
 
-**The ceiling is a count, not a structural limit.** Three committed anchors stand on this rule, and two of them
-land on exactly 27 of 30, which reads like a ceiling no reader can pass. It is not one. The two at 27 miss
-three items each and they are not the same three: the committed SQuAD 2.0 file misses items 2, 19 and 28, and
-the DistilBERT export misses 2, 15 and 19. They share two, items 2 and 19, and differ on one item each. The
-SQuAD 2.0 miss is item 28, a short span in a different sentence from the gold one - "boldly chase outlier
-ideas" against "as good a bet as you" - which is a reader that never reached the answer. The DistilBERT miss
-is item 15, a span that ran out of its sentence and into the next one, "Obsidian Web Clipper ... - Obsidian"
-against "Obsidian Sync". The third anchor, bert-base, scores 28 of 30 and misses items 1 and 12, sharing no
-miss with either, so the coincidence is between the two that land on 27 and is not a property of the class.
+**The ceiling is a count, not a structural limit.** Four committed anchors stand on this rule, and three of
+them land on exactly 27 of 30, which reads like a ceiling no reader can pass. It is not one. The three at 27
+miss three items each and no item is missed by all three: the committed SQuAD 2.0 file misses items 2, 19 and
+28, the DistilBERT export misses 2, 15 and 19, and the MobileBERT SQuAD 1 export misses 3, 21 and 28, so items
+2, 19 and 28 are each missed by two of the three. The SQuAD 2.0 miss is item 28, a short span in a different
+sentence from the gold one - "boldly chase outlier ideas" against "as good a bet as you" - which is a reader
+that never reached the answer. The DistilBERT miss is item 15, a span that ran out of its sentence and into
+the next one, "Obsidian Web Clipper ... - Obsidian" against "Obsidian Sync". The fourth anchor, bert-base,
+scores 28 of 30 and misses items 1 and 12, sharing no miss with any of them. A count three readers reach while
+sharing no common miss is not a property of the class.
 
 **On the exact phrase, one reader.** The forced reader returns the gold phrase 2 times in 39 under the frozen
 scorer and 3 under the corrected one, interval 1.4 to 16.9 on the frozen count, and this report makes no
@@ -475,11 +484,10 @@ points of recovery and changes no direction, which is the
 argument for leaving them in rather than an aesthetic preference for an unrepaired battery.
 
 **What this report can and cannot say.** It can say that removing the refusal decision leaves extraction at
-two-fifths to three-fifths of what the same readers do on the same questions, at the sentence, in the two
-readers whose records are committed, one of which has no refusal path to remove at all. It cannot say that any
-cross-reader difference is real: at thirty-nine items nothing under about eight points is distinguishable, and
-the difference between the two is one item. A third reader was measured and is not printed, because its
-per-item log is not committed and a number nobody can recompute is not evidence here. It cannot say that the head-off condition is a validated
+two-fifths to three-fifths of what the same readers do on the same questions, at the sentence, in the three
+readers whose records are committed, two of which have no refusal path to remove at all. It cannot say that
+any cross-reader difference is real: at thirty-nine items nothing under about eight points is distinguishable,
+and the spread across the three is six items. It cannot say that the head-off condition is a validated
 simulation of a reader that simply never refuses, because nothing in this run tests that; section 9 says what
 that leaves unproven.
 
