@@ -24,6 +24,7 @@ measurements starts here, not there.
 | `arms.py` | the three arms (published method, split, full pipeline) on both classes |
 | `matched.py` | their method and ours on identical chunks, and each with its own retrieval |
 | `oracle.py` | the oracle-paragraph control: the paragraph containing the gold, handed to each arm |
+| `noanswer.py` | the falsifier: the same reader on the same forty oracle paragraphs with the no-answer path removed and the span search masked, both conditions in one process; `python3 docs/eval/noanswer.py --models <dir with mobilebert-qa-int8.onnx and mb-tok/> --out noanswer-out` writes `results.md` and the per-item logs |
 | `ceiling.py` | the ceiling arm: a large hosted model on the same oracle paragraphs. Needs a key and a network call; no run of it is committed, so the report claims no ceiling |
 | `ceiling_balanced.py`, `draw_one.py` | the class-balanced draw for that arm, in one batch and one item per invocation |
 | `coverage_sweep.py` | coverage on the shipped metric for all 174 questions in eight classes, with the threshold table |

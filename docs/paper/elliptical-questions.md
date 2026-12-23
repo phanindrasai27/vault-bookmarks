@@ -300,12 +300,26 @@ question in the asker's own words, does not extract even when the answering sent
 - Handed the paragraph that contains the answer, the same arms returned the answering sentence 3 times
   in 40 (a), 0 times (b) and 2 times (c). That is the floor, and it is weaker than the first ten-item
   run suggested, where all three were right zero times.
-- The abstentions are the mechanism rather than a failure to find the span: 28 of 40 passages were
-  refused for arm a on its own cosine threshold, and 35 of 40 for b and c on the no-answer score, before
-  any span was read. The span head was barely exercised, and this report does not separate the two.
+- The abstentions and the failure to extract are the same failure, and that is now measured rather than
+  inferred. Removing the no-answer comparison and re-running the same forty paragraphs with nothing else
+  changed (6.1) returns the answering phrase as a span 2 times in 39, and on 32 of the 37 misses the
+  forced span scores below the null the same model gave with the head on. The span head, exercised, does
+  not find the answer either: it is unconfident in the same places the null is. The refusal and the
+  extraction failure are one failure at this size, and this report cannot attribute the failure to one
+  component rather than the other.
 - The questions are answerable by construction rather than by assumption: every gold phrase and every gold
   sentence is verified verbatim in its page, so the sentence the reader should have returned is in the
   corpus for all forty items.
+
+One correction, because the first version of this section described the span head from the answers it gave
+rather than from the search that produced them. The span search in `oracle.py` was not restricted to the
+context. The encoding puts the question first and the argmax ran over the whole sequence, so on the
+published path 70 of 80 reader calls had their best span inside the question. With the no-answer comparison
+on, the null hid the consequence, and masking changes no number this section reports: the answered set is 5
+of 40 for both arm b and arm c, and the right set is 2 of 40 for c, item for item, with and without the
+mask. What masking changes is where the model was looking. "The span head was barely exercised" was true of
+the answers and false of the search, and the sentences that said it have been rewritten accordingly.
+`oracle.py` now masks non-context positions and asserts that no span starts before the context.
 
 What that implies for an extractive answer path of this size is narrow, and worth stating plainly. On
 this class of question it refuses, and its refusals are not evidence that the corpus lacks the answer:
@@ -314,8 +328,79 @@ its refusals as "not in your notes" tells the user something false about their o
 the app shows the passages and does not claim to have answered.
 
 It does not show that no extractive reader can do this. One class of extractor was tested, on one corpus,
-with forty questions, and the no-answer path was never removed and re-run, which is the experiment that
-would say whether the head or the span is the binding constraint.
+with forty questions. The no-answer path has since been removed and re-run (6.1), and that experiment finds
+the refusal and the missing span to be one failure rather than one binding the other.
+
+## 6.1 The falsifier, run
+
+Section 8 named one experiment that would decide whether the abstentions in section 6 are a decision or a
+failure: a reader with the no-answer path removed, on the same forty oracle paragraphs. It has now been run,
+and it does not come out the way section 6 first implied.
+
+**The change is one comparison.** SQuAD 2.0 readers decide between a span and the null by comparing the best
+span score against the score of the first token. Removing the path deletes that comparison and always returns
+the argmax span. Nothing else differs: same forty items, same passage for each item (the 700-character
+paragraph containing the gold phrase, byte-identical and hashed), same model file, same tokenizer, same
+question string, same 384-token window, same 30-token span limit, same decode, and both conditions computed
+per item in one process. The decode is a greedy argmax over a single forward pass, so there is no run-to-run
+spread to report: one run is the whole distribution. The search is masked to context positions in both
+conditions.
+
+**Before anything is read, the published numbers are reproduced.** Arm a answers 12 of 40 and is right 3,
+arm b answers 5 and is right 0, arm c answers 5 and is right 2. Item 1, whose gold is the known grading
+artifact, is excluded from the primary count, leaving 39.
+
+**The result.** Scored at the span, which is the only metric that can decide this, arm c returns the gold
+phrase exactly 2 times in 39 (5.1%, 95% interval 1 to 17). It returns a span containing the phrase 8 times, a
+span contained by the phrase 6 times, and at the sentence level the paper's own scorer gives the same 2 of 39.
+A span placed at random inside these paragraphs lands inside the gold sentence 11.6% of the time, so the
+sentence-level rate is below chance. Of the 39 forced spans, 13 sit in the right place and overlap the phrase,
+3 sit in the right place with the wrong content, and 23 sit in the wrong place. Two are degenerate, at two
+tokens or fewer.
+
+**The two components are not separable with this instrument.** Of the 37 misses, 32 have a forced span score
+below the null score the same model gave with the head on, and of the 13 spans that sat in the right place
+only 2 beat their null. The span head did not hold a confident answer that the no-answer head suppressed. It
+is as unsure as the null is, which is what a model trained with the null as a span at position 0 would be
+expected to look like.
+
+So the falsifier does not fire in the direction section 8 proposed. Removing the no-answer path does not
+restore extraction, and the attribution it was built to settle, "the head refused but the extraction was
+there", is not supported. What the run supports is narrower and still useful: at this size, for this class of
+question, the reader has no confident span at all, so its refusals are honest about its own capacity and say
+nothing about whether the library holds the answer.
+
+**Two numbers in this run are new.** The first is a comparison the report did not have: the same reader, the
+same 700-character paragraph unit, the same scoring, on two question forms. On the thirty well-formed
+questions, each handed the paragraph containing its gold phrase with the no-answer path removed, the reader
+returns the gold phrase exactly 11 times in 30 (36.7%, 95% interval 22 to 54). On the forty elliptical
+questions under the identical treatment it returns it 2 times in 39 (5.1%). The paragraph unit is therefore
+not the binding constraint on this reader; the question form is. That is the strongest single result in the
+run, and it is a fact about the class rather than about the model's size.
+
+The second is that the cheap arm beats the reader once neither may refuse. Arm a, the static-embedding method
+with its cosine threshold removed so that it always returns its most similar sentence, returns the gold
+sentence 13 times in 39 (33.3%) on the elliptical items, against 11.6% chance, while the reader forced to
+answer returns the gold phrase 2 times in 39 (5.1%) and at sentence level the same 2 of 39. A 1.3 ms
+embedding pass is the better extractor on this class when the question of sufficiency is taken away from
+both. Section 9's claim that the 26 MB reader earns its place as a sufficiency judge therefore survives only
+as a claim about refusal. On extraction it does not hold, and a product that wants the sentence rather than
+the decision should prefer the cheaper arm.
+
+**How this compares to the published work.** Asai and Choi's oracle protocol hands a reader the gold
+paragraph, and then the gold paragraph with the answer type named, as a way of separating what the reader
+cannot find from what it will not commit to; Sugawara's split separates questions a baseline can answer from
+superficial cues, the first few tokens of the question or the entity type of the answer, from questions that
+need the passage read. This run is the smallest-scale version of both probes: one
+reader of 26.6 MB, forty questions, three pages, one corpus owner. It is a calibration point at that scale and
+nothing more. The published figures from both papers come from different corpora, different readers and orders
+of magnitude more items, and nothing here should be read as confirming or disputing them.
+
+**What is not run.** The blind judge, twenty items per condition, asked whether the span answers the question
+and whether it restates the question, needs a hosted model call and was not run; it is named here rather than
+guessed at. One reader, one corpus, thirty-nine items. The competence anchor clears its gate at 36.7% but with
+an interval whose floor is 22%, so the anchor is the weakest link in the chain and a second reader would be
+the next thing to add.
 
 ## 7. What this does not support
 
@@ -333,7 +418,7 @@ It does not show that the reader beats the embedding method at sentence selectio
 does not.
 
 It does not show that a larger reader would fail on elliptical questions. One class of extractor was
-tested, and the span head was barely exercised.
+tested, and the span head, exercised, does not find the answer either (6.1).
 
 It does not support any claim about scale or about a class of question: three documents, one corpus
 owner, questions and golds written by the person who built the system, one of forty golds known to be
@@ -434,3 +519,9 @@ Ushno, J. A. (2026). *Right Document, Wrong Sentence: A Pre-registered Abstentio
 Multi-Document Research Assistant, in Which a Frozen Threshold Refused 90 Percent of Unanswerable
 Questions and the Extracted Sentence Held the Answer Only 41 Percent of the Time.* Zenodo preprint,
 18 November 2026. https://doi.org/10.5281/zenodo.24328894
+
+Sugawara, Inui, Sekine, Aizawa. "What Makes Reading Comprehension Questions Easier?" EMNLP 2018.
+https://aclanthology.org/D18-1453/
+
+Asai, Choi. "Challenges in Information-Seeking QA: Unanswerable Questions and Paragraph Retrieval." ACL 2021.
+https://aclanthology.org/2021.acl-long.118/

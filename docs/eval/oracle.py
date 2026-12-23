@@ -32,6 +32,7 @@ CLIPS = os.path.join(HERE, "pages")
 DOCS = {"rust": "rust-ownership.html", "vault": "stephango-vault.html", "work": "paulgraham-greatwork.html"}
 TITLES = {"rust": "What Is Ownership?", "vault": "Obsidian vault", "work": "How to Do Great Work"}
 THRESHOLD = 0.40  # the published study's abstention threshold, fixed before the run
+STATS = {"calls": 0, "outside": 0}  # spans that landed outside the context, for the run record
 PARAGRAPH = 700  # the app's own passage size
 
 # The same BM25 as battery_run.py: same stop list, same stemmer, same constants, same header bonus.
@@ -112,6 +113,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", default=os.getcwd(), help="directory holding mobilebert-qa-int8.onnx and mb-tok/")
     ap.add_argument("--out", default="", help="write every arm's answer to this JSON, for a blind score")
+    ap.add_argument("--unmasked", action="store_true",
+                    help="search the whole sequence as the published run did, to reproduce it; the default masks to the context")
     args = ap.parse_args()
 
     text = {k: readable(open(os.path.join(CLIPS, f), encoding="utf-8", errors="replace").read()) for k, f in DOCS.items()}
@@ -129,16 +132,44 @@ def main():
     tok = AutoTokenizer.from_pretrained(os.path.join(args.models, "mb-tok"))
     sess = ort.InferenceSession(os.path.join(args.models, "mobilebert-qa-int8.onnx"), providers=["CPUExecutionProvider"])
 
+    def context_span(enc, n):
+        """Token range of the context. The question comes first, so the answer cannot start before it.
+
+        Without this the argmax can land inside the question, on a [SEP] or on padding; with the
+        no-answer comparison on, the null hides the consequence. 35 of the 40 best spans in the first
+        published run were inside the question.
+        """
+        ids = enc["input_ids"][0]
+        tt = enc.get("token_type_ids")
+        if tt is not None and (tt[0] == 1).any():
+            first = int(np.argmax(tt[0] == 1))
+            last = int(len(tt[0]) - 1 - np.argmax((tt[0] == 1)[::-1]))
+        else:
+            first = int(np.argmax(ids == tok.sep_token_id)) + 1
+            last = n - 1
+        if ids[last] == tok.sep_token_id: # the trailing [SEP] is not context
+            last -= 1
+        return first, last + 1
+
     def reader(q, chunk):
         enc = tok(q, chunk, return_tensors="np", max_length=384, truncation=True, padding="max_length")
         feed = {i.name: enc[i.name].astype(np.int64) for i in sess.get_inputs()}
         st, en = sess.run(None, feed)
         n = int(enc["attention_mask"][0].sum())
-        best = (0, 0, -1e9)
-        for i in range(n):
-            for j in range(i, min(i + 30, n)):
+        ctx_start, ctx_end = context_span(enc, n)
+        if args.unmasked: # the published path, kept only so the difference can be reproduced
+            lo, hi = 0, n
+        else:
+            lo, hi = ctx_start, ctx_end
+        best = (lo, lo, -1e9)
+        for i in range(lo, hi):
+            for j in range(i, min(i + 30, hi)):
                 if st[0][i] + en[0][j] > best[2]:
                     best = (i, j, st[0][i] + en[0][j])
+        STATS["calls"] += 1
+        if best[0] < ctx_start or best[1] >= ctx_end:
+            STATS["outside"] += 1
+        assert lo <= best[0] and best[1] < hi, "span outside the search range: %r" % (best,)
         null = float(st[0][0] + en[0][0])
         return tok.decode(enc["input_ids"][0][best[0]:best[1] + 1]).strip() if best[2] > null else None
 
@@ -212,6 +243,8 @@ def main():
         t = tally[name]
         print("  arm %s: %d / %d / %d / %d" % (name, t["answered"], t["right"], t["wrong"], t["abstained"]))
     print("\nBM25 put the gold passage on top for %d of %d items." % (retrieved, len(items)))
+    print("Spans outside the context: %d of %d reader calls%s." % (
+        STATS["outside"], STATS["calls"], " (--unmasked: the published path)" if args.unmasked else ""))
     if args.out:
         json.dump(rows, open(args.out, "w"), indent=1, ensure_ascii=False)
         print("answers written to", args.out)
