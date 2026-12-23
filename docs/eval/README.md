@@ -24,12 +24,16 @@ measurements starts here, not there.
 | `arms.py` | the three arms (published method, split, full pipeline) on both classes |
 | `matched.py` | their method and ours on identical chunks, and each with its own retrieval |
 | `oracle.py` | the oracle-paragraph control: the paragraph containing the gold, handed to each arm |
+| `noanswer.py` | the falsifier: the same reader on the same oracle paragraphs with the no-answer path removed and the span search masked, both conditions in one process; `python3 docs/eval/noanswer.py --models <dir with mobilebert-qa-int8.onnx and mb-tok/> --scorer fixed --out noanswer-out` writes `results.md` and the per-item logs, and `--scorer paper` reproduces the frozen record |
 | `ceiling.py` | the ceiling arm: a large hosted model on the same oracle paragraphs. Needs a key and a network call; no run of it is committed, so the report claims no ceiling |
 | `ceiling_balanced.py`, `draw_one.py` | the class-balanced draw for that arm, in one batch and one item per invocation |
 | `coverage_sweep.py` | coverage on the shipped metric for all 174 questions in eight classes, with the threshold table |
 | `traps.json` | the ten vocabulary traps, moved out of `matched.py` so every runner reads the same ten |
 | `appextract.py` | the app's HTML-to-text reduction, in Python, so the pages become the same passages |
 | `ceiling-run.md`, `matched-comparison.md`, `paraphrase-and-arms.md`, `reader-battery.md` | the run records, including the ones a later run superseded and the corrections that superseded them |
+| `runs/falsifier-no-answer-removed.md`, `runs/falsifier-elliptical-per-item.json`, `runs/falsifier-anchor-per-item.json` | the falsifier's record: the run summary with its gate tables, and the two per-item logs that hold the row behind every rate, with the paragraph hash, context start, span offsets, span score and null score |
+| `runs/oracle-masked.txt`, `runs/oracle-unmasked.txt` | the two oracle runs' full output, whose counter lines carry the span-position figure: 70 of 80 reader calls outside the context unmasked, 0 of 80 masked, with identical decision counts |
+| `runs/open-defect-cross-model-rows.md` | the record of a disagreement between a second model export's counts and this one's, resolved as two quantisations rather than a decoder defect |
 
 ## What they need
 
