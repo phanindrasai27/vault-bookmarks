@@ -380,6 +380,15 @@ refusal decision rather than of the reader's reach, and what remains is narrower
 reader finds the right sentence somewhere between a quarter and a half of the time and then fails to lift the
 answer out of it.
 
+**The cheap arm, at the same metric.** An earlier draft of this section compared the static-embedding arm's
+sentence rate, 13 of 39, against the forced reader's phrase rate, 2 of 39, and concluded that the cheap arm was
+the better extractor and that a product wanting the sentence should prefer it. That compared two different
+metrics and restated the phrase number as though it were the sentence number, so the sign of the conclusion
+came from the mismatch rather than from the data. Scored the same way, at the sentence, the forced reader is 16
+of 39 and the arm is 13 of 39, Fisher exact p = 0.64: three items apart on thirty-nine, which is a tie. The
+defensible statement is that the two are not distinguishable on this class and that the arm costs 1.3 ms a
+query, which is a reason to keep it in the product and not a reason to claim it extracts better.
+
 **Why the four defective items stay in the denominator.** Section 8 measures four of thirty-nine items as
 defective, and a defective item can only ever score as a miss, so every rate here is a floor. Worst case, with
 all four counted as failures, the counts become 16 of 35 at the sentence and 2 of 35 at the phrase, and the
