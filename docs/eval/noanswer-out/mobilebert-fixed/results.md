@@ -12,6 +12,23 @@ Model `mobilebert-qa-int8.onnx`, 30511266 bytes, sha256 `86bbda1ada9f0f1cb78348a
 Tokenizer dir `mb-tok`, sha256 (concatenated file hashes) `503c2146f798e921e26c83e67101a2ce83ff350d9eabfba73cea4bc38b7932ee`.
 Items: 40 elliptical, item 1 excluded from the primary count as the criteria require; primary n = 39.
 
+## How the numbers in section 7's first row are recomputed
+
+Two scripts, both in `docs/eval/`, and either is enough:
+
+- `audit_run.py` recomputes every rate in this record from these per-item files and needs no model. It prints
+  the sentence metric by character range, by the returned unit and by the gold-sentence-anchored variant side
+  by side, the exact count under the frozen and the normalised scorer, the head-on baseline, the anchor
+  ceiling, the gap closure and the positional strata. Run it as `python3 audit_run.py <repo>/docs/eval`.
+- `dump_reader_per_item.py` re-runs the reader from the model and writes a per-item file in this format, so the
+  record can be regenerated rather than only re-read: `python3 dump_reader_per_item.py <repo>/docs/eval
+  <model dir> <out dir>`.
+
+The 16 of 39 and 27 of 30 that section 7 prints for this row are what `audit_run.py` gives from these files
+under the character-range rule. The record's own `masked.sent_head_off_right` field reads 17, and the
+difference is item 23, a span that runs out of the gold sentence into the next one; that is why the paper uses
+the character-range rule and not the field.
+
 ## Gate 2: the published head-on numbers, unmasked path, same process
 
 | arm | published answered | published right | reproduced answered | reproduced right |

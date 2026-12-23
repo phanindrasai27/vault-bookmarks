@@ -337,9 +337,8 @@ first script fed the model all-zero segment ids, which is not a SQuAD input at a
 a different and worse model; every number from it is withdrawn, including its replication of this report's own
 arm. Its fixed script lands on the same totals as this report's committed run, 16 of 39 on the class and 27 of 30
 on the anchor, on a different item set. Its exact counts do not land on the committed ones: 3 of 39 where the
-committed file gives 2, and 14 of 30 where the file gives 11. The table below is one instrument because one
-script produced every row in it, not because it reproduces anyone else's numbers, and it prints the sentence
-metric for that reason. Every exact-phrase number in this report comes from the committed file.
+committed file gives 2, and 14 of 30 where the file gives 11. Every exact-phrase number in this report comes
+from the committed file.
 
 **The rule, and why this one.** A span lands inside the answering sentence when its character range is
 contained by that sentence's character range. Containment answers the question this section asks without
@@ -357,15 +356,19 @@ unit contains the phrase, agree in total and disagree on items 14 and 23.
 | DistilBERT SQuAD 1, no refusal path | 17 of 39, 43.6% (29-59) | 27 of 30, 90.0% (74-97) | 5.4e-05 |
 | MobileBERT SQuAD 1, no refusal path | 22 of 39, 56.4% (41-71) | 27 of 30, 90.0% (74-97) | 2.0e-03 |
 
-All three rows have a committed producer and a committed anchor. Row one is this report's own run, recomputed
-from `docs/eval/noanswer-out/mobilebert-fixed/`; rows two and three are the second lane's script on its own
-exports, committed at `docs/eval/noanswer-out/distilbert-fixed/` and
-`docs/eval/noanswer-out/mobilebert-squad1-fixed/`. Row one's two tallies agree on the count of 16 and differ on
-four items at the span boundaries, so the table is one instrument because one script produced every row and not
-because the counts coincide. That the two MobileBERT exports agree on the count is the quantisation result
-rather than a coincidence, and it is the sentence to carry away from the table: a sentence-metric ceiling that
-survives a change of quantiser is evidence. Each row was run in one
-process, anchor first, as the committed records were, so each of its two figures can be checked item by item.
+All three rows have a committed producer and a committed anchor. Row one is this report's own run, committed
+at `docs/eval/noanswer-out/mobilebert-fixed/` and recomputed from that per-item file by `docs/eval/audit_run.py`,
+which needs no model; rows two and three are the second lane's runs on its own model files, committed at
+`docs/eval/noanswer-out/distilbert-fixed/` and `docs/eval/noanswer-out/mobilebert-squad1-fixed/`, each
+re-runnable from the model its record names with `docs/eval/dump_reader_per_item.py`, and row three's export
+script committed beside it. The table is one instrument in the sense that matters: every row's record names
+the script that produced it, and each row can be recomputed from that script and the committed log. It is not one instrument in the sense that a single script produced all
+three, because three did, and the counts agreeing is not what makes the rows comparable - row one's two tallies
+agree on 16 and differ on four items at the span boundaries. The quantisation result is stated earlier in this
+section, where two exports of the same SQuAD 2.0 model land on 16 of 39 and 27 of 30 both; the six-item
+difference between rows one and three is a different comparison, SQuAD 1.0 against SQuAD 2.0, and section 9
+gives it as 16 against 22 at p = 0.129. Each row was run in one process, anchor first, as the committed records
+were, so each of its figures can be checked item by item.
 
 The third row is the same lane's export of MobileBERT SQuAD 1, the reader that cannot refuse because it never
 had a null to compare against: `model_int8.onnx`, 26,533,878 bytes, sha256

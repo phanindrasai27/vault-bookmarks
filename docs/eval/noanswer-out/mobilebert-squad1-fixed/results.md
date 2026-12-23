@@ -17,7 +17,7 @@ The reader was trained on SQuAD 1.0, which has no unanswerable items, so it has 
 refuse, by construction rather than by deletion. This is the reader that makes the head-off condition testable
 without editing a model, which is what section 7 says the row is for.
 
-Produced by `dump_reader_per_item.py` beside this file, which is generic for BERT-family readers, with
+Produced by `docs/eval/dump_reader_per_item.py`, which is generic for BERT-family readers, with
 `python3 dump_reader_per_item.py <repo>/docs/eval <model dir> <out dir>`. Item set identical to the committed
 records: 40 elliptical items, item 1 excluded, primary n = 39; the 30 anchor items on their gold paragraphs;
 anchor first, elliptical after, one process.
