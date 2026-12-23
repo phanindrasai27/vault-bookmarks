@@ -30,6 +30,11 @@ data class Bookmark(
     val author: String? = null,
     /** Extracted text. Null when nothing could be extracted, which the note says plainly. */
     val text: String? = null,
+    /**
+     * The files the share carried, already copied into the app so they outlive the share. Empty for a
+     * plain link. A capture that arrived with a photo and no words is still a capture.
+     */
+    val attachments: List<Attachment> = emptyList(),
     /** Local capture time, ISO-8601 without a zone: 2026-12-21T14:50:03. */
     val capturedAt: String,
     val fileName: String? = null,
@@ -43,6 +48,10 @@ data class Bookmark(
         const val KIND_ARTICLE = "article"
         const val KIND_VIDEO = "video"
         const val KIND_POST = "post"
+        /** A capture that carries words and no link: a selection, a message, something he shared. */
+        const val KIND_NOTE = "note"
+        /** A capture that carries a file and no link: a photo, a PDF, a voice note. */
+        const val KIND_FILE = "file"
 
         const val STATE_PENDING = "pending"
         const val STATE_PUSHED = "pushed"

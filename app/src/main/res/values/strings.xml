@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Bookmarks</string>
+    <string name="shortcut_save_link">Save link</string>
+    <string name="shortcut_save_link_long">Save the link on the clipboard</string>
+    <string name="tile_save_link">Save link</string>
 </resources>

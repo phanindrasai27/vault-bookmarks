@@ -6,6 +6,8 @@ import dev.vaultbookmarks.app.data.BookmarkStore
 import dev.vaultbookmarks.app.data.Prefs
 import dev.vaultbookmarks.app.ask.AskEngine
 import dev.vaultbookmarks.app.capture.Enricher
+import dev.vaultbookmarks.app.classify.Classify
+import dev.vaultbookmarks.app.classify.ClassifyQueue
 import dev.vaultbookmarks.app.data.SecretStore
 import dev.vaultbookmarks.app.llm.GroqLlm
 import dev.vaultbookmarks.app.llm.Llm
@@ -28,6 +30,9 @@ object Graph {
         private set
     lateinit var groq: SecretStore
         private set
+    /** What did not get a category worth trusting, and when to ask again. */
+    lateinit var classifyQueue: ClassifyQueue
+        private set
     /** Set only by the instrumented test, which needs the network and the model to be stand-ins. */
     var httpOverride: Http? = null
     var llmOverride: Llm? = null
@@ -38,11 +43,30 @@ object Graph {
         store = BookmarkStore(File(context.filesDir, "bookmarks.json"))
         github = SecretStore(context, "github")
         groq = SecretStore(context, "groq")
+        classifyQueue = ClassifyQueue(File(context.filesDir, "classify-queue.json"))
+    }
+
+    /** The three tiers over whatever the store holds, with the model read fresh so a new key applies. */
+    fun classify(): Classify = Classify(classifyQueue, model = { llm() })
+
+    /**
+     * Categorize one saved item right now and write it back. This is what the capture path calls, and
+     * it needs nothing configured: no GitHub token, no owner, no repository, no connection. Sync calls
+     * the same Classify later for anything the enricher gave more text to.
+     */
+    suspend fun categorize(
+        bookmark: dev.vaultbookmarks.app.data.Bookmark,
+        store: BookmarkStore = this.store,
+        ladder: Classify = classify(),
+    ) {
+        // Only the topics go back. The row may have been pushed, failed or undone while the ladder was
+        // thinking, and writing the whole stale row back undoes that work.
+        store.updateTopics(bookmark.id, ladder.one(bookmark).topics)
     }
 
     fun vaultSync(): VaultSync {
         val http = httpOverride ?: Http()
-        return VaultSync(store, prefs, github, groq, Enricher(http), http)
+        return VaultSync(store, prefs, github, groq, Enricher(http), http, classifyQueue)
     }
 
     /** Null when no key is saved: the app then says so instead of pretending to answer. */

@@ -1,6 +1,8 @@
 package dev.vaultbookmarks.app.sync
 
 import dev.vaultbookmarks.app.capture.Enricher
+import dev.vaultbookmarks.app.classify.Classify
+import dev.vaultbookmarks.app.classify.ClassifyQueue
 import dev.vaultbookmarks.app.capture.Links
 import dev.vaultbookmarks.app.capture.Tagger
 import dev.vaultbookmarks.app.data.Bookmark
@@ -9,7 +11,6 @@ import dev.vaultbookmarks.app.data.Prefs
 import dev.vaultbookmarks.app.data.SecretStore
 import dev.vaultbookmarks.app.llm.GroqLlm
 import dev.vaultbookmarks.app.llm.Llm
-import dev.vaultbookmarks.app.llm.TopicAssigner
 import dev.vaultbookmarks.app.note.NoteBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -27,6 +28,7 @@ class VaultSync(
     private val groq: SecretStore,
     private val enricher: Enricher = Enricher(),
     private val http: Http = Http(),
+    private val queue: ClassifyQueue,
 ) {
 
     data class Outcome(val pushed: Int, val failed: Int, val message: String)
@@ -39,23 +41,24 @@ class VaultSync(
         fillMissingText()
         val pending = store.pending()
 
-        val assigner = TopicAssigner(model())
+        val classifier = Classify(queue, model = { model() })
         val enriched = pending.map { bookmark ->
             val done = enricher.enrich(bookmark)
-            // Tags he set are his; tags the app guessed are guessed again now that there is text to read.
-            if (done.topicsManual) done else done.copy(topics = assigner.assign(done))
+            // Tags he set are his; everything else goes through the three tiers, now that the text is in hand.
+            classifier.one(done)
         }
         for (bookmark in enriched) store.upsert(bookmark)
 
-        val pushedKeys = store.all()
-            .filter { it.state == Bookmark.STATE_PUSHED }
-            .associateBy { Links.canonicalKey(it.url) }
-        val duplicates = enriched.filter { pushedKeys.containsKey(Links.canonicalKey(it.url)) }
+        // Only a capture with a link can be a duplicate. Links.canonicalKey("") is the empty string, so
+        // leaving blank links in here made every text-only capture share one key: the first note pushed
+        // claimed it, and each later one was marked pushed with that note's filename and never written.
+        val pushedKeys = pushedKeys(store.all())
+        val duplicates = enriched.filter { it.url.isNotBlank() && pushedKeys.containsKey(Links.canonicalKey(it.url)) }
         for (duplicate in duplicates) {
             val existing = pushedKeys.getValue(Links.canonicalKey(duplicate.url))
             store.markPushed(duplicate.id, existing.commitSha ?: "", existing.fileName ?: "")
         }
-        val queue = enriched.filter { !pushedKeys.containsKey(Links.canonicalKey(it.url)) }
+        val queue = enriched.filter { it.url.isBlank() || !pushedKeys.containsKey(Links.canonicalKey(it.url)) }
 
         val api = GitHubApi(token, prefs.owner, prefs.repo, http)
         // A highlight that arrived for a note already in the vault is written into that note, on its own,
@@ -162,7 +165,17 @@ class VaultSync(
 
     fun stampNow(): String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
 
-    private companion object {
-        const val FOLDER_LOWER = "sources/clippings"
+    companion object {
+        private const val FOLDER_LOWER = "sources/clippings"
+
+        /**
+         * The notes already in the vault, by canonical link. A capture with no link has no key:
+         * `Links.canonicalKey("")` is the empty string, so keeping blank links in this map made every
+         * text-only capture look like a duplicate of the first one pushed, and the rest were marked
+         * pushed with its filename and never written. Two text-only captures are never duplicates.
+         */
+        fun pushedKeys(all: List<Bookmark>): Map<String, Bookmark> = all
+            .filter { it.state == Bookmark.STATE_PUSHED && it.url.isNotBlank() }
+            .associateBy { Links.canonicalKey(it.url) }
     }
 }

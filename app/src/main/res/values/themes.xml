@@ -5,4 +5,16 @@
         <item name="android:statusBarColor">#0E1013</item>
         <item name="android:navigationBarColor">#0E1013</item>
     </style>
+
+    <!--
+        A capture shows a card for a moment and nothing else. A solid window here would cover the app
+        he shared from, which is the opposite of what a capture that asks nothing should feel like.
+    -->
+    <style name="Theme.Bookmarks.Capture" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
 </resources>

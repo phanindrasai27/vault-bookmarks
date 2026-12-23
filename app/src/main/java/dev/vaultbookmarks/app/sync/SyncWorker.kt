@@ -10,6 +10,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import dev.vaultbookmarks.app.Graph
+import dev.vaultbookmarks.app.classify.ClassifyWork
 import java.util.concurrent.TimeUnit
 
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
@@ -23,6 +24,10 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
         }
         Graph.prefs.lastSync = Graph.vaultSync().stampNow()
         Graph.prefs.lastSyncMessage = outcome.message
+        // Whatever the classifier could not settle gets its own worker, timed to its next attempt.
+        Graph.classifyQueue.nextWakeAt()?.let { next ->
+            ClassifyWork.enqueue(applicationContext, maxOf(0L, next - System.currentTimeMillis()))
+        }
         return when {
             outcome.failed > 0 && runAttemptCount < 2 -> Result.retry()
             else -> Result.success()

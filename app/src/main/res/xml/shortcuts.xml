@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Long-press the launcher icon: "Save link" saves the link on the clipboard without opening the app.
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_launcher"
+        android:shortcutId="save-the-link"
+        android:shortcutLongLabel="@string/shortcut_save_link_long"
+        android:shortcutShortLabel="@string/shortcut_save_link">
+
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="dev.vaultbookmarks.app.QuickCaptureActivity"
+            android:targetPackage="dev.vaultbookmarks.app" />
+    </shortcut>
+</shortcuts>

@@ -31,6 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import dev.vaultbookmarks.app.Graph
+import dev.vaultbookmarks.app.classify.ClassifyWork
 import dev.vaultbookmarks.app.data.Bookmark
 import dev.vaultbookmarks.app.data.Prefs
 import dev.vaultbookmarks.app.sync.GitHubApi
@@ -198,6 +199,9 @@ fun SettingsScreen(onSync: () -> Unit) {
                         groqKey = ""
                         hasGroq = true
                         status = "Groq key saved"
+                        // A key makes every queued item answerable now, so ask now rather than leaving
+                        // them until each one's next scheduled attempt.
+                        ClassifyWork.enqueue(context)
                     }
                 },
                 enabled = groqKey.isNotBlank(),
@@ -211,6 +215,13 @@ fun SettingsScreen(onSync: () -> Unit) {
                 },
             ) { Text("Remove") }
         }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            "With a key saved, the title, the link, your line if you wrote one, and up to 1,200 " +
+                "characters of the page's text go to api.groq.com to pick tags. Nothing else leaves the phone.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = model,
