@@ -11,6 +11,10 @@ object NoteBuilder {
 
     const val FOLDER = "Sources/clippings"
 
+    /** The capture lane's kind values for a capture that is not a page at all. */
+    const val KIND_NOTE = "note"
+    const val KIND_FILE = "file"
+
     fun note(bookmark: Bookmark, created: String): String {
         val out = StringBuilder()
         out.append("---\n")
@@ -23,7 +27,9 @@ object NoteBuilder {
             out.append("  - \"[[").append(author).append("]]\"\n")
         }
 
-        out.append("url: ").append(bookmark.url).append('\n')
+        // A capture with no link writes no url at all. An empty `url:` reads as a page that lost its
+        // address, and his schema treats a missing property as absent, which is what this is.
+        if (bookmark.url.isNotBlank()) out.append("url: ").append(bookmark.url).append('\n')
         out.append("created: ").append(created).append('\n')
 
         val topics = bookmark.topics.map { Tagger.clean(it) }.filter { it.isNotEmpty() }.distinct().take(3)
@@ -63,9 +69,16 @@ object NoteBuilder {
         return note.substring(0, insertAt) + quoted + "\n\n" + note.substring(insertAt)
     }
 
+    /**
+     * What the capture is. A capture with no link is not an article: his own note is a `note`, and a
+     * file he shared is a `file`. The names are the capture lane's kind values; they are compared as
+     * strings here because this file must not own the capture's model.
+     */
     fun kind(bookmark: Bookmark): String = when (bookmark.kind) {
         Bookmark.KIND_VIDEO -> Bookmark.KIND_VIDEO
         Bookmark.KIND_POST -> Bookmark.KIND_POST
+        KIND_NOTE -> KIND_NOTE
+        KIND_FILE -> KIND_FILE
         else -> Bookmark.KIND_ARTICLE
     }
 
@@ -76,14 +89,21 @@ object NoteBuilder {
      */
     fun clipped(bookmark: Bookmark): String {
         val text = bookmark.text?.trim()
-        val body = if (!text.isNullOrEmpty()) text else noTextReason(bookmark.platform)
+        val body = if (!text.isNullOrEmpty()) text else noTextReason(bookmark.platform, kind(bookmark))
         val quote = bookmark.highlight.trim()
         if (quote.isEmpty()) return body
         val quoted = quote.lines().joinToString("\n") { line -> if (line.isBlank()) ">" else "> $line" }
         return quoted + "\n\n" + body
     }
 
-    fun noTextReason(platform: String?): String = when (platform) {
+    /** Why a capture carries no text, said in the terms of what it actually is. */
+    fun noTextReason(platform: String?, kind: String = Bookmark.KIND_ARTICLE): String = when {
+        kind == KIND_NOTE -> "Nothing was extracted, and nothing needed to be: this is his own note."
+        kind == KIND_FILE -> "Nothing was extracted: this is a file, not a page. The file itself is the capture."
+        else -> noTextReasonForPlatform(platform)
+    }
+
+    private fun noTextReasonForPlatform(platform: String?): String = when (platform) {
         "instagram" -> "Nothing was extracted: Instagram does not serve a post's caption to a link. " +
             "The link and the line above are the record."
         "youtube" -> "No transcript was captured. The title and the channel come from YouTube's own oEmbed, " +
