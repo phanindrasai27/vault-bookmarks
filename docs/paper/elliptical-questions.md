@@ -118,6 +118,12 @@ Coverage on the shipped metric, per class, one clip per passage (the product's s
 | near-miss | 10 | 0.50 | 0.75 | 1.00 |
 | vocabulary traps | 10 | 0.25 | 0.50 | 0.67 |
 
+Two classes have more items than the table scores: the elliptical class has forty and the out-of-corpus
+class has twenty. The missing items are refused by the 1.2 BM25 score floor before coverage is computed
+at all, so they are reported as refused rather than scored as zero, and every elliptical figure in this
+report is over the thirty-eight that reach the metric. `coverage_sweep.py` prints the count per class:
+elliptical 2 of 40, out-of-corpus 6 of 20.
+
 The two natural groups, item by item. Typed from memory: 0.33, 0.40, 0.67, 0.67, 0.71. Rewritten from the
 corpus's questions, sorted: 0.50 0.50 0.57 0.57 0.60 0.71 0.75 0.75 0.75 0.80 0.80 0.80 0.80 and sixteen at
 1.00. The elliptical class sorted: 0.25
