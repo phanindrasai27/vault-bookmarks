@@ -350,12 +350,6 @@ scorer and 17 under the fixed one, with 2 and 3 of 39 exact. That is the same be
 it is described here rather than tabulated, because a comparison across readers is only meaningful when one
 scorer produced every number in it, and that lane's code produced all three rows above.
 
-**What the deletion run was good for.** On the sentence metric it was a valid instrument after all: 12 of the
-same 39 items from a reader that cannot refuse against 13 of 39 from one whose comparison was deleted, which
-is the same behaviour. Both are the same item set scored by different code on different int8 exports, and
-that is the only comparison here across two runs. The span-versus-null check in 7.1 therefore spoke about the
-exact phrase, not about the whole result, and that is narrower than this report first said.
-
 **On the exact phrase the direction matches the prediction and the count does not establish it.** One of 39
 for the deleted comparison against four of 39 for a reader that never had one, Fisher exact p = 0.18. The
 direction is the one the gate predicted, that a span head trained with a null stays unconfident where the null
@@ -397,7 +391,9 @@ argument for leaving them in rather than an aesthetic preference for an unrepair
 refusal path to delete. Scored by the same code on the same items it returns the answering sentence 12 times
 in 39, against 13 of 39, interval 20.6 to 49.0, for the SQuAD 2.0 reader with the comparison deleted in that
 same scoring pass, and the two are indistinguishable, Fisher exact p = 0.50. An equivalence is a stronger validity argument than any
-difference in the table: it says the head-off run measured the reader rather than the edit. The 13 of 39 is
+difference in the table: it says the head-off run measured the reader rather than the edit, and it also means
+the span-versus-null check in 7.1 spoke about the exact phrase rather than about the whole result, which is
+narrower than this report first said. The 13 of 39 is
 that lane's own export of the same arm and the 16 of 39 above is this report's, which is why the two numbers
 appear separately rather than as one; they are the same behaviour scored by different code, and no number in
 this section compares them.
