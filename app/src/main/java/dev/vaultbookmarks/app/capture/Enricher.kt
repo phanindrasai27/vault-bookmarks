@@ -23,6 +23,9 @@ class Enricher(private val http: Http = Http()) {
 
     suspend fun enrich(bookmark: Bookmark): Bookmark = withContext(Dispatchers.IO) {
         if (bookmark.enriched) return@withContext bookmark
+        // A file or a note he shared carries no page, so there is nothing to fetch and no reason to
+        // ask an empty URL for one on every sync.
+        if (bookmark.url.isBlank()) return@withContext bookmark.copy(enriched = true)
         val platform = Links.platform(bookmark.url)
         try {
             when (platform) {

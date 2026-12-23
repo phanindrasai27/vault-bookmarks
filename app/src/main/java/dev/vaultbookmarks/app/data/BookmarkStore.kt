@@ -65,8 +65,46 @@ class BookmarkStore(private val file: File) {
      * row that is gone stays gone.
      */
     fun updateTopics(id: String, topics: List<String>) = synchronized(lock) {
-        if (_items.value.none { it.id == id }) return@synchronized
+        val current = _items.value.firstOrNull { it.id == id } ?: return@synchronized
+        // His own tags win. The classifier works from a snapshot taken at save time, and he can have
+        // typed tags for this link in the sheet while a model call for an earlier save was in flight.
+        if (current.topicsManual) return@synchronized
         write(_items.value.map { if (it.id == id) it.copy(topics = topics) else it })
+    }
+
+    /**
+     * Everything the enricher produced, onto the row as it is now. The enricher reads a page over the
+     * network, so the row can have changed while it worked: a highlight can have arrived, the row can
+     * have been pushed or undone. Only the fields enrichment owns are copied.
+     */
+    fun applyEnrichment(id: String, done: Bookmark) = synchronized(lock) {
+        write(_items.value.map {
+            if (it.id != id) it else it.copy(
+                title = done.title.ifBlank { it.title },
+                author = done.author ?: it.author,
+                platform = done.platform ?: it.platform,
+                kind = done.kind,
+                text = done.text ?: it.text,
+                enriched = it.enriched || done.enriched,
+                fetchError = done.fetchError,
+            )
+        })
+    }
+
+    /**
+     * The highlight that reached the note, and only if it is still the one that was written. A highlight
+     * shared while the sync was working stays unsynced, so the next sync writes it instead of marking
+     * the older text as done.
+     */
+    fun markHighlightSynced(id: String, highlight: String) = synchronized(lock) {
+        write(_items.value.map {
+            if (it.id == id && it.highlight == highlight) it.copy(highlightSynced = true, error = null) else it
+        })
+    }
+
+    /** A message on the row without touching its state. */
+    fun setError(id: String, message: String?) = synchronized(lock) {
+        write(_items.value.map { if (it.id == id) it.copy(error = message) else it })
     }
 
     fun markFailed(id: String, message: String) = synchronized(lock) {

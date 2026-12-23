@@ -47,6 +47,10 @@ object NoteBuilder {
         out.append(bookmark.line.trim()).append("\n\n")
         out.append("## Clipped text\n\n")
         out.append(clipped(bookmark)).append('\n')
+        if (bookmark.attachments.isNotEmpty()) {
+            out.append("\n## Files\n\n")
+            out.append(filesSection(bookmark)).append('\n')
+        }
         return out.toString()
     }
 
@@ -94,6 +98,17 @@ object NoteBuilder {
         if (quote.isEmpty()) return body
         val quoted = quote.lines().joinToString("\n") { line -> if (line.isBlank()) ">" else "> $line" }
         return quoted + "\n\n" + body
+    }
+
+    /**
+     * The files the capture carried, named, and where they are. They are copied into the app's own
+     * storage and never uploaded, so a note that merely mentioned them would read as if the vault held
+     * them. This section is written whatever else the capture carries: a browser share can bring a link
+     * and a file together, and the file must not disappear from the note because the page gave it text.
+     */
+    fun filesSection(bookmark: Bookmark): String = bookmark.attachments.joinToString("\n") { attachment ->
+        val name = attachment.name.ifBlank { attachment.path.substringAfterLast('/') }
+        "- $name: kept on the phone, not in the vault, so uninstalling the app loses it."
     }
 
     /** Why a capture carries no text, said in the terms of what it actually is. */

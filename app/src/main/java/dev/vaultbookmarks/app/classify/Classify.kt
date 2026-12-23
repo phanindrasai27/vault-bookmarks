@@ -1,6 +1,7 @@
 package dev.vaultbookmarks.app.classify
 
 import dev.vaultbookmarks.app.data.Bookmark
+import dev.vaultbookmarks.app.data.BookmarkStore
 import dev.vaultbookmarks.app.llm.Llm
 
 /**
@@ -48,6 +49,15 @@ class Classify(
             queue.schedule(bookmark.id, now(), offline.because)
         }
         return if (offline.topics.isEmpty()) bookmark else bookmark.copy(topics = offline.topics)
+    }
+
+    /**
+     * Write a drain's results back. Topics only, onto the row as it is now: the drain took its snapshot
+     * before the model calls, and a sync that pushed a row meanwhile must not be reverted to pending, and
+     * a row he undid must not come back.
+     */
+    fun writeBack(store: BookmarkStore, classified: List<Bookmark>) {
+        for (bookmark in classified) store.updateTopics(bookmark.id, bookmark.topics)
     }
 
     /**

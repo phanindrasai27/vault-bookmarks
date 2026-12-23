@@ -1,74 +1,82 @@
 package dev.vaultbookmarks.app
 
+import dev.vaultbookmarks.app.classify.Classify
+import dev.vaultbookmarks.app.classify.ClassifyQueue
 import dev.vaultbookmarks.app.data.Bookmark
 import dev.vaultbookmarks.app.data.BookmarkStore
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Rule
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.nio.file.Files
 
 /**
- * What a classification may and may not touch. The classifier runs off the save path, so it can land
- * after a push or after an Undo; copying only the topics is what makes both harmless.
- *
- * Needs BookmarkStore.updateTopics(id, topics). Graph.categorize must go through it instead of
- * store.upsert(classify().one(bookmark)).
+ * A drain takes its snapshot before the model calls and writes back after them, so it must never
+ * write a whole row: a sync can have pushed a row meanwhile, and he can have undone one.
  */
 class ClassifyWriteBackTest {
 
-    @get:Rule
-    val tmp = TemporaryFolder()
+    private fun dir() = Files.createTempDirectory("vault-bookmarks").toFile()
 
-    private fun store(): BookmarkStore = BookmarkStore(File(tmp.newFolder(), "bookmarks.json"))
+    private fun store(dir: File) = BookmarkStore(File(dir, "bookmarks.json"))
 
-    private fun draft() = Bookmark(
+    private fun runner(dir: File) = Classify(ClassifyQueue(File(dir, "queue.json")), model = { null })
+
+    private fun saved() = Bookmark(
         id = "b1",
-        url = "https://example.com/xyz",
-        title = "example.com/xyz",
-        capturedAt = "2026-12-23T10:00:00",
+        url = "https://example.com/sourdough",
+        title = "Sourdough bread: a recipe",
+        text = "Flour, water, salt and yeast.",
+        capturedAt = "2026-12-23T12:00:00",
     )
 
     @Test
-    fun aClassificationLandedAfterAPushLeavesTheRowPushed() {
-        val store = store()
-        val draft = draft()
-        store.upsert(draft)
-        store.markPushed(draft.id, "abc1234", "Sources/clippings/example.md")
+    fun aDrainDoesNotRevertARowThatWasPushedWhileItRan() = runTest {
+        val dir = dir()
+        val store = store(dir)
+        val bookmark = saved()
+        store.upsert(bookmark)
+        val snapshot = store.all()
+        store.markPushed(bookmark.id, "abc1234", "sourdough.md")
 
-        store.updateTopics(draft.id, listOf("software", "ai"))
+        runner(dir).writeBack(store, runner(dir).drain(snapshot))
 
         val after = store.all().single()
         assertEquals(Bookmark.STATE_PUSHED, after.state)
+        assertEquals("sourdough.md", after.fileName)
         assertEquals("abc1234", after.commitSha)
-        assertEquals("Sources/clippings/example.md", after.fileName)
-        assertEquals(listOf("software", "ai"), after.topics)
     }
 
     @Test
-    fun aClassificationLandedAfterUndoDoesNotBringTheRowBack() {
-        val store = store()
-        val draft = draft()
-        store.upsert(draft)
-        store.remove(draft.id)
+    fun aDrainDoesNotBringBackARowHeUndid() = runTest {
+        val dir = dir()
+        val store = store(dir)
+        val bookmark = saved()
+        store.upsert(bookmark)
+        val snapshot = store.all()
+        store.remove(bookmark.id)
 
-        store.updateTopics(draft.id, listOf("software"))
+        runner(dir).writeBack(store, runner(dir).drain(snapshot))
 
-        assertEquals("Undo removed it, and it must stay removed", 0, store.all().size)
+        assertTrue(store.all().isEmpty())
     }
 
     @Test
-    fun aClassificationLandedAfterTheRowChangedKeepsTheNewerRow() {
-        val store = store()
-        val draft = draft()
-        store.upsert(draft)
-        store.markFailed(draft.id, "GitHub said 422")
+    fun aDrainStillFillsInTopicsNobodyTyped() = runTest {
+        val dir = dir()
+        val store = store(dir)
+        val bookmark = saved()
+        store.upsert(bookmark)
 
-        store.updateTopics(draft.id, listOf("software"))
+        val drained = runner(dir).drain(store.all())
+        runner(dir).writeBack(store, drained)
 
         val after = store.all().single()
-        assertEquals(Bookmark.STATE_FAILED, after.state)
-        assertEquals("GitHub said 422", after.error)
-        assertEquals(listOf("software"), after.topics)
+        assertTrue("the drain should have found a topic for this row", drained.single().topics.isNotEmpty())
+        assertEquals("what the drain wrote is what the store holds", drained.single().topics, after.topics)
+        assertNull(after.error)
+        assertEquals(Bookmark.STATE_PENDING, after.state)
     }
 }

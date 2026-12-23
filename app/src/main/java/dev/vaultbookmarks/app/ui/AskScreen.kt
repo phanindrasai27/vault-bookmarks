@@ -171,8 +171,9 @@ fun AskScreen(onOpenNote: (AskEngine.Citation) -> Unit) {
                         // Always shown, and never conditional. It used to be keyed to a coverage score,
                         // and the score does not separate a question phrased in the page's words from one
                         // phrased in his: measured over the passages shown, forty elliptical questions
-                        // score 0.33 to 1.00 and so do the ordinary ones, with fourteen of the forty
-                        // clearing the "confident" bar. A caveat that disappears on exactly the questions
+                        // score 0.33 to 1.00 and so do the ordinary ones, with 12 of the 38 that were
+                        // scored clearing the "confident" bar (two were refused by the 1.2 BM25 floor
+                        // before coverage was computed). A caveat that disappears on exactly the questions
                         // it is for is worse than no caveat, so the card says the same thing every time.
                         Spacer(Modifier.height(6.dp))
                         Text(

@@ -25,6 +25,11 @@ data class Queued(
     val nextAttemptAt: Long = 0L,
     /** Why it is still waiting, for the app to show and for a test to assert. */
     val reason: String? = null,
+    /**
+     * True once [ClassifyQueue.MAX_ATTEMPTS] was spent. The entry stays so the row is not mistaken for
+     * one that was never attempted: a drain re-queues anything absent from the queue.
+     */
+    val givenUp: Boolean = false,
 )
 
 class ClassifyQueue(private val file: File) {
@@ -38,47 +43,57 @@ class ClassifyQueue(private val file: File) {
 
     fun isQueued(id: String): Boolean = read().any { it.id == id }
 
-    /** The entries whose next attempt has come, earliest first. */
-    fun due(now: Long): List<Queued> = read().filter { it.nextAttemptAt <= now }.sortedBy { it.nextAttemptAt }
+    /** The entries whose next attempt has come, earliest first. Given-up entries never come due. */
+    fun due(now: Long): List<Queued> =
+        read().filter { !it.givenUp && it.nextAttemptAt <= now }.sortedBy { it.nextAttemptAt }
 
     /** When the worker should next wake, or null when nothing is waiting. */
-    fun nextWakeAt(): Long? = read().minOfOrNull { it.nextAttemptAt }
+    fun nextWakeAt(): Long? = read().filterNot { it.givenUp }.minOfOrNull { it.nextAttemptAt }
 
     /** First attempt: 15 minutes from now, so a fresh capture is not retried in a tight loop. */
-    fun schedule(id: String, now: Long, reason: String?) = write(
-        read().filterNot { it.id == id } + Queued(id, 0, now + backoffMillis(0), reason)
-    )
+    fun schedule(id: String, now: Long, reason: String?) = synchronized(lock) {
+        persist(read().filterNot { it.id == id } + Queued(id, 0, now + backoffMillis(0), reason))
+    }
 
     /**
      * A later attempt failed or came back weak. The delay grows to a day and stays there, and after
      * [MAX_ATTEMPTS] the item is dropped from the queue: it keeps the category it has, and the app
      * stops spending the user's battery on it.
      */
-    fun retryLater(id: String, now: Long, reason: String?) {
-        val current = entry(id)
+    fun retryLater(id: String, now: Long, reason: String?) = synchronized(lock) {
+        val current = read().firstOrNull { it.id == id }
         val attempts = (current?.attempts ?: 0) + 1
         val rest = read().filterNot { it.id == id }
+        // The cap has to leave something behind: an entry that is gone reads as "never attempted", and
+        // the next drain would queue the row again with a fresh count and spend the battery again.
         if (attempts > MAX_ATTEMPTS) {
-            write(rest)
-            return
+            persist(rest + Queued(id, attempts, Long.MAX_VALUE, reason, givenUp = true))
+            return@synchronized
         }
-        write(rest + Queued(id, attempts, now + backoffMillis(attempts), reason))
+        persist(rest + Queued(id, attempts, now + backoffMillis(attempts), reason))
     }
 
-    fun done(id: String) = write(read().filterNot { it.id == id })
+    fun done(id: String) = synchronized(lock) { persist(read().filterNot { it.id == id }) }
 
-    fun clear() = write(emptyList())
+    fun clear() = synchronized(lock) { persist(emptyList()) }
 
     private fun read(): List<Queued> {
         if (!file.exists()) return emptyList()
         return try {
             json.decodeFromString<List<Queued>>(file.readText())
         } catch (e: Exception) {
+            // An unreadable file is kept, not overwritten with an empty list on the next write.
+            val aside = File(file.parentFile, file.name + ".corrupt")
+            runCatching {
+                if (aside.exists()) aside.delete()
+                file.renameTo(aside)
+            }
             emptyList()
         }
     }
 
-    private fun write(next: List<Queued>) = synchronized(lock) {
+    /** Callers hold [lock] across the read and the write, so two writers cannot lose each other's work. */
+    private fun persist(next: List<Queued>) {
         val tmp = File(file.parentFile, file.name + ".tmp")
         tmp.writeText(json.encodeToString(next))
         if (!tmp.renameTo(file)) {

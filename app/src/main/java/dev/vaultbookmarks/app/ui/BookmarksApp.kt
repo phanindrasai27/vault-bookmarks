@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -53,6 +54,7 @@ private const val TAB_SETTINGS = 4
 @Composable
 fun BookmarksApp() {
     val context = LocalContext.current
+    val classifyScope = rememberCoroutineScope()
     var tab by rememberSaveable { mutableStateOf(TAB_TODAY) }
     var topicFilter by rememberSaveable { mutableStateOf<String?>(null) }
     val incoming by CaptureBus.incoming.collectAsState()
@@ -197,17 +199,39 @@ fun BookmarksApp() {
                 // library belongs to that row, and the note it points at.
                 val existing = Graph.store.all()
                     .firstOrNull { Links.canonicalKey(it.url) == Links.canonicalKey(capture.url) }
-                val merged = when {
-                    existing == null -> capture
-                    highlight.isBlank() -> existing.copy(line = line.trim().ifBlank { existing.line })
-                    else -> existing.copy(highlight = highlight.trim(), highlightSynced = false)
-                }
+                val merged = mergeAdd(existing, capture, line, highlight, topics)
                 Graph.store.upsert(merged)
+                // A link added by hand is categorised the way a shared one is. The sheet does not wait
+                // for it: the row is already on disk, and the worker drains anything this pass misses.
+                classifyScope.launch { runCatching { Graph.categorize(merged) } }
                 CaptureBus.clear()
                 Sync.enqueue(context)
             },
         )
     }
+}
+
+/**
+ * The row a hand-added link becomes: the new row, or the row already saved with what the form said
+ * applied. A tag he typed is his, so an existing row keeps its tags unless the form carried some, and
+ * a highlight replaces the old one only when he supplied it.
+ */
+fun mergeAdd(
+    existing: Bookmark?,
+    capture: Bookmark,
+    line: String,
+    highlight: String,
+    topics: List<String>,
+): Bookmark {
+    if (existing == null) return capture
+    val typed = topics.map { Tagger.clean(it) }.filter { it.isNotEmpty() }.distinct()
+    return existing.copy(
+        line = line.trim().ifBlank { existing.line },
+        highlight = if (highlight.isBlank()) existing.highlight else highlight.trim(),
+        highlightSynced = if (highlight.isBlank()) existing.highlightSynced else false,
+        topics = if (typed.isEmpty()) existing.topics else typed,
+        topicsManual = existing.topicsManual || typed.isNotEmpty(),
+    )
 }
 
 /** What the sheet hands back becomes a bookmark immediately; the network happens later. */

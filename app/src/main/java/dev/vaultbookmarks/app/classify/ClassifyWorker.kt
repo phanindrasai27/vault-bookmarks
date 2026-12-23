@@ -24,9 +24,7 @@ class ClassifyWorker(context: Context, params: WorkerParameters) : CoroutineWork
     override suspend fun doWork(): Result {
         val queue = Graph.classifyQueue
         val runner = Graph.classify()
-        for (bookmark in runner.drain(Graph.store.all())) {
-            Graph.store.upsert(bookmark)
-        }
+        runner.writeBack(Graph.store, runner.drain(Graph.store.all()))
         val next = queue.nextWakeAt()
         if (next != null) {
             ClassifyWork.enqueue(applicationContext, maxOf(0L, next - System.currentTimeMillis()))
