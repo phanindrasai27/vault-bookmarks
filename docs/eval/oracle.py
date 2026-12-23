@@ -28,7 +28,7 @@ from appextract import passages, readable
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-CLIPS = os.path.join(ROOT, "app", "src", "test", "resources", "clips")
+CLIPS = os.path.join(HERE, "pages")
 DOCS = {"rust": "rust-ownership.html", "vault": "stephango-vault.html", "work": "paulgraham-greatwork.html"}
 TITLES = {"rust": "What Is Ownership?", "vault": "Obsidian vault", "work": "How to Do Great Work"}
 THRESHOLD = 0.40  # the published study's abstention threshold, fixed before the run

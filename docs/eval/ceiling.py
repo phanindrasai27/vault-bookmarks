@@ -23,7 +23,7 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-CLIPS = os.path.join(ROOT, "app", "src", "test", "resources", "clips")
+CLIPS = os.path.join(HERE, "pages")
 sys.path.insert(0, HERE)
 from appextract import passages, readable  # noqa: E402
 

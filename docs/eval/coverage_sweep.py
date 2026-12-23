@@ -21,11 +21,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-CLIPS = os.path.join(ROOT, "app", "src", "test", "resources", "clips")
+CLIPS = os.path.join(HERE, "pages")
 sys.path.insert(0, HERE)
 from appextract import readable  # noqa: E402
 
-# The app's clips, verbatim from app/src/test/resources/clips/clips.json.
+# The app's three clips, as the app's own fixture list names them; the pages are in pages/.
 DOCS = [
     ("c1", "stephango-vault.html", "How I use Obsidian", "the vault is the file system, the app is disposable", ["obsidian", "note-taking"]),
     ("c2", "paulgraham-greatwork.html", "How to do great work", "curiosity, then a pile of notes", ["career", "writing"]),
@@ -329,14 +329,15 @@ def sweep(label, clips, pinned, pinned71=None):
 
 
 def guard(clips):
-    """The five questions the Kotlin test pins, measured on the app's own corpus shape.
+    """The five questions the harness asks in the corpus's own words, on three clips.
 
-    The Kotlin side indexes the three fixture clips, so this has to run on three clips too: printing it
-    from the 157-clip sweep would compare two different configurations and a caption claiming they agree
-    would be wrong, which is worse than having no guard.
+    A Kotlin test used to pin the same five against the app's own coverage function, so that the Python
+    metric and the shipped one could be compared line for line. That test is not in this repository, so
+    this is a printed record of what the harness asks rather than a cross-check, and it is printed on
+    three clips because that is the shape the app's own test used.
     """
     index = Index(clips)
-    print("\nGUARD: the same five questions CoverageGuardTest pins, on three clips")
+    print("\nGUARD: the five questions the harness asks in the corpus's own words, on three clips")
     for q in NATURAL_HARNESS:
         cov, _ = index.coverage(q)
         print("GUARD %.2f | %s" % (round(cov, 2), q))

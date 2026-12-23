@@ -5,8 +5,7 @@ from appextract import readable
 import numpy as np
 from model2vec import StaticModel
 
-base = os.environ.get('EVAL_CLIPS', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
-                                                     'app', 'src', 'test', 'resources', 'clips')) + os.sep
+base = os.environ.get('EVAL_CLIPS', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pages')) + os.sep
 DOCS = {'rust':'rust-ownership.html', 'vault':'stephango-vault.html', 'work':'paulgraham-greatwork.html'}
 text = {k: readable(open(base + f, encoding='utf-8', errors='replace').read()) for k, f in DOCS.items()}
 battery = json.load(open('battery.json'))
