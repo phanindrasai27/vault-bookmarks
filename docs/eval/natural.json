@@ -1,0 +1,151 @@
+{
+ "frozen_at": "2026-12-22",
+ "note": "The natural class: each in-corpus question rewritten the way a person would type it, keeping the same fact as the answer. Hand-written by the author, not model-generated, and the report says so. The five harness questions are kept alongside them. One item (rewrite 3, of in-corpus 3) was removed on 2026-12-22 after an independent answerability pass: 'any of this' has no antecedent in the question, which is vagueness rather than ellipsis. Removed, not reworded, because rewording after seeing the number is a fit.",
+ "items": [
+  {
+   "question": "what does ownership actually do for a program",
+   "rewrite_of": 1,
+   "gold_phrase": "how a Rust program manages memory"
+  },
+  {
+   "question": "how does rust keep track of what memory belongs to what",
+   "rewrite_of": 2,
+   "gold_phrase": "a system of ownership with a set of rules that the compiler checks"
+  },
+  {
+   "question": "when you take things off the stack, what order do they come off in",
+   "rewrite_of": 4,
+   "gold_phrase": "removes the values in the opposite order"
+  },
+  {
+   "question": "what's it called when you add something to the top of the stack",
+   "rewrite_of": 5,
+   "gold_phrase": "pushing onto the stack"
+  },
+  {
+   "question": "where does a value go when you don't know its size until it runs",
+   "rewrite_of": 6,
+   "gold_phrase": "must be stored on the heap"
+  },
+  {
+   "question": "what comes back when you ask the allocator for room",
+   "rewrite_of": 7,
+   "gold_phrase": "returns a pointer"
+  },
+  {
+   "question": "why is putting something on the stack cheaper than asking the heap for space",
+   "rewrite_of": 8,
+   "gold_phrase": "the allocator never has to search for a place to store new data"
+  },
+  {
+   "question": "why does reading something from the heap take longer",
+   "rewrite_of": 9,
+   "gold_phrase": "you have to follow a pointer"
+  },
+  {
+   "question": "what happens to a value when the thing that owns it ends",
+   "rewrite_of": 10,
+   "gold_phrase": "the value will be dropped"
+  },
+  {
+   "question": "what is obsidian for, in his words",
+   "rewrite_of": 11,
+   "gold_phrase": "think, take notes, write essays"
+  },
+  {
+   "question": "what idea is his note-taking built around",
+   "rewrite_of": 12,
+   "gold_phrase": "file over app philosophy"
+  },
+  {
+   "question": "if I want something to still exist in ten years, what does it have to be",
+   "rewrite_of": 13,
+   "gold_phrase": "files you can control"
+  },
+  {
+   "question": "what does he use to grab articles off the web",
+   "rewrite_of": 14,
+   "gold_phrase": "Obsidian Web Clipper"
+  },
+  {
+   "question": "how does he keep the same notes on his laptop and phone",
+   "rewrite_of": 15,
+   "gold_phrase": "Obsidian Sync"
+  },
+  {
+   "question": "why no folders",
+   "rewrite_of": 16,
+   "gold_phrase": "many of my entries belong to more than one area of thought"
+  },
+  {
+   "question": "how does he group his notes instead",
+   "rewrite_of": 17,
+   "gold_phrase": "the categories property"
+  },
+  {
+   "question": "what's the point of those admin folders",
+   "rewrite_of": 18,
+   "gold_phrase": "don’t show up in the file navigation"
+  },
+  {
+   "question": "what goes into his daily notes",
+   "rewrite_of": 19,
+   "gold_phrase": "I do not write anything in daily notes"
+  },
+  {
+   "question": "what are the clippings for",
+   "rewrite_of": 20,
+   "gold_phrase": "things other people wrote, mostly essays and articles"
+  },
+  {
+   "question": "when did he write this",
+   "rewrite_of": 21,
+   "gold_phrase": "July 2023"
+  },
+  {
+   "question": "what should the work you pick give you",
+   "rewrite_of": 22,
+   "gold_phrase": "a natural aptitude for, that you have a deep interest in, and that offers scope to do great work"
+  },
+  {
+   "question": "what is the engine and the rudder",
+   "rewrite_of": 23,
+   "gold_phrase": "excited curiosity"
+  },
+  {
+   "question": "how does knowledge grow",
+   "rewrite_of": 24,
+   "gold_phrase": "Knowledge expands fractally"
+  },
+  {
+   "question": "what do the edges look like once you're close",
+   "rewrite_of": 25,
+   "gold_phrase": "they turn out to be full of gaps"
+  },
+  {
+   "question": "where do a lot of discoveries start",
+   "rewrite_of": 26,
+   "gold_phrase": "asking questions about things that everyone else took for granted"
+  },
+  {
+   "question": "should I bother with ideas nobody else likes",
+   "rewrite_of": 27,
+   "gold_phrase": "outlier ideas"
+  },
+  {
+   "question": "what if the thing you're excited about is something everyone else ignores",
+   "rewrite_of": 28,
+   "gold_phrase": "as good a bet as you"
+  },
+  {
+   "question": "where do the biggest discoveries tend to come from",
+   "rewrite_of": 29,
+   "gold_phrase": "noticing connections between different fields"
+  },
+  {
+   "question": "what will the great work probably turn out to be",
+   "rewrite_of": 30,
+   "gold_phrase": "a project of your own"
+  }
+ ]
+}

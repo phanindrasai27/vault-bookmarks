@@ -1,0 +1,16 @@
+{
+ "frozen_at": "2026-12-21",
+ "note": "The vocabulary traps, moved out of matched.py so every runner reads the same ten.",
+ "questions": [
+  "how much does it cost to own a heap of scrap metal",
+  "what is the stack size limit in the jvm",
+  "how do i borrow money for a house",
+  "what is the boiling point of a rust remover",
+  "who owns the copyright of a clipping service",
+  "how many calories are in a stack of pancakes",
+  "what is the drop rate of a rare item in world of warcraft",
+  "how do i take notes during a job interview",
+  "what is the price of an obsidian knife",
+  "how do i publish a book on amazon"
+ ]
+}

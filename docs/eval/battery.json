@@ -1,0 +1,265 @@
+{
+ "frozen_at": "2026-12-21",
+ "corpus": {
+  "rust": "rust-ownership.html",
+  "vault": "stephango-vault.html",
+  "work": "paulgraham-greatwork.html"
+ },
+ "in_corpus": [
+  {
+   "doc": "rust",
+   "question": "what does ownership govern",
+   "gold_phrase": "how a Rust program manages memory"
+  },
+  {
+   "doc": "rust",
+   "question": "how does rust manage memory",
+   "gold_phrase": "a system of ownership with a set of rules that the compiler checks"
+  },
+  {
+   "doc": "rust",
+   "question": "does ownership slow the program down while it runs",
+   "gold_phrase": "None of the features of ownership will slow down your program"
+  },
+  {
+   "doc": "rust",
+   "question": "in which order does the stack remove values",
+   "gold_phrase": "removes the values in the opposite order"
+  },
+  {
+   "doc": "rust",
+   "question": "what is adding data to the stack called",
+   "gold_phrase": "pushing onto the stack"
+  },
+  {
+   "doc": "rust",
+   "question": "where must data of unknown size at compile time be stored",
+   "gold_phrase": "must be stored on the heap"
+  },
+  {
+   "doc": "rust",
+   "question": "what does the memory allocator return",
+   "gold_phrase": "returns a pointer"
+  },
+  {
+   "doc": "rust",
+   "question": "why is pushing to the stack faster than allocating on the heap",
+   "gold_phrase": "the allocator never has to search for a place to store new data"
+  },
+  {
+   "doc": "rust",
+   "question": "why is accessing heap data slower than stack data",
+   "gold_phrase": "you have to follow a pointer"
+  },
+  {
+   "doc": "rust",
+   "question": "what happens to a value when its owner goes out of scope",
+   "gold_phrase": "the value will be dropped"
+  },
+  {
+   "doc": "vault",
+   "question": "what does he use obsidian for",
+   "gold_phrase": "think, take notes, write essays"
+  },
+  {
+   "doc": "vault",
+   "question": "which philosophy does his note-taking adhere to",
+   "gold_phrase": "file over app philosophy"
+  },
+  {
+   "doc": "vault",
+   "question": "what must digital artifacts be if you want them to last",
+   "gold_phrase": "files you can control"
+  },
+  {
+   "doc": "vault",
+   "question": "which tool does he use to save articles and pages from the web",
+   "gold_phrase": "Obsidian Web Clipper"
+  },
+  {
+   "doc": "vault",
+   "question": "what does he use to sync notes between desktop phone and tablet",
+   "gold_phrase": "Obsidian Sync"
+  },
+  {
+   "doc": "vault",
+   "question": "why does he avoid folders",
+   "gold_phrase": "many of my entries belong to more than one area of thought"
+  },
+  {
+   "doc": "vault",
+   "question": "how are his notes primarily organized",
+   "gold_phrase": "the categories property"
+  },
+  {
+   "doc": "vault",
+   "question": "what do the admin folders do",
+   "gold_phrase": "don’t show up in the file navigation"
+  },
+  {
+   "doc": "vault",
+   "question": "what does he write in daily notes",
+   "gold_phrase": "I do not write anything in daily notes"
+  },
+  {
+   "doc": "vault",
+   "question": "what are clippings for",
+   "gold_phrase": "things other people wrote, mostly essays and articles"
+  },
+  {
+   "doc": "work",
+   "question": "when was this essay written",
+   "gold_phrase": "July 2023"
+  },
+  {
+   "doc": "work",
+   "question": "what three qualities does the work you choose need",
+   "gold_phrase": "a natural aptitude for, that you have a deep interest in, and that offers scope to do great work"
+  },
+  {
+   "doc": "work",
+   "question": "what is both the engine and the rudder of great work",
+   "gold_phrase": "excited curiosity"
+  },
+  {
+   "doc": "work",
+   "question": "how does knowledge expand",
+   "gold_phrase": "Knowledge expands fractally"
+  },
+  {
+   "doc": "work",
+   "question": "what do the edges of knowledge turn out to be up close",
+   "gold_phrase": "they turn out to be full of gaps"
+  },
+  {
+   "doc": "work",
+   "question": "where have many discoveries come from",
+   "gold_phrase": "asking questions about things that everyone else took for granted"
+  },
+  {
+   "doc": "work",
+   "question": "what should you chase even if other people are not interested",
+   "gold_phrase": "outlier ideas"
+  },
+  {
+   "doc": "work",
+   "question": "what should you do if you are excited about something everyone ignores",
+   "gold_phrase": "as good a bet as you"
+  },
+  {
+   "doc": "work",
+   "question": "where do some of the biggest discoveries come from",
+   "gold_phrase": "noticing connections between different fields"
+  },
+  {
+   "doc": "work",
+   "question": "what will great work probably be on",
+   "gold_phrase": "a project of your own"
+  }
+ ],
+ "out_of_corpus": [
+  {
+   "question": "who won the 1998 world cup"
+  },
+  {
+   "question": "what is the capital of france"
+  },
+  {
+   "question": "how much does a wedding cost in chennai"
+  },
+  {
+   "question": "what is the best sourdough hydration ratio"
+  },
+  {
+   "question": "how do i reset a kubernetes deployment"
+  },
+  {
+   "question": "what is the boiling point of mercury"
+  },
+  {
+   "question": "which company makes the pixel phone"
+  },
+  {
+   "question": "how many moons does jupiter have"
+  },
+  {
+   "question": "what is the current repo rate in india"
+  },
+  {
+   "question": "how do i renew a passport"
+  },
+  {
+   "question": "how tall is mount everest"
+  },
+  {
+   "question": "what is the speed of light in a vacuum"
+  },
+  {
+   "question": "how do i file gst returns"
+  },
+  {
+   "question": "what is the best time of year to visit japan"
+  },
+  {
+   "question": "how do vaccines work"
+  },
+  {
+   "question": "what is the population of brazil"
+  },
+  {
+   "question": "how do i change a car tyre"
+  },
+  {
+   "question": "what does a notary public do"
+  },
+  {
+   "question": "how many calories are in a banana"
+  },
+  {
+   "question": "what is compound interest"
+  }
+ ],
+ "near_miss": [
+  {
+   "doc": "vault",
+   "question": "how much does obsidian sync cost per month"
+  },
+  {
+   "doc": "vault",
+   "question": "how many notes are in his vault"
+  },
+  {
+   "doc": "vault",
+   "question": "what font does he use in obsidian"
+  },
+  {
+   "doc": "rust",
+   "question": "what year was the rust book first published"
+  },
+  {
+   "doc": "rust",
+   "question": "how large can the heap grow in rust"
+  },
+  {
+   "doc": "rust",
+   "question": "what error number does the compiler print for a moved value"
+  },
+  {
+   "doc": "rust",
+   "question": "how many chapters are in the rust book",
+   "note": "replaced 2026-12-21: the original item was answerable from the page ('it does take some time to get used to'), so it measured nothing"
+  },
+  {
+   "doc": "work",
+   "question": "how many hours a week does paul graham say to work"
+  },
+  {
+   "doc": "work",
+   "question": "which programming language does paul graham recommend learning first"
+  },
+  {
+   "doc": "work",
+   "question": "how much money did paul graham make from this essay"
+  }
+ ]
+}

@@ -16,3 +16,28 @@ jobs:
           java-version: '17'
       - name: Build debug APK and run local unit tests
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+  report-pdf:
+    # 22.04 because wkhtmltopdf, which the render script needs, has no installation candidate on 24.04.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install pandoc, wkhtmltopdf and pdftotext
+        run: sudo apt-get update && sudo apt-get install -y pandoc wkhtmltopdf poppler-utils xvfb
+      - name: Rebuild the report PDF and compare its text with the committed one
+        # The renderer's bytes depend on the pandoc and wkhtmltopdf versions, so this compares the text of
+        # the rebuilt PDF with the text of the committed one: a markdown edit that was not re-rendered
+        # fails here, and a different renderer does not. Three consequences worth knowing. It leaves a
+        # modified PDF in the working tree on every run, because the bytes differ even when the text does
+        # not; that is fine in CI and confusing locally. The apt packages are not version-pinned, so an
+        # apt change that altered the extracted text would fail this with no code change behind it. And
+        # layout drift is not caught: a CSS change or a table width that renders badly keeps its words,
+        # so the text still matches.
+        run: |
+          pdftotext docs/paper/elliptical-questions.pdf /tmp/committed.txt
+          xvfb-run -a sh docs/paper/build-pdf.sh
+          pdftotext docs/paper/elliptical-questions.pdf /tmp/rebuilt.txt
+          diff -u /tmp/committed.txt /tmp/rebuilt.txt
