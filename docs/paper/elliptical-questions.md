@@ -249,7 +249,7 @@ ranks first. Thresholds were fixed before the run.
   no-answer score decides refusal.
 
 The reader is `csarron/mobilebert-uncased-squad-v2`, exported to ONNX and dynamically quantised to int8
-at 26.6 MB.
+at 30,511,266 bytes.
 
 **Well formed questions, n = 30, same chunk:** a 23/30 answered, 17/23 = 73.9% (54-87); b 23/30, 15/23 =
 65.2% (45-81); c 23/30, 16/23 = 69.6% (49-84). These are head-on figures. With the no-answer decision
@@ -271,7 +271,7 @@ is 9%.
 | c, full pipeline | 5/40 | 2/40 | 3/40 | 35/40 |
 
 This is the floor the report claims, and it is weaker than the first ten-item run suggested, where every
-arm was right zero times. Handed the paragraph that contains the answer, a 26.6 MB int8 reader returns
+arm was right zero times. Handed the paragraph that contains the answer, a 30.5 MB int8 reader returns
 the answering sentence twice in forty and abstains thirty-five times. The component that fails is the
 no-answer head, which decides whether a passage answers the question. The span head was barely exercised in
 the answers this section reports, and that turned out to be a statement about the decision rather than about
@@ -290,7 +290,7 @@ the answering sentence, not find that the page says it.
 
 ## 6. What the reader result means
 
-The arms are the phone-sized alternative: a 26.6 MB int8 MobileBERT SQuAD 2.0 reader, and a static
+The arms are the phone-sized alternative: a 30.5 MB int8 MobileBERT SQuAD 2.0 reader, and a static
 embedding pass that costs 1.3 ms a query. Both were measured on one desktop core. Nothing in this report
 is a phone measurement, and the app that ships does not run either of them on the answer path: it sends
 the passages and the question to a hosted model and streams the answer back. The extractive reader was
@@ -421,7 +421,7 @@ head trained with a null stays unconfident where the null would have won is ther
 untested by this run.
 
 **What the run shows, on this report's own files.** Removing the no-answer path does not turn the reader into
-a reader. With the comparison deleted, the 26.6 MB reader returns the answering phrase 2 times in 39, interval
+a reader. With the comparison deleted, the 30.5 MB reader returns the answering phrase 2 times in 39, interval
 1.4 to 16.9, and lands inside the sentence that carries it 16 times in 39, interval 27.1 to 56.6, both Wilson
 at 95%. Against the same reader on ordinary questions in the same condition, 11 of 30 at the phrase and 27 of
 30 at the sentence, both counted by character range, it recovers 14.0% of the distance to the ceiling on the
@@ -484,8 +484,9 @@ head was barely exercised" was true of the answers and false of the search. The 
 the decoder renders with spaces as a mismatch, so one item failed containment where its span was literally
 the answer; that is fixed and has a regression test. The forced spans land in the right place and overlap the
 gold phrase 13 times in 39, sit in the right place with the wrong content 3 times, and in the wrong place 23
-times. A span placed at random lands inside the gold sentence 11.6% of the time, and the exact rate is at or
-below that floor under the deleted comparison: 3 observed against 4.90 expected, p = 0.89.
+times. A span placed at random lands inside the gold sentence 12.6% of the time on average - the mean of the
+per-item chance floors, which sum to 4.90 expected hits over the 39 - and the exact rate is at or below that
+floor under the deleted comparison: 3 observed against 4.90 expected, p = 0.89.
 
 **7.2 What is not run.** The blind judge has been run on the deletion arm's spans and on neither of the two
 SQuAD 1 readers', whose spans come from the second lane's run; its first round is described in section 8.
@@ -674,7 +675,7 @@ its own retrieval is refusal, which is a different component from sentence selec
 
 Arms b and c refuse identically because both gate on the same no-answer score over the same chunk; that
 identity is a property of the design and is not evidence. What is evidence is accuracy: 15/23 against
-16/23, well inside the interval. So the 26.6 MB reader earns its place, if at all, as a sufficiency
+16/23, well inside the interval. So the 30.5 MB reader earns its place, if at all, as a sufficiency
 judge, and the sentence can come from a 1.3 ms static-embedding pass.
 
 ## 12. Reproduction
@@ -689,18 +690,28 @@ of theirs is committed, so this report claims no ceiling, and `ceiling-run.md` r
 does record is not a result. The oracle control was written after a review pointed out that an earlier
 draft cited numbers no script produced.
 
-**The reader, and what it took to check it.** The reader is `mobilebert-qa-int8.onnx`, 26.6 MB, sha256
-`86bbda1ada9f0f1cb78348ad65aeaf988436de19239f4b99bd90b258913f49ba`. It is not in this repository because of
-its size, and it was **rebuilt rather than restored**: the export recipe in `docs/eval/README.md` builds it from
-`csarron/mobilebert-uncased-squad-v2` at revision `6d49c30d06c6042041039f6fe076b011f0c2053c`, `torch.onnx` at
-opset 14 and then onnxruntime dynamic quantisation to QInt8, with the tokenizer from the same revision.
-Rebuilding with the current toolchain produces a 30.5 MB file rather than the 26.6 MB one the runs used, so the
-recipe reproduces the model's behaviour and not its bytes - which is why the comparison against the published
-26.6 MB export is a reproduction rather than a coincidence of sizes. Gate 2 in
-`docs/eval/runs/falsifier-no-answer-removed.md` is the check on that: the published counts for arms a, b and c
-come back as 12/40 and 3/40, 5/40 and 0/40, 5/40 and 2/40. The item set is untouched by any of this in either
-direction, because the forty elliptical questions are `paraphrase.json` and the battery is `battery.json`, both
+**The reader, and what it took to check it.** The reader these runs used is `mobilebert-qa-int8.onnx`,
+**30,511,266 bytes**, sha256 `86bbda1ada9f0f1cb78348ad65aeaf988436de19239f4b99bd90b258913f49ba`. It is not in
+this repository because of its size, and it was **rebuilt rather than restored**: the export recipe in
+`docs/eval/README.md` builds it from `csarron/mobilebert-uncased-squad-v2` at revision
+`6d49c30d06c6042041039f6fe076b011f0c2053c`, `torch.onnx` at opset 14 and then onnxruntime dynamic quantisation to
+QInt8, with the tokenizer from the same revision. The published export this report compares against is a
+different and smaller file, **26.6 MB**, and it is not in this repository either; rebuilding from the recipe
+reproduces the model's behaviour rather than its bytes, and gate 2 in
+`docs/eval/runs/falsifier-no-answer-removed.md` is the check on that, because the published counts for arms a, b
+and c come back as 12/40 and 3/40, 5/40 and 0/40, 5/40 and 2/40. The item set is untouched by any of this in
+either direction: the forty elliptical questions are `paraphrase.json` and the battery is `battery.json`, both
 committed and read by the scripts rather than produced by the export.
+
+**The hash is attested, not verifiable here.** None of that can be checked against the weights, because the
+weights are not in this repository: nobody can recompute the sha256 from the tree. The digest and the byte count
+are attested by six committed run records that agree with each other -
+`docs/eval/noanswer-out/mobilebert/results.md`, `docs/eval/noanswer-out/mobilebert-fixed/results.md`,
+`docs/eval/runs/falsifier-no-answer-removed.md`, `docs/eval/runs/open-defect-cross-model-rows.md`,
+`docs/eval/answers/arms-answers.json` and `docs/eval/answers/oracle-answers.json` - each written by a run that
+loaded the file. That is evidence about the records rather than about the file, and this report should not be
+read as more. A reader who wants the file itself rebuilds it from the recipe and compares behaviour, which is
+what gate 2 does; a reader who wants the numbers checks the per-item logs, which are committed.
 
 The no-answer-removed run is in the tree as `noanswer.py`, with its run records and per-item logs under
 `docs/eval/noanswer-out/`, and the per-item answers for the arms and oracle runs under `docs/eval/answers/`,

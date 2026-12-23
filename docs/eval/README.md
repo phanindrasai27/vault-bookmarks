@@ -42,7 +42,7 @@ Python 3.10 with `onnxruntime`, `transformers` and `model2vec`, and two model ex
 directory:
 
 - `mobilebert-qa-int8.onnx` and `mb-tok/`, from `csarron/mobilebert-uncased-squad-v2`, exported and
-  dynamically quantised to int8 (26.6 MB);
+  dynamically quantised to int8 (30,511,266 bytes, the file the committed run records name);
 - `minishlab/potion-base-8M`, which `model2vec` fetches by name.
 
 ## Rebuilding the reader model
@@ -74,10 +74,11 @@ ONNX and quantised to int8 with onnxruntime:
     tok.save_pretrained("mb-tok")
     PY
 
-That writes the fp32 export, the int8 file the arms load, and the tokenizer directory. The sizes depend on
-the exporter: with torch 2.14 and onnxruntime 1.23 this gives a 30.5 MB int8 file where the runs used a
-26.6 MB one, so the recipe reproduces the model's behaviour rather than its bytes. It was checked by running
-both files over the first ten in-corpus items, and the predicted spans are identical on ten of ten.
+That writes the fp32 export, the int8 file the arms load, and the tokenizer directory. The bytes depend on
+the exporter: with torch 2.14 and onnxruntime 1.23 this gives the 30,511,266-byte file the committed run
+records name, so the recipe reproduces the model's behaviour and not a fixed digest. It was checked by running
+the rebuilt file and the export the published runs used - a different, 26.6 MB file that is not in this
+repository - over the first ten in-corpus items, and the predicted spans are identical on ten of ten.
 
 So the sweep and the battery builders run from a checkout with no model files at all, and the arms need this
 export step before they will start.
