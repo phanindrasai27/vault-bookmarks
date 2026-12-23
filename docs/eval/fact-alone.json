@@ -1,0 +1,182 @@
+[
+ {
+  "rewrite_of": 1,
+  "fact": "how a Rust program manages memory",
+  "source_question": "what does ownership govern",
+  "rewrite": "How does Rust handle memory management?"
+ },
+ {
+  "rewrite_of": 2,
+  "fact": "a system of ownership with a set of rules that the compiler checks",
+  "source_question": "how does rust manage memory",
+  "rewrite": "What ownership system does Rust use to let the compiler verify memory safety?"
+ },
+ {
+  "rewrite_of": 3,
+  "fact": "None of the features of ownership will slow down your program",
+  "source_question": "does ownership slow the program down while it runs",
+  "rewrite": "Will using ownership make my code run slower?"
+ },
+ {
+  "rewrite_of": 4,
+  "fact": "removes the values in the opposite order",
+  "source_question": "in which order does the stack remove values",
+  "rewrite": "Does a stack pop items in the reverse sequence they were added?"
+ },
+ {
+  "rewrite_of": 5,
+  "fact": "pushing onto the stack",
+  "source_question": "what is adding data to the stack called",
+  "rewrite": "What's the term for placing an item onto the stack?"
+ },
+ {
+  "rewrite_of": 6,
+  "fact": "must be stored on the heap",
+  "source_question": "where must data of unknown size at compile time be stored",
+  "rewrite": "If the size of some data isn't known until the program runs, where does it have to live?"
+ },
+ {
+  "rewrite_of": 7,
+  "fact": "returns a pointer",
+  "source_question": "what does the memory allocator return",
+  "rewrite": "Does the memory allocator give back a pointer?"
+ },
+ {
+  "rewrite_of": 8,
+  "fact": "the allocator never has to search for a place to store new data",
+  "source_question": "why is pushing to the stack faster than allocating on the heap",
+  "rewrite": "What makes stack operations quicker than heap allocation since the allocator doesn't need to hunt for available memory?"
+ },
+ {
+  "rewrite_of": 9,
+  "fact": "you have to follow a pointer",
+  "source_question": "why is accessing heap data slower than stack data",
+  "rewrite": "What causes reading from the heap to take longer than reading from the stack?"
+ },
+ {
+  "rewrite_of": 10,
+  "fact": "the value will be dropped",
+  "source_question": "what happens to a value when its owner goes out of scope",
+  "rewrite": "When a variable goes out of scope, what happens to the data it was holding?"
+ },
+ {
+  "rewrite_of": 11,
+  "fact": "think, take notes, write essays",
+  "source_question": "what does he use obsidian for",
+  "rewrite": "What are the main tasks he handles in Obsidian?"
+ },
+ {
+  "rewrite_of": 12,
+  "fact": "file over app philosophy",
+  "source_question": "which philosophy does his note-taking adhere to",
+  "rewrite": "What is the core principle behind his approach to note-taking?"
+ },
+ {
+  "rewrite_of": 13,
+  "fact": "files you can control",
+  "source_question": "what must digital artifacts be if you want them to last",
+  "rewrite": "What kind of files should you use if you want to make sure your work stays accessible over time?"
+ },
+ {
+  "rewrite_of": 14,
+  "fact": "Obsidian Web Clipper",
+  "source_question": "which tool does he use to save articles and pages from the web",
+  "rewrite": "What is the name of the tool he uses to clip web pages and articles?"
+ },
+ {
+  "rewrite_of": 15,
+  "fact": "Obsidian Sync",
+  "source_question": "what does he use to sync notes between desktop phone and tablet",
+  "rewrite": "Which app does he rely on to keep his notes in sync across his desktop, phone, and tablet?"
+ },
+ {
+  "rewrite_of": 16,
+  "fact": "many of my entries belong to more than one area of thought",
+  "source_question": "why does he avoid folders",
+  "rewrite": "What's the reason he doesn't use folders, given that a lot of his notes fall under multiple topics?"
+ },
+ {
+  "rewrite_of": 17,
+  "fact": "the categories property",
+  "source_question": "how are his notes primarily organized",
+  "rewrite": "What property determines the main way his notes are grouped?"
+ },
+ {
+  "rewrite_of": 18,
+  "fact": "don’t show up in the file navigation",
+  "source_question": "what do the admin folders do",
+  "rewrite": "Can you explain what the admin folders are used for?"
+ },
+ {
+  "rewrite_of": 19,
+  "fact": "I do not write anything in daily notes",
+  "source_question": "what does he write in daily notes",
+  "rewrite": "Does he actually put any content into his daily notes?"
+ },
+ {
+  "rewrite_of": 20,
+  "fact": "things other people wrote, mostly essays and articles",
+  "source_question": "what are clippings for",
+  "rewrite": "What is the purpose of clippings, which are typically saved essays or articles?"
+ },
+ {
+  "rewrite_of": 21,
+  "fact": "July 2023",
+  "source_question": "when was this essay written",
+  "rewrite": "What month and year was this essay published?"
+ },
+ {
+  "rewrite_of": 22,
+  "fact": "a natural aptitude for, that you have a deep interest in, and that offers scope to do great work",
+  "source_question": "what three qualities does the work you choose need",
+  "rewrite": "What are the three characteristics that should define the job you pick?"
+ },
+ {
+  "rewrite_of": 23,
+  "fact": "excited curiosity",
+  "source_question": "what is both the engine and the rudder of great work",
+  "rewrite": "What drives and guides successful projects?"
+ },
+ {
+  "rewrite_of": 24,
+  "fact": "Knowledge expands fractally",
+  "source_question": "how does knowledge expand",
+  "rewrite": "What pattern does the growth of knowledge follow?"
+ },
+ {
+  "rewrite_of": 25,
+  "fact": "they turn out to be full of gaps",
+  "source_question": "what do the edges of knowledge turn out to be up close",
+  "rewrite": "When you get right up close to the boundaries of what we know, what do you actually find?"
+ },
+ {
+  "rewrite_of": 26,
+  "fact": "asking questions about things that everyone else took for granted",
+  "source_question": "where have many discoveries come from",
+  "rewrite": "What is the source of many significant discoveries?"
+ },
+ {
+  "rewrite_of": 27,
+  "fact": "outlier ideas",
+  "source_question": "what should you chase even if other people are not interested",
+  "rewrite": "What kinds of unconventional ideas are worth pursuing even when nobody else seems to care about them?"
+ },
+ {
+  "rewrite_of": 28,
+  "fact": "as good a bet as you",
+  "source_question": "what should you do if you are excited about something everyone ignores",
+  "rewrite": "Is it wise to pursue something that excites you but that everyone else overlooks?"
+ },
+ {
+  "rewrite_of": 29,
+  "fact": "noticing connections between different fields",
+  "source_question": "where do some of the biggest discoveries come from",
+  "rewrite": "What's a common source for major breakthroughs?"
+ },
+ {
+  "rewrite_of": 30,
+  "fact": "a project of your own",
+  "source_question": "what will great work probably be on",
+  "rewrite": "Can you tell me about a project you've worked on yourself?"
+ }
+]
