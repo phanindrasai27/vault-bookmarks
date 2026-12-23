@@ -31,6 +31,8 @@ measurements starts here, not there.
 | `traps.json` | the ten vocabulary traps, moved out of `matched.py` so every runner reads the same ten |
 | `appextract.py` | the app's HTML-to-text reduction, in Python, so the pages become the same passages |
 | `ceiling-run.md`, `matched-comparison.md`, `paraphrase-and-arms.md`, `reader-battery.md` | the run records, including the ones a later run superseded and the corrections that superseded them |
+| `runs/falsifier-no-answer-removed.md`, `runs/falsifier-elliptical-per-item.json`, `runs/falsifier-anchor-per-item.json` | the falsifier's record: the run summary with its gate tables, and the two per-item logs that hold the row behind every rate, with the paragraph hash, context start, span offsets, span score and null score |
+| `runs/oracle-masked.txt`, `runs/oracle-unmasked.txt` | the two oracle runs' full output, whose counter lines carry the span-position figure: 70 of 80 reader calls outside the context unmasked, 0 of 80 masked, with identical decision counts |
 
 ## What they need
 

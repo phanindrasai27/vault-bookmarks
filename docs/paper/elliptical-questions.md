@@ -314,7 +314,9 @@ question in the asker's own words, does not extract even when the answering sent
 One correction, because the first version of this section described the span head from the answers it gave
 rather than from the search that produced them. The span search in `oracle.py` was not restricted to the
 context. The encoding puts the question first and the argmax ran over the whole sequence, so on the
-published path 70 of 80 reader calls had their best span inside the question. With the no-answer comparison
+published path 70 of 80 reader calls had their best span inside the question (the counter line in
+`docs/eval/runs/oracle-unmasked.txt`; 80 is 40 items times two arms, one call each, and the masked run,
+`docs/eval/runs/oracle-masked.txt`, reads 0 of 80). With the no-answer comparison
 on, the null hid the consequence, and masking changes no number this section reports: the answered set is 5
 of 40 for both arm b and arm c, and the right set is 2 of 40 for c, item for item, with and without the
 mask. What masking changes is where the model was looking. "The span head was barely exercised" was true of
@@ -348,10 +350,13 @@ conditions.
 
 **Before anything is read, the published numbers are reproduced.** Arm a answers 12 of 40 and is right 3,
 arm b answers 5 and is right 0, arm c answers 5 and is right 2. Item 1, whose gold is the known grading
-artifact, is excluded from the primary count, leaving 39.
+artifact, is excluded from the primary count, leaving 39. These are the gate-2 rows of
+`docs/eval/runs/falsifier-no-answer-removed.md`, beside the published numbers they reproduce.
 
 **The result.** Scored at the span, which is the only metric that can decide this, arm c returns the gold
-phrase exactly 2 times in 39 (5.1%, 95% interval 1 to 17). It returns a span containing the phrase 8 times, a
+phrase exactly 2 times in 39 (5.1%, 95% interval 1 to 17). Every count in this paragraph is a row in
+`docs/eval/runs/falsifier-elliptical-per-item.json` and is totalled in
+`docs/eval/runs/falsifier-no-answer-removed.md`. It returns a span containing the phrase 8 times, a
 span contained by the phrase 6 times, and at the sentence level the paper's own scorer gives the same 2 of 39.
 A span placed at random inside these paragraphs lands inside the gold sentence 11.6% of the time, so the
 sentence-level rate is below chance. Of the 39 forced spans, 13 sit in the right place and overlap the phrase,
@@ -373,7 +378,9 @@ nothing about whether the library holds the answer.
 **Two numbers in this run are new.** The first is a comparison the report did not have: the same reader, the
 same 700-character paragraph unit, the same scoring, on two question forms. On the thirty well-formed
 questions, each handed the paragraph containing its gold phrase with the no-answer path removed, the reader
-returns the gold phrase exactly 11 times in 30 (36.7%, 95% interval 22 to 54). On the forty elliptical
+returns the gold phrase exactly 11 times in 30 (36.7%, 95% interval 22 to 54), the gate-4 rows of
+`docs/eval/runs/falsifier-no-answer-removed.md` with the per-item rows in
+`docs/eval/runs/falsifier-anchor-per-item.json`. On the forty elliptical
 questions under the identical treatment it returns it 2 times in 39 (5.1%). The paragraph unit is therefore
 not the binding constraint on this reader; the question form is. That is the strongest single result in the
 run, and it is a fact about the class rather than about the model's size.
@@ -401,6 +408,17 @@ and whether it restates the question, needs a hosted model call and was not run;
 guessed at. One reader, one corpus, thirty-nine items. The competence anchor clears its gate at 36.7% but with
 an interval whose floor is 22%, so the anchor is the weakest link in the chain and a second reader would be
 the next thing to add.
+
+**What is committed, and what it takes to check it.** The reader is `mobilebert-qa-int8.onnx`, 30,511,266
+bytes, sha256 `86bbda1ada9f0f1cb78348ad65aeaf988436de19239f4b99bd90b258913f49ba`. It was rebuilt rather than
+restored, by the export recipe in `docs/eval/README.md`, from `csarron/mobilebert-uncased-squad-v2` at revision
+`6d49c30d06c6042041039f6fe076b011f0c2053c`, `torch.onnx` at opset 14 and then onnxruntime dynamic
+quantisation to QInt8, with the tokenizer from the same revision. The export is 30.5 MB where the published
+runs used 26.6 MB, and the gate-2 reproduction is the evidence that it behaves the same: arms a, b and c
+reproduce item for item. The model is not in the repository because of its size, so the per-item logs carry
+the paragraph hash, the context start, the span offsets, the span text, the span score, the null score and
+both metrics, which is what lets someone check every rate in
+`docs/eval/runs/falsifier-no-answer-removed.md` by counting fields rather than re-running.
 
 ## 7. What this does not support
 
