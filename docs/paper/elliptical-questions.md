@@ -603,13 +603,29 @@ The single item it has ever dropped is 14, under the frozen scorer, whose hyphen
 which the corrected scorer fixes. That is why `location` is the metric and the returned-unit field is a
 convenience nobody should print.
 
-**What the head-off condition leaves unproven.** The comparison that would settle whether the head-off
-condition simulates a reader that never refuses is a within-model one, and it is not available from committed
-files: the MobileBERT SQuAD 1 export that would supply it has no per-item log in this repository, so its 22 of
-39 is not printed and no gap is claimed from it. What the committed files do show is two readers 46.4 and 49.0
-points below their own 27 of 30 ceiling (17 and 16 of 39 against 90.0%), and a difference of one item between
-them moves neither gap. So this report cannot say what a reader would do if it had no null at all, only what
-one particular edit to a reader with a null did.
+**What the head-off condition leaves unproven.** The comparison that would settle whether deleting the null
+simulates a reader that never had one is now available, because a reader that never had one exists and its
+per-item log is committed: MobileBERT SQuAD 1, 22 of 39 at the sentence against the same 27 of 30 anchor,
+section 7's third row. Set against this report's own deletion run on the same 39 items, that is 22 against 16,
+one-sided Fisher p = 0.129. Both readers have the same ceiling, 27 of 30, so the six items are not a
+competence difference on ordinary questions, and the direction, if there is one, is that the reader which
+never had a null did slightly better.
+
+That is a null, and it is the strongest form of the simulation claim this run can carry: the edit lands within
+noise of the condition it is meant to stand in for. It is not equivalence. Six items on thirty-nine, with the
+deletion run's interval running from 27 to 57 per cent, is an instrument that cannot measure a difference of
+that size rather than a demonstration that none exists. Nor are the two readers otherwise identical: one was
+trained with unanswerable items and had the comparison deleted, the other was never trained with one, so the
+training data differ as well as the null, and even a measured difference would not have been attributable to
+the null alone. What the three committed records do show is three readers 33.6, 46.4 and 49.0 points below a
+ceiling of the same count (22, 17 and 16 of 39 against 90.0%), none of them distinguishable from another.
+
+What remains unproven is the part section 7.1's null-score check speaks to and cannot settle: whether deleting
+the comparison leaves a residual belief about answerability inside the span scores of a model trained with
+one. On this model the forced spans score below the null the same weights gave on 32 of 37 misses, so the
+deletion does not reveal a confident answer that the null had been suppressing. Whether such a residual would
+be absent in a reader that never had a null cannot be tested, because there is no null score to compare
+against.
 
 It does not support any claim about scale or about a class of question: three documents, one corpus
 owner, questions and golds written by the person who built the system, one of forty golds known to be
