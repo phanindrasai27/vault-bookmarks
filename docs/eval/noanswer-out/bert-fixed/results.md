@@ -72,7 +72,8 @@ Spans starting before the context (unmasked path): 31 of 40. With the search mas
 | span exact match to the gold phrase | 4/39 = 10.3% (95% CI 4-24) |
 | span contains the gold phrase | 11/39 = 28.2% (95% CI 17-44) |
 | gold phrase contains the span | 6/39 = 15.4% (95% CI 7-30) |
-| sentence-level, head-off: the sentence containing the forced span | 23/39 = 59.0% (95% CI 43-73) |
+| sentence-level, head-off: the sentence containing the forced span | 21/39 = 53.8% (95% CI 39-68) |
+| sentence-level, head-off: the decode returned the gold sentence | 23/39 = 59.0% (95% CI 43-73) |
 | sentence-level, head-on: the published scorer | 5/39 = 12.8% (95% CI 6-27) |
 
 
