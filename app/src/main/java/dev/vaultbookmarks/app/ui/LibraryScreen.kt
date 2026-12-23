@@ -134,7 +134,7 @@ fun LibraryScreen(waiting: Int, topic: String?, onTopicChange: (String?) -> Unit
                         )
                         Text(
                             if (queue.waiting > 0) {
-                                "They are searchable now. Tagging runs on the next sync."
+                                "They are searchable now. Retry tags them now."
                             } else {
                                 "They are searchable now. Tagging ran and found no topic."
                             },

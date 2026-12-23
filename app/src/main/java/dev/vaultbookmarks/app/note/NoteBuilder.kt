@@ -99,7 +99,9 @@ object NoteBuilder {
     /** Why a capture carries no text, said in the terms of what it actually is. */
     fun noTextReason(platform: String?, kind: String = Bookmark.KIND_ARTICLE): String = when {
         kind == KIND_NOTE -> "Nothing was extracted, and nothing needed to be: this is his own note."
-        kind == KIND_FILE -> "Nothing was extracted: this is a file, not a page. The file itself is the capture."
+        kind == KIND_FILE -> "Nothing was extracted: this is a file, not a page. The file is kept on " +
+            "the phone, not in the vault, so this note points at nothing you can open from here and " +
+            "uninstalling the app loses the file."
         else -> noTextReasonForPlatform(platform)
     }
 

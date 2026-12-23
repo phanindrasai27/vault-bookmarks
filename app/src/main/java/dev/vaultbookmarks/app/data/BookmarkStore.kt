@@ -56,6 +56,19 @@ class BookmarkStore(private val file: File) {
         })
     }
 
+    /**
+     * Set one row's topics and nothing else. The classifier works from the row as it was when the save
+     * happened, and the row may have moved on since: a sync can have pushed it, or he can have undone
+     * it. Writing the whole classified row back would flip a pushed row to pending and clear its file
+     * name and commit, which makes the next sync write a second note for the same link, and it would
+     * bring back a row he deleted. So only the topics are copied, onto whatever the row says now, and a
+     * row that is gone stays gone.
+     */
+    fun updateTopics(id: String, topics: List<String>) = synchronized(lock) {
+        if (_items.value.none { it.id == id }) return@synchronized
+        write(_items.value.map { if (it.id == id) it.copy(topics = topics) else it })
+    }
+
     fun markFailed(id: String, message: String) = synchronized(lock) {
         write(_items.value.map {
             if (it.id == id) it.copy(state = Bookmark.STATE_FAILED, error = message) else it

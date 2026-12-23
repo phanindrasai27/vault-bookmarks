@@ -54,8 +54,14 @@ object Graph {
      * it needs nothing configured: no GitHub token, no owner, no repository, no connection. Sync calls
      * the same Classify later for anything the enricher gave more text to.
      */
-    suspend fun categorize(bookmark: dev.vaultbookmarks.app.data.Bookmark) {
-        store.upsert(classify().one(bookmark))
+    suspend fun categorize(
+        bookmark: dev.vaultbookmarks.app.data.Bookmark,
+        store: BookmarkStore = this.store,
+        ladder: Classify = classify(),
+    ) {
+        // Only the topics go back. The row may have been pushed, failed or undone while the ladder was
+        // thinking, and writing the whole stale row back undoes that work.
+        store.updateTopics(bookmark.id, ladder.one(bookmark).topics)
     }
 
     fun vaultSync(): VaultSync {
