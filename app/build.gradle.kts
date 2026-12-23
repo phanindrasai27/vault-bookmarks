@@ -46,6 +46,8 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        // Robolectric needs the merged resources to inflate the app's theme for the screenshot test.
+        unitTests.isIncludeAndroidResources = true
     }
 }
 
@@ -82,6 +84,12 @@ dependencies {
     androidTestImplementation("androidx.test:runner:1.6.2")
     androidTestImplementation("androidx.test:core-ktx:1.6.1")
 
+    // Screenshot tests: the app's own composables rendered on the JVM, so the layout is looked at
+    // rather than assumed.
+    testImplementation("org.robolectric:robolectric:4.13")
+    testImplementation("androidx.test:core:1.6.1")
+    testImplementation("androidx.test.ext:junit:1.2.1")
+    debugImplementation("androidx.work:work-testing:2.9.1")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
 }
