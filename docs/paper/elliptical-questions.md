@@ -369,9 +369,11 @@ it is **not printed here**: no per-item log for it is committed, so nobody can r
 cannot be checked is worth less than a table that says why it is missing. Its absence is why the cross-reader
 claim below is about two readers and not three.
 
-Both rows sit far below their own 27 of 30. On this metric the two readers are indistinguishable from one
-another, which is what the table is for and what does not depend on a ceiling: no cross-reader difference is
-established, at p = 0.50 for 17 against 16, one-sided. Row two is offered for the sentence metric only: its
+Both rows sit far below their own 27 of 30. On this metric the two readers **cannot be told apart at this
+sample size** - p = 0.50 for 17 against 16, one-sided - and that is a null about the instrument rather than a
+result about either reader. At thirty-nine items a difference of one item is not measurable, so what the table
+establishes is that the condition left extraction where it was, not that one reader beat another; a reader who
+takes the p = 0.50 as the comparison that survived has the direction of the claim backwards. Row two is offered for the sentence metric only: its
 exact counts are 6 of 39 and 14 of 30 and are not printed, because the exact metric moves across quantisations
 and one column of this table should not hold two instruments.
 
