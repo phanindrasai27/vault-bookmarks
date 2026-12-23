@@ -70,9 +70,12 @@ class ClassifyWriteBackTest {
         val bookmark = saved()
         store.upsert(bookmark)
 
-        runner(dir).writeBack(store, runner(dir).drain(store.all()))
+        val drained = runner(dir).drain(store.all())
+        runner(dir).writeBack(store, drained)
 
         val after = store.all().single()
+        assertTrue("the drain should have found a topic for this row", drained.single().topics.isNotEmpty())
+        assertEquals("what the drain wrote is what the store holds", drained.single().topics, after.topics)
         assertNull(after.error)
         assertEquals(Bookmark.STATE_PENDING, after.state)
     }
