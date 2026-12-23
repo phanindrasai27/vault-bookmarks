@@ -138,6 +138,19 @@ fun LibraryScreen(waiting: Int, topic: String?, onTopicChange: (String?) -> Unit
     }
 }
 
+/**
+ * Where a row came from, in the space one line has for it. A capture with no link has no host, and a
+ * gap in front of the date reads as a bug rather than as a note he shared.
+ */
+private fun where(bookmark: Bookmark): String {
+    val host = Links.host(bookmark.url)
+    return when {
+        host.isNotBlank() -> host
+        bookmark.attachments.isNotEmpty() -> "file"
+        else -> "note"
+    }
+}
+
 @Composable
 private fun BookmarkRow(
     bookmark: Bookmark,
@@ -155,7 +168,7 @@ private fun BookmarkRow(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                "${Links.host(bookmark.url)} · ${bookmark.capturedAt.take(10)}" +
+                "${where(bookmark)} · ${bookmark.capturedAt.take(10)}" +
                     if (bookmark.topics.isEmpty()) "" else " · " + bookmark.topics.joinToString(" ") { "#$it" },
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

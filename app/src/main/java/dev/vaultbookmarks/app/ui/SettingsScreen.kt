@@ -211,6 +211,13 @@ fun SettingsScreen(onSync: () -> Unit) {
                 },
             ) { Text("Remove") }
         }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            "With a key saved, the title, the link, your line if you wrote one, and up to about 1,200 " +
+                "characters of the page's text go to api.groq.com to pick tags. Nothing else leaves the phone.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = model,
