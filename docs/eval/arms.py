@@ -52,21 +52,32 @@ def arm_c(q):
         if contains(s, span): return s
     return span
 
-def score(arm, items, gold_key="gold_phrase"):
+ROWS = []
+
+def score(arm, items, gold_key="gold_phrase", label=""):
     ans = hits = 0
     for it in items:
         s = arm(it["question"])
+        ROWS.append({"set": label, "question": it["question"], "gold": it[gold_key],
+                     "answer": s if s is not None else "", "answered": s is not None,
+                     "right": bool(s is not None and contains(s, it[gold_key]))})
         if s is None: continue
         ans += 1
         if contains(s, it[gold_key]): hits += 1
     return ans, hits
 
-def refusals(arm, qs):
-    return sum(1 for q in qs if arm(q) is None)
+def refusals(arm, qs, label=""):
+    n = 0
+    for q in qs:
+        a = arm(q)
+        ROWS.append({"set": label, "question": q, "gold": "", "answer": a if a is not None else "",
+                     "answered": a is not None, "right": None})
+        n += 1 if a is None else 0
+    return n
 
 def line(label, arm):
-    named_ans, named_hit = score(arm, battery["in_corpus"])
-    par_ans, par_hit = score(arm, para)
+    named_ans, named_hit = score(arm, battery["in_corpus"], label="arm_" + label + "_in_corpus")
+    par_ans, par_hit = score(arm, para, label="arm_" + label + "_elliptical")
     all_ans, all_hit = named_ans + par_ans, named_hit + par_hit
     n_named, n_par, n_all = len(battery["in_corpus"]), len(para), len(battery["in_corpus"]) + len(para)
     def pct(k, n): return "%.1f%% (%d/%d)" % (100*k/n, k, n) if n else "n/a"
@@ -84,8 +95,9 @@ def line(label, arm):
     outs = [i["question"] for i in battery["out_of_corpus"]]
     near = [i["question"] for i in battery["near_miss"]]
     print("   %-6s refused: out %-14s near %-14s traps %s" % (
-        "", pct(refusals(arm, outs), len(outs)), pct(refusals(arm, near), len(near)),
-        pct(refusals(arm, VOCAB_TRAPS), len(VOCAB_TRAPS))))
+        "", pct(refusals(arm, outs, label + "_out_of_corpus"), len(outs)),
+        pct(refusals(arm, near, label + "_near_miss"), len(near)),
+        pct(refusals(arm, VOCAB_TRAPS, label + "_vocab_traps"), len(VOCAB_TRAPS))))
 
 print("Same chunk fed to every arm (our BM25 top paragraph). Thresholds fixed before the run:")
 print("  arm a  cosine(q, chunk) >= 0.40 as published; sentence = embedder's best sentence")
@@ -99,3 +111,17 @@ line("b", arm_b)
 print("FULL CURRENT PIPELINE (reference)")
 line("c", arm_c)
 
+import argparse
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--out", default="")
+_args = _ap.parse_args()
+if _args.out:
+ import hashlib, os
+ h = hashlib.sha256()
+ with open("mobilebert-qa-int8.onnx", "rb") as f:
+  for b in iter(lambda: f.read(1 << 20), b""):
+   h.update(b)
+ json.dump({"criteria_sha256": "c0746ff3ff28d179161bd86a330cecf9339e3137d6fbf6199da738f80fc0ef65",
+ "condition": "each arm its own retrieval, then the same chunk fed to both",
+ "model_sha256": h.hexdigest(), "rows": ROWS}, open(_args.out, "w"), indent=1, ensure_ascii=False)
+ print("answers written to", _args.out)

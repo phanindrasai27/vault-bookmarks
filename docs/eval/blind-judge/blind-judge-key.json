@@ -1,0 +1,182 @@
+[
+ {
+  "item": 1,
+  "reader": "mobilebert",
+  "question": "what is the cost of storing things whose size isn't fixed in advance",
+  "span": "all data stored on the stack must have a known, fixed size",
+  "gold_phrase": "The heap is less organized",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 2,
+  "reader": "mobilebert",
+  "question": "how frequently should my agenda be rewritten",
+  "span": "choose rules that feel comfortable to you and write them down. make your own style guide. you can always change your rules later",
+  "gold_phrase": "Keep a single to-do list per week",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 3,
+  "reader": "mobilebert",
+  "question": "how much room was reserved overall",
+  "span": "the capacity is the total amount of memory, in bytes, that the string has received from the allocator",
+  "gold_phrase": "the capacity is the total amount",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 4,
+  "reader": "mobilebert",
+  "question": "why doesn't he sort things into containers",
+  "span": "i don ’ t want the overhead of having to consider where something should go",
+  "gold_phrase": "many of my entries belong to more than one area of thought",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 5,
+  "reader": "mobilebert",
+  "question": "how does he get around without a tree",
+  "span": "i do not use nested sub - folders",
+  "gold_phrase": "quick switcher",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 6,
+  "reader": "mobilebert",
+  "question": "why does it seem tidy until you walk up to it",
+  "span": "from a distance its edges look smooth, but once you learn enough to get close to one, they turn out to be full of gaps",
+  "gold_phrase": "they turn out to be full of gaps",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 7,
+  "reader": "mobilebert",
+  "question": "in what sequence is that area cleared out",
+  "span": "last in, first out ( lifo )",
+  "gold_phrase": "stores values in the order it gets them",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 8,
+  "reader": "mobilebert",
+  "question": "how should I sharpen my judgement of quality",
+  "span": "consciously cultivate your taste",
+  "gold_phrase": "Consciously cultivate your taste in the work done in your field",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 9,
+  "reader": "mobilebert",
+  "question": "how do I keep my spirits from sagging",
+  "span": "morale starts with your view of life.",
+  "gold_phrase": "Husband your morale",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 10,
+  "reader": "mobilebert",
+  "question": "how does order appear without being planned",
+  "span": "embraces chaos and laziness to create emergent structure",
+  "gold_phrase": "It embraces chaos and laziness to create emergent structure",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 11,
+  "reader": "mobilebert",
+  "question": "what is the sequence for getting to original work",
+  "span": "steps two and four",
+  "gold_phrase": "Four steps: choose a field",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 12,
+  "reader": "mobilebert",
+  "question": "which approach sweeps up after you automatically",
+  "span": "none of the features of ownership will slow down your program while it ’ s running",
+  "gold_phrase": "garbage collection",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 13,
+  "reader": "mobilebert",
+  "question": "where does someone else's writing end up in his setup",
+  "span": "they exist solely to be linked to from other entries",
+  "gold_phrase": "things other people wrote",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 14,
+  "reader": "mobilebert",
+  "question": "how do I keep the same pages on every device",
+  "span": "pluralize categories and tags",
+  "gold_phrase": "Obsidian Sync to sync notes between my desktop, phone and tablet",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 15,
+  "reader": "mobilebert",
+  "question": "how do I keep myself honest",
+  "span": "be aggressively willing to admit that you ' re mistaken",
+  "gold_phrase": "maintain a slight positive pressure in the opposite direction",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 16,
+  "reader": "mobilebert",
+  "question": "how many pieces does the growable text have",
+  "span": "this isn ’ t quite what happens",
+  "gold_phrase": "made up of three parts",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 17,
+  "reader": "mobilebert",
+  "question": "what should you pursue when nobody else cares",
+  "span": "boldly chase outlier ideas",
+  "gold_phrase": "outlier ideas",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 18,
+  "reader": "mobilebert",
+  "question": "how much do I need before I can contribute",
+  "span": "the next step is to learn enough about it to get you to one of the frontiers of knowledge",
+  "gold_phrase": "learn enough about it to get you to one of the frontiers of knowledge",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 19,
+  "reader": "mobilebert",
+  "question": "is a thing allowed two masters",
+  "span": "letting us focus on the actual details rather than boilerplate code. as a first example of ownership, we ’ ll look at the scope of some variables",
+  "gold_phrase": "There can only be one owner at a time",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 20,
+  "reader": "mobilebert",
+  "question": "why is reaching the flexible area slower",
+  "span": "because the pointer to the heap is a known, fixed size",
+  "gold_phrase": "you must follow the pointer",
+  "exact": false,
+  "location": "right_place_wrong_content"
+ }
+]
