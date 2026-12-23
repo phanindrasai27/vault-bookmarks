@@ -441,13 +441,16 @@ battery and not a point estimate. So the published floor of 5.1% was a property 
 than of the reader's reach, and what remains is narrower than "cannot decide": the reader finds the right
 sentence somewhere between a quarter and a half of the time and then fails to lift the answer out of it.
 
-**The returned-unit field is not used anywhere in this report, because its implementations disagree.** In the
-DistilBERT record it agrees with the placement rule on all 39 items, the same 17 and the same set, so the field
-is not wrong in itself; the two MobileBERT producers compute it differently. Where it disagrees it adds and
-never drops: in the MobileBERT file it counts 17 where `location` counts 16, the extra being item 23, whose span
-runs out of the gold sentence into the next one and merely carries the gold phrase's text, and nothing is
-contained that the field misses; in the bert file it counts 23 where `location` counts 21, adding items 15 and
-33 and dropping nothing. One drop did once occur, item 14, whose span is the gold sentence with a hyphen the
+**The returned-unit field is not used anywhere in this report, because its implementations disagree.** The
+count is the boolean `masked.sent_head_off_right` in the per-item logs, which says the sentence the head-off
+decode returned is the gold sentence; the text field beside it is not what is counted, and the boolean is only
+recorded in the corrected files, which is why the figures below are read from those. In the DistilBERT record it
+agrees with the placement rule on all 39 items, the same 17 and the same set, so the field is not wrong in
+itself; the two MobileBERT producers compute it differently. Where it disagrees it adds and never drops: in the
+corrected MobileBERT file it counts 17 where `location` counts 16, the extra being item 23, whose span runs out
+of the gold sentence into the next one and merely carries the gold phrase's text, and nothing is contained that
+the field misses; in the corrected bert file it counts 23 where `location` counts 21, adding items 15 and 33 and
+dropping nothing. One drop did once occur, item 14, whose span is the gold sentence with a hyphen the
 decoder spaced - and that was the frozen scorer's defect rather than the field's, recorded in section 7.1 and
 fixed, which is why the corrected MobileBERT file shows item 14 in both sets. A field that adds on two
 independently produced files and agrees exactly on a third is a convenience rather than a measurement, and it is
@@ -466,8 +469,9 @@ query, which is a reason to keep it in the product and not a reason to claim it 
 **Why the four defective items stay in the denominator.** Section 8 measures four of thirty-nine items as
 defective, and a defective item can only ever score as a miss, so every rate here is a floor. Worst case, with
 all four counted as failures, the counts become 16 of 35 at the sentence and 2 of 35 at the phrase, and the
-recovery moves from 42.3% to 47.8% at the sentence and from 14.0% to 15.6% at the phrase. Leaving them
-unrepaired therefore costs the finding at most 5.5 points of recovery and changes no direction, which is the
+recovery moves from 42.3% to 47.5% at the sentence, `(16/35 - 2/35) / (27/30 - 2/35)`, and from 14.0% to 15.6%
+at the phrase, `(2/35 - 0) / (11/30 - 0)`. Leaving them unrepaired therefore costs the finding at most 5.2
+points of recovery and changes no direction, which is the
 argument for leaving them in rather than an aesthetic preference for an unrepaired battery.
 
 **What this report can and cannot say.** It can say that removing the refusal decision leaves extraction at
