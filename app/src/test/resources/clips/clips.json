@@ -1,0 +1,6 @@
+[
+  {"id": "c1", "file": "stephango-vault.html", "url": "https://stephango.com/vault", "title": "How I use Obsidian", "line": "the vault is the file system, the app is disposable", "topics": ["obsidian", "note-taking"]},
+  {"id": "c2", "file": "paulgraham-greatwork.html", "url": "https://paulgraham.com/greatwork.html", "title": "How to do great work", "line": "curiosity, then a pile of notes", "topics": ["career", "writing"]},
+  {"id": "c3", "file": "rust-ownership.html", "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html", "title": "What is ownership?", "line": "the borrow checker rules", "topics": ["rust", "software"]}
+]
+

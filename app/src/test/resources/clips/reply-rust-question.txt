@@ -1,0 +1,2 @@
+Ownership is a set of rules that govern how a Rust program manages memory, which the compiler checks to ensure no rules are violated [1]. Rust uses this system of ownership instead of garbage collection or explicit allocation and freeing by the programmer [1]. None of the features of ownership will slow down your program while it’s running [1].
+
