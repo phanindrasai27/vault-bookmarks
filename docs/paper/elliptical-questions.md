@@ -335,10 +335,11 @@ about answerability. The second uses a SQuAD 1 reader, which never had a null an
 The first is this report's own committed run. The second was attempted by a separate lane, and that lane's
 first script fed the model all-zero segment ids, which is not a SQuAD input at all, so its first run measured
 a different and worse model; every number from it is withdrawn, including its replication of this report's own
-arm. Its fixed script reproduces this report's committed sentence counts exactly on the reader both have in
-common, 16 of 39 on the class and 27 of 30 on the anchor. Its exact counts do not reproduce them: 3 of 39
-where the committed file gives 2, and 14 of 30 where the file gives 11. So the table below prints the sentence
-metric, where the two agree, and every exact-phrase number in this report comes from the committed file.
+arm. Its fixed script lands on the same totals as this report's committed run, 16 of 39 on the class and 27 of 30
+on the anchor, on a different item set. Its exact counts do not land on the committed ones: 3 of 39 where the
+committed file gives 2, and 14 of 30 where the file gives 11. The table below is one instrument because one
+script produced every row in it, not because it reproduces anyone else's numbers, and it prints the sentence
+metric for that reason. Every exact-phrase number in this report comes from the committed file.
 
 **The rule, and why this one.** A span lands inside the answering sentence when its character range is
 contained by that sentence's character range. Containment answers the question this section asks without
@@ -353,19 +354,27 @@ unit contains the phrase, agree in total and disagree on items 14 and 23.
 | reader | elliptical, sentence | ceiling: span in the gold sentence | p against its own ceiling |
 | --- | --- | --- | --- |
 | MobileBERT SQuAD 1, 26.5 MB, no refusal path | 22 of 39, 56.4% | 27 of 30 | 0.002 |
-| DistilBERT SQuAD 1, no refusal path | 17 of 39, 43.6% | not measured | not computed |
+| DistilBERT SQuAD 1, no refusal path | 17 of 39, 43.6% (29-59) | 27 of 30, 90.0% (74-97) | 5.4e-05 |
 | MobileBERT SQuAD 2.0, comparison deleted | 16 of 39, 41.0% | 27 of 30 | < 0.0001 |
 
 The first two rows are the second lane's script output on its own exports, and the third is that script's
 output on this report's committed export rather than the committed file's own tally. The two agree on the
 count of 16 and differ on four items at the span boundaries, so the table is one instrument rather than two.
-No anchor was run for DistilBERT, so that row carries its own sentence count and nothing to compare it to: its
-ceiling is not measured and its gap is not computed. The two MobileBERT rows sit far below their common 27 of
-30. On this metric the three readers are indistinguishable from one another, which is what the table is for and
-what does not depend on a ceiling: no cross-reader difference is established, at p = 0.183 for 22 against 17,
-p = 0.129 for 22 against 16, and p = 0.50 for 17 against 16, one-sided. That is a weaker claim about the
-head-off condition than an equivalence, and a harder one to attack: it says the condition left extraction where
-it was, not that the condition was validated.
+Every row has its own anchor, and the anchors are not all from one source: rows one and two are the second
+lane's script on its community export, and row three's 27 of 30 is this report's committed MobileBERT file. That
+the two sources agree is the quantisation result rather than a coincidence of counts, and it is the sentence to
+carry away from the table: a sentence-metric ceiling that survives a change of quantiser is evidence. Row two's
+anchor and class run are committed at `docs/eval/noanswer-out/distilbert-fixed/`, so its 27 of 30 and its 17 of
+39 can be checked item by item; it was run in one process, anchor first, as the committed records were. All
+three rows sit far below the same 27 of 30. On this metric the three readers are indistinguishable from one
+another, which is what the table is for and what does not depend on a ceiling: no cross-reader difference is
+established, at p = 0.183 for 22 against 17, p = 0.129 for 22 against 16, and p = 0.50 for 17 against 16,
+one-sided. Row two is offered for the sentence metric only: its exact counts are 6 of 39 and 14 of 30 and are
+not printed, because the exact metric moves across quantisations and one column of this table should not hold
+two instruments.
+
+That is a weaker claim about the head-off condition than an equivalence, and a harder one to attack: it says
+the condition left extraction where it was, not that the condition was validated.
 
 **What the ceiling measures.** The 27 of 30 is the anchor's span-in-the-gold-sentence rate. It says the span
 landed in the sentence that answers the question, and nothing more. The anchor's spans contain the gold phrase
@@ -391,11 +400,12 @@ moves 11 to 14, three net on four items changing direction, and the elliptical c
 export can be trusted for a span-in-sentence claim and not for an exact-match claim, which is a fact about the
 metric rather than about the model, and it is not offered as a validation of the decode.
 
-**The ceiling is a count, not a structural limit.** Both MobileBERT readers score exactly 27 of 30 on the
-anchor, which reads like a ceiling no reader can pass. It is not one. Each misses three items and they are not
-the same three: this report's committed file misses items 2, 19 and 28, and the second lane reports a different
-triple for its SQuAD 1 reader. The count coincides and the items do not, which is what a ceiling made of the
-instrument's reach would not look like.
+**The ceiling is a count, not a structural limit.** All three readers score exactly 27 of 30 on the anchor,
+which reads like a ceiling no reader can pass. It is not one. Each misses three items and no two of them miss
+the same three: MobileBERT SQuAD 2 misses items 2, 19 and 28, MobileBERT SQuAD 1 misses 3, 21 and 28, and
+DistilBERT misses 2, 15 and 19. No item is missed by all three, and item 28 by two. Three readers scoring the
+same count across two independently quantised exports while missing different items is what a ceiling made of
+the instrument's reach would not look like.
 
 **On the exact phrase, one reader.** The forced reader returns the gold phrase 2 times in 39 under the frozen
 scorer and 3 under the corrected one, interval 1.4 to 16.9 on the frozen count, and this report makes no
@@ -409,7 +419,7 @@ a reader. With the comparison deleted, the 26.9 MB reader returns the answering 
 1.4 to 16.9, and lands inside the sentence that carries it 16 times in 39, interval 27.1 to 56.6, both Wilson
 at 95%. Against the same reader on ordinary questions in the same condition, 11 of 30 at the phrase and 27 of
 30 at the sentence, both counted by character range, it recovers 14.0% of the distance to the ceiling on the
-phrase and 42.3% on the sentence, and both gaps are significant (one-sided Fisher p = 0.0011 and p = 0.0004).
+phrase and 42.3% on the sentence, and both gaps are significant (one-sided Fisher p = 0.0011 and p = 2.3e-05).
 The phrase figure is a fraction of the headroom recovered and not a reduction in an error rate, because its
 baseline is zero; the sentence figure has a real baseline of 2 of 39 and reads either way. The sentence rate
 the section leads with carries a twenty-nine point interval, which is the honest width of a thirty-nine item
@@ -417,8 +427,10 @@ battery and not a point estimate. So the published floor of 5.1% was a property 
 than of the reader's reach, and what remains is narrower than "cannot decide": the reader finds the right
 sentence somewhere between a quarter and a half of the time and then fails to lift the answer out of it.
 
-**The returned-unit field is not used anywhere in this report.** It disagrees with the placement labels on
-both of this report's committed files, and it errs in both directions. In the MobileBERT file it counts 17
+**The returned-unit field is not used anywhere in this report, because its implementations disagree.** In the
+DistilBERT record it agrees with the placement rule on all 39 items, the same 17 and the same set, so the field
+is not wrong in itself; the two MobileBERT producers compute it differently. Where it disagrees it errs in both
+directions. In the MobileBERT file it counts 17
 where `location` counts 16, the extra being item 23, whose span runs out of the gold sentence into the next one
 and merely carries the gold phrase's text; the same field drops item 14, whose span is the gold sentence with a
 hyphen the decoder spaced. In the bert file it counts 23 where `location` counts 21, adding items 15 and 33. A
@@ -488,8 +500,8 @@ sentence in the paragraph answers it better. It had not seen the study, the resu
 **Four of the thirty-nine items are defective, 10.3% (95% interval 4.1 to 23.6), with three more
 disputed between two independent readers.** The figure carries its own sensitivity, because a rate with one
 behind it can be judged and a bare one cannot: it is 1 if only the one clean new defect is counted, 4 as
-reported, and 7 if the three disputed items are counted with it. The rate was measured twice. A first pass over twenty items
-found six, 30%, and it did not survive the second pass: of the six, four turned out to be the reader naming
+reported, and 7 if the three disputed items are counted with it. The rate was measured twice. A first pass over
+twenty items found six, 30%, and it did not survive the second pass: of the six, four turned out to be the reader naming
 the gold sentence rather than a second valid answer, which the first pass's second question could not tell
 apart. The figure below is the second pass over the whole class.
 
@@ -553,18 +565,17 @@ It does not show that a larger reader would fail on elliptical questions, though
 at the sentence by the rule used in section 7, against its own anchor of 28 of 30 by that rule. Both figures
 come from that reader's committed per-item file. The 4 and the 23 an earlier draft printed are that file's own
 fields, `masked.exact` and `masked.sent_head_off_right`: 3 is its exact count under the frozen scorer and 4
-under the corrected one, while 23 is the returned-unit field, which is not the metric this report uses. That field errs in both directions
-and in both files. On the MobileBERT file it drops item 14 and adds item 23, netting one over `location`'s 16;
+under the corrected one, while 23 is the returned-unit field, which is not the metric this report uses. That field
+errs in both directions and in both files. On the MobileBERT file it drops item 14 and adds item 23, netting one over `location`'s 16;
 on this one it adds items 15 and 33, netting two over 21. That is why `location` is the metric and the
 returned-unit field is a convenience nobody should print.
 
 **What the head-off condition leaves unproven.** A forced SQuAD 2.0 reader scoring 41.0% where a reader that
 cannot refuse scores 56.4% is not an equivalence, and it is consistent with the head-off condition being a poor
 simulation of a reader that simply never refuses. That is a limit of the instrument rather than of the result:
-the two readers with a measured anchor are 33.6 and 49.0 points below their own 27 of 30 ceiling (22 of 39
-and 16 of 39 against 90.0%), and a difference of six items between two readers does not move either gap. The
-third has no anchor, so its gap is not computed. What it does mean is that this report cannot say
-what a reader would do if it had no null at all, only what one particular edit to a reader with a null did.
+the three readers are 33.6, 46.4 and 49.0 points below their own 27 of 30 ceiling (22, 17 and 16 of 39
+against 90.0%), and a difference of six items between two of them does not move any of those gaps. What it does
+mean is that this report cannot say what a reader would do if it had no null at all, only what one particular edit to a reader with a null did.
 
 It does not support any claim about scale or about a class of question: three documents, one corpus
 owner, questions and golds written by the person who built the system, one of forty golds known to be
@@ -606,11 +617,10 @@ refuse most of the elliptical class refuse most of the typed class with it: at 0
   case.
 - **The reader floor in section 6, which has now been run and gives a narrower answer than it was built to
   give.** Three readers with the refusal path removed or absent return the answering sentence 16, 17 and 22
-  times in 39, and the exact phrase 2, 3 and 4 times in 39. No cross-reader difference is established. The two
-  whose anchors were run sit far below them, 27 of 30 each; the third has no anchor and its gap is not
-  computed. What the refusal decision accounts for is
-  most of the sentence floor and not all of it, and the exact-phrase rate under forced extraction is about a
-  tenth. The condition itself is unproven as a simulation of a reader that never refuses, and section 9 says so.
+  times in 39, and the exact phrase 2, 3 and 4 times in 39. No cross-reader difference is established, and each
+  sits far below its own anchor of 27 of 30, by 49.0, 46.4 and 33.6 points. What the refusal decision accounts
+  for is most of the sentence floor and not all of it, and the exact-phrase rate under forced extraction is
+  about a tenth. The condition itself is unproven as a simulation of a reader that never refuses, and section 9 says so.
 
 For the reader floor the falsifying experiment was the one named in section 6, and it was run: a reader with
 the no-answer path removed, scored on the same forty oracle paragraphs. It returned the answering sentence on
