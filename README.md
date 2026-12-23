@@ -32,6 +32,11 @@ The debug build is signed with the debug key. Keep it on your own phone; it is n
 
 ## The screens
 
+These are rendered rather than staged: `check.yml` draws the app's own composables to PNGs on every push and
+pull request and uploads them as an artifact, so a layout that breaks is visible in CI and not only in a
+README nobody re-reads. The day the Today screen is drawn on is pinned in the test, so the images do not
+change at midnight.
+
 ![Home](docs/screens/01-today.png)
 
 **Home** is one saved item a day, the same one all day, chosen from everything in the library. It is
