@@ -35,7 +35,7 @@ app/src/main/java/dev/vaultbookmarks/app/capture/   share intents, HTML and link
 app/src/main/java/dev/vaultbookmarks/app/classify/  on-phone classification, the queue and its worker
 app/src/main/java/dev/vaultbookmarks/app/data/      the bookmark model, the store, preferences
 app/src/main/java/dev/vaultbookmarks/app/ask/       retrieval over the library, grounding, the prompt
-app/src/test/java/                                  the JVM tests, one per behaviour
+app/src/test/java/                                  the JVM tests (27 files)
 docs/                                               the evaluation, the reranker finding, the paper notes
 evidence/                                           the unit-test report a claim in the docs points at
 ```
