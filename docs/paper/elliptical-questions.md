@@ -406,8 +406,8 @@ moves 11 to 14, three net on four items changing direction, and the elliptical c
 export can be trusted for a span-in-sentence claim and not for an exact-match claim, which is a fact about the
 metric rather than about the model, and it is not offered as a validation of the decode.
 
-**The ceiling is a count, not a structural limit.** Both MobileBERT readers score exactly 27 of 30 on the
-anchor, which reads like a ceiling no reader can pass. It is not one. Each misses three items and they are not
+**The ceiling is a count, not a structural limit.** Both committed anchors land on exactly 27 of 30, which
+reads like a ceiling no reader can pass. It is not one. Each misses three items and they are not
 the same three: the committed SQuAD 2.0 file misses items 2, 19 and 28, and the DistilBERT export misses 2, 15
 and 19. They share two of the three, and the one that differs is a span that ran out of its sentence rather
 than one the reader never reached. The bert-base reader, whose anchor is also committed, scores 28 of 30, so
@@ -428,9 +428,10 @@ at 95%. Against the same reader on ordinary questions in the same condition, 11 
 phrase and 42.3% on the sentence, and both gaps are significant (one-sided Fisher p = 0.0011 and p = 2.3e-05).
 Both figures are the same quantity, `(head-off - head-on) / (ceiling - head-on)`, and the two baselines differ
 because the record measures one of them and not the other. On the sentence, head-on is 2 of 39, so
-`(16/39 - 2/39) / (27/30 - 2/39) = 42.3%`. On the phrase, the head-on condition's exact rate on this class is
-not recorded, so the baseline is taken as zero, `(2/39 - 0) / (11/30 - 0) = 14.0%`, and that figure is a
-fraction of the headroom recovered rather than a reduction in an error rate. The two are not parallel quantities
+`(16/39 - 2/39) / (27/30 - 2/39) = 42.3%`. On the phrase, the head-on condition answers 5 of these 39 items
+and returns the gold phrase exactly on none of them, so its exact rate is a measured 0 of 39 and the baseline is
+that zero: `(2/39 - 0) / (11/30 - 0) = 14.0%`. That figure is a fraction of the headroom recovered rather than a
+reduction in an error rate, and it is a measured baseline rather than an assumed one. The two are not parallel quantities
 and are printed as two formulas rather than as one sentence with two percentages in it. The sentence rate
 the section leads with carries a twenty-nine point interval, which is the honest width of a thirty-nine item
 battery and not a point estimate. So the published floor of 5.1% was a property of the refusal decision rather
