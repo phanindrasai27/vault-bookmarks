@@ -275,7 +275,7 @@ arm was right zero times. Handed the paragraph that contains the answer, a 26.6 
 the answering sentence twice in forty and abstains thirty-five times. The component that fails is the
 no-answer head, which decides whether a passage answers the question. The span head was barely exercised in
 the answers this section reports, and that turned out to be a statement about the decision rather than about
-the search: with the no-answer path removed (6.1) the span head does not find the answer either, so the two
+the search: with the no-answer path removed (section 7) the span head does not find the answer either, so the two
 components are not separable with this instrument.
 
 BM25 put the gold passage on top for 1 of 40 items, which is the premise of the class rather than a
@@ -305,7 +305,7 @@ question in the asker's own words, does not extract even when the answering sent
   in 40 (a), 0 times (b) and 2 times (c). That is the floor, and it is weaker than the first ten-item
   run suggested, where all three were right zero times.
 - The abstentions and the failure to extract are the same failure. Removing the no-answer comparison
-  (6.1) returns the answering sentence 17 times in 39 against 2 with the head on, and the gold phrase
+  (section 7) returns the answering sentence 17 times in 39 against 2 with the head on, and the gold phrase
   exactly 3 times in 39 against 2. On 32 of the 37 exact misses the forced span scores below the null the
   same model gave with the head on, and the well-formed anchor shows the same comparison at 5 of 19. The
   span head is unconfident in the same places the null is.
@@ -320,8 +320,8 @@ its refusals as "not in your notes" tells the user something false about their o
 the app shows the passages and does not claim to have answered.
 
 It does not show that no extractive reader can do this. One class of extractor was tested, on one corpus,
-with forty questions, and the no-answer path was never removed and re-run, which is the experiment that
-would say whether the head or the span is the binding constraint.
+with forty questions; section 7 removes the no-answer path and runs it again, and what it finds is narrower
+than this section's first reading: the refusal accounts for most of the floor and not all of it.
 
 ## 7. The falsifier, run
 
@@ -414,7 +414,7 @@ because the only independent set available has 16 of its 32 answering sentences 
 The class is checked by construction: every gold phrase appears verbatim in its page, and every gold
 sentence contains its phrase. That check cannot see two failures, and both are present in this battery.
 
-**The check.** An independent reader, given twenty of the forced spans from 6.1 with their questions and
+**The check.** An independent reader, given twenty of the forced spans from section 7 with their questions and
 paragraphs and nothing else, was asked whether each span answers its question, and whether any other
 sentence in the paragraph answers it better. It had not seen the study, the results, or any file under
 `docs/eval`, and it did not know how any span had scored.
