@@ -127,6 +127,12 @@ JDK 17 and Android SDK Platform 35 (`compileSdk 35`, `minSdk 26`). Gradle 8.10.2
 
 The APK lands at `app/build/outputs/apk/debug/app-debug.apk`. Point `ANDROID_HOME` at your SDK, or open the project in Android Studio. CI runs the same command on every push and pull request (`.github/workflows/check.yml`).
 
+Each run can leave a record of itself:
+
+    python3 scripts/unit-test-evidence.py
+
+That reads `app/build/test-results/testDebugUnitTest/`, takes the commit from git rather than from anyone typing it, and writes `evidence/android-unit-tests.json` with the test counts, the suite count and the debug APK. The file is generated: do not edit it by hand. The commit it names is the one whose code was built, so it is the parent of the commit that carries the file.
+
 The tests are JVM tests over the parts that have no Android in them: link normalisation, the HTML reader, oEmbed parsing, note building, tagging, tokenising, Markdown parsing, grounding and prompt building. There is no instrumented test yet, so the share sheet and the screens are checked by hand.
 
 ## Contribute
