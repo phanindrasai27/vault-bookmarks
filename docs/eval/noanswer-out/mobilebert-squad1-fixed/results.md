@@ -67,6 +67,14 @@ are each missed by two. The count coincides and the items do not.
 **The returned-unit field agrees with the placement rule here**, on all 39 items and the same set, as it does
 on the DistilBERT file. It is the two MobileBERT records' producers that disagree, not the field's definition.
 
+## One schema difference from the other four records, and why
+
+This reader has no null token, so there is no head-on condition to record: the elliptical file's `unmasked`
+field is `null` for every item rather than a second decode. An earlier revision of this file carried a copy of
+the `masked` block under that key, which any tool written against the other four records would have read as a
+head-on run, and it would have been false. The anchor file is flat with `location` at the top level, which is
+the same shape as the other four anchor records.
+
 ## What this record does not support
 
 The exact counts, 8 of 39 and 11 of 30, are not comparable to the other readers' exact counts: three readers,
