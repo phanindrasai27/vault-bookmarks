@@ -406,12 +406,15 @@ moves 11 to 14, three net on four items changing direction, and the elliptical c
 export can be trusted for a span-in-sentence claim and not for an exact-match claim, which is a fact about the
 metric rather than about the model, and it is not offered as a validation of the decode.
 
-**The ceiling is a count, not a structural limit.** Both committed anchors land on exactly 27 of 30, which
-reads like a ceiling no reader can pass. It is not one. Each misses three items and they are not
-the same three: the committed SQuAD 2.0 file misses items 2, 19 and 28, and the DistilBERT export misses 2, 15
-and 19. They share two of the three, and the one that differs is a span that ran out of its sentence rather
-than one the reader never reached. The bert-base reader, whose anchor is also committed, scores 28 of 30, so
-the coincidence is between the two that land on 27 and is not a property of the class.
+**The ceiling is a count, not a structural limit.** Three committed anchors stand on this rule, and two of them
+land on exactly 27 of 30, which reads like a ceiling no reader can pass. It is not one. The two at 27 miss
+three items each and they are not the same three: the committed SQuAD 2.0 file misses items 2, 19 and 28, and
+the DistilBERT export misses 2, 15 and 19. They share two, items 2 and 19, and differ on one item each. The
+SQuAD 2.0 miss is item 28, a short span in a different sentence from the gold one - "boldly chase outlier
+ideas" against "as good a bet as you" - which is a reader that never reached the answer. The DistilBERT miss
+is item 15, a span that ran out of its sentence and into the next one, "Obsidian Web Clipper ... - Obsidian"
+against "Obsidian Sync". The third anchor, bert-base, scores 28 of 30 and misses items 1 and 12, sharing no
+miss with either, so the coincidence is between the two that land on 27 and is not a property of the class.
 
 **On the exact phrase, one reader.** The forced reader returns the gold phrase 2 times in 39 under the frozen
 scorer and 3 under the corrected one, interval 1.4 to 16.9 on the frozen count, and this report makes no
@@ -486,7 +489,8 @@ the answer; that is fixed and has a regression test. The forced spans land in th
 gold phrase 13 times in 39, sit in the right place with the wrong content 3 times, and in the wrong place 23
 times. A span placed at random lands inside the gold sentence 12.6% of the time on average - the mean of the
 per-item chance floors, which sum to 4.90 expected hits over the 39 - and the exact rate is at or below that
-floor under the deleted comparison: 3 observed against 4.90 expected, p = 0.89.
+floor under the deleted comparison: 3 observed against 4.90 expected, p = 0.90 by the exact Poisson-binomial
+tail over the per-item floors.
 
 **7.2 What is not run.** The blind judge has been run on the deletion arm's spans and on neither of the two
 SQuAD 1 readers', whose spans come from the second lane's run; its first round is described in section 8.
