@@ -326,59 +326,100 @@ than this section's first reading: the refusal accounts for most of the floor an
 ## 7. The falsifier, run
 
 Section 10 names one experiment that would decide whether the abstentions in section 6 are a decision or a
-failure: a reader with the no-answer path removed, on the same forty oracle paragraphs. It has been run two
-ways, and the second way is the one section 10 actually names.
+failure: a reader with the no-answer path removed, on the same forty oracle paragraphs. It has been run, and
+it is reported here under one rule, applied to the reader and to the ceiling alike.
 
-**Two ways to remove the refusal.** The first deletes the comparison from a SQuAD 2.0 reader, which leaves a
-span head that was trained with a null and therefore still carries a belief about answerability. The second
-uses a SQuAD 1 reader, which never had a null and structurally cannot refuse. The first was run here (7.1
-below); the second was run by a separate lane from the weights, in the same pipeline, same architecture,
-same size, same tokenizer and same export, differing only in whether the model ever had a null to compare
-against. Its commands and model hashes are recorded with this report.
+**Two ways to remove the refusal, and what became of the second.** The first deletes the comparison from a
+SQuAD 2.0 reader, which leaves a span head that was trained with a null and therefore still carries a belief
+about answerability. The second uses a SQuAD 1 reader, which never had a null and structurally cannot refuse.
+The first is this report's own committed run. The second was attempted by a separate lane, and that lane's
+first script fed the model all-zero segment ids, which is not a SQuAD input at all, so its first run measured
+a different and worse model; every number from it is withdrawn, including its replication of this report's own
+arm. Its fixed script reproduces this report's committed sentence counts exactly on the reader both have in
+common, 16 of 39 on the class and 27 of 30 on the anchor. Its exact counts do not reproduce them: 3 of 39
+where the committed file gives 2, and 14 of 30 where the file gives 11. So the table below prints the sentence
+metric, where the two agree, and every exact-phrase number in this report comes from the committed file.
 
-All three rows below were scored by that lane's code, on the same item set, so the comparison across readers
-is like for like:
+**The rule, and why this one.** A span lands inside the answering sentence when its character range is
+contained by that sentence's character range. Containment answers the question this section asks without
+ambiguity: item 23's span starts inside its answering sentence and runs past the end of it, so it did not land
+inside it, whatever text it happens to carry. The same rule counts the ceiling, which is why the ceiling is 27
+of 30 and not the 25 the earlier record printed: the returned-unit lookup behind that 25 misses two spans that
+the character range places inside the sentence, and it finds no sentence at all for 34 of the 39 elliptical
+items for the same reason. A reader and a ceiling are comparable only under one rule. The two counts of 16 in
+this section are also not the same count: 16 of 39 by character range, and 16 of 39 by whether the returned
+unit contains the phrase, agree in total and disagree on items 14 and 23.
 
-| reader | elliptical, sentence | elliptical, exact | ceiling, sentence | ceiling, exact |
-| --- | --- | --- | --- | --- |
-| SQuAD 2.0, comparison deleted | 13 of 39, 33.3% | 1 of 39, 2.6% | 23 of 30 in-corpus, 16 of 30 fact-alone | 11 of 30, 6 of 30 |
-| SQuAD 1, cannot refuse (same size) | 12 of 39, 30.8% | 4 of 39, 10.3% | 24 of 30, 18 of 30 | 10 of 30, 4 of 30 |
-| DistilBERT SQuAD 1, cannot refuse | 20 of 39, 51.3% | 4 of 39, 10.3% | 24 of 30, 19 of 30 | 12 of 30, 9 of 30 |
+| reader | elliptical, sentence | ceiling: span in the gold sentence | p against its own ceiling |
+| --- | --- | --- | --- |
+| MobileBERT SQuAD 1, 26.5 MB, no refusal path | 22 of 39, 56.4% | 27 of 30 | 0.002 |
+| DistilBERT SQuAD 1, no refusal path | 17 of 39, 43.6% | 27 of 30 | 0.0001 |
+| MobileBERT SQuAD 2.0, comparison deleted | 16 of 39, 41.0% | 27 of 30 | < 0.0001 |
 
-This report's own deletion run, scored by its own code, reads 16 of 39 at the sentence under the frozen
-scorer and 17 under the fixed one, with 2 and 3 of 39 exact. That is the same behaviour as the first row and
-it is described here rather than tabulated, because a comparison across readers is only meaningful when one
-scorer produced every number in it, and that lane's code produced all three rows above.
+The first two rows are the second lane's script output on its own exports, and the third is that script's
+output on this report's committed export rather than the committed file's own tally. The two agree on the
+count of 16 and differ on four items at the span boundaries, so the table is one instrument rather than two.
+All three rows sit far below the same 27 of 30, and on this metric the three readers are indistinguishable from
+one another: no cross-reader difference is established, at
+p = 0.183 for 22 against 17, p = 0.129 for 22 against 16, and p = 0.50 for 17 against 16, one-sided. That is a
+weaker claim about the head-off condition than an equivalence, and a harder one to attack: it says the
+condition left extraction where it was, not that the condition was validated.
 
-**On the exact phrase the direction matches the prediction and the count does not establish it.** One of 39
-for the deleted comparison against four of 39 for a reader that never had one, Fisher exact p = 0.18. The
-direction is the one the gate predicted, that a span head trained with a null stays unconfident where the null
-would have won, but with thirty-nine items a difference of three hits is not distinguishable from noise and
-this report does not claim it. The sentence to withdraw is the one this report first wrote, that the reader
-"does not extract even when the answering sentence is in front of it".
+**What the ceiling measures.** The 27 of 30 is the anchor's span-in-the-gold-sentence rate. It says the span
+landed in the sentence that answers the question, and nothing more. The anchor's spans contain the gold phrase
+19 times in 30, so the ceiling is not a claim that the reader could have answered those items correctly; it is
+the rate at which the right placement was reachable. Those are two different promises and this report makes
+only the first. Three fields answer three different questions and are named here so that a reader can keep them
+apart: `location` is containment by character offsets, which is the rule this section uses; `sent_head_on_right`
+is whether the returned sentence is the gold sentence, the unit-level metric and the anchor's analogue of the
+elliptical 2 of 39; and `phrase_contains` is whether the span's text contains the gold phrase, the text-level
+metric behind the 17 and the 25.
 
-**The ceiling was measured on the wrong class, and that is a sensitivity neither the criteria nor this report
-stated.** The anchor used the in-corpus class, and section 2 says that class was written around a gold phrase
-from its page, which makes it the easiest of the three natural classes. Recomputing the same ratio with the
-fact-alone ceiling instead, which this report calls the closest to a question a person would actually type,
-moves the sentence gap closure up by about twenty points and the exact by about six. The inputs are the three
-counts already in the table above and the fact-alone anchor, 18 of 30 at the sentence and 4 of 30 exact for
-the same-size SQuAD 1 reader; a reader who wants the arithmetic can redo it from those four numbers, and the
-point is that a pre-registered criterion turned on a choice of class that was made without noticing.
+**The class the ceiling was measured on.** The anchor is the in-corpus class, which section 2 says was written
+around a gold phrase from its page and is therefore the easiest of the three natural classes. Whether the
+closure would be larger or smaller against the fact-alone class is unquantified here: the only fact-alone
+anchor for this reader came from the second lane's withdrawn pass, so this report names the choice as a
+sensitivity it cannot measure rather than printing a number it cannot reproduce.
+
+**Stable on one metric and not the other, across two quantisations.** The committed run uses
+`mobilebert-qa-int8.onnx`, and the second lane ran `onnx-community/mobilebert-uncased-squad-v2-ONNX`: two int8
+exports of the same base model, quantised independently. The sentence metric is stable to that change, landing
+at 16 of 39 on the class and 27 of 30 on the anchor on both. The exact metric is not: the anchor's exact count
+moves 11 to 14, three net on four items changing direction, and the elliptical count moves 2 to 3. So an int8
+export can be trusted for a span-in-sentence claim and not for an exact-match claim, which is a fact about the
+metric rather than about the model, and it is not offered as a validation of the decode.
+
+**The ceiling is a count, not a structural limit.** All three readers score exactly 27 of 30 on the anchor,
+which reads like a ceiling no reader can pass. It is not one. Each misses three items, and they are not the
+same three: this report's committed file misses items 2, 19 and 28, the second lane reports different triples
+for its two readers, and no item is missed by all three. Twenty-seven is a coincidence of counts.
+
+**On the exact phrase, one reader.** The forced reader returns the gold phrase 2 times in 39 under the frozen
+scorer and 3 under the corrected one, interval 1.4 to 16.9 on the frozen count, and this report makes no
+cross-reader claim about it. With three or four hits in thirty-nine no such difference could be established,
+and the second lane's exact counts do not reproduce the committed ones in any case. The prediction that a span
+head trained with a null stays unconfident where the null would have won is therefore left as a prediction,
+untested by this run.
 
 **What the run shows, on this report's own files.** Removing the no-answer path does not turn the reader into
 a reader. With the comparison deleted, the 26.9 MB reader returns the answering phrase 2 times in 39, interval
 1.4 to 16.9, and lands inside the sentence that carries it 16 times in 39, interval 27.1 to 56.6, both Wilson
-at 95%. Against the same reader on ordinary questions in the same condition, 11 of 30 at the phrase and 25 of
-30 at the sentence, it recovers 14.0% of the distance to the ceiling on the phrase and 45.9% on the sentence,
-and both gaps are significant (one-sided Fisher p = 0.0011 and p = 0.0004). Under the corrected scorer the same
-counts are 3 and 17 of 39. The phrase figure is a fraction of the headroom recovered and not a reduction in an
-error rate, because its baseline is zero; the sentence figure has a real baseline of 2 of 39 and reads either
-way. The sentence rate the section leads with carries a twenty-nine point interval, which is the honest width
-of a thirty-nine item battery and not a point estimate. So the published floor of 5.1% was a property of the
-refusal decision rather than of the reader's reach, and what remains is narrower than "cannot decide": the
-reader finds the right sentence somewhere between a quarter and a half of the time and then fails to lift the
-answer out of it.
+at 95%. Against the same reader on ordinary questions in the same condition, 11 of 30 at the phrase and 27 of
+30 at the sentence, both counted by character range, it recovers 14.0% of the distance to the ceiling on the
+phrase and 42.3% on the sentence, and both gaps are significant (one-sided Fisher p = 0.0011 and p = 0.0004).
+The phrase figure is a fraction of the headroom recovered and not a reduction in an error rate, because its
+baseline is zero; the sentence figure has a real baseline of 2 of 39 and reads either way. The sentence rate
+the section leads with carries a twenty-nine point interval, which is the honest width of a thirty-nine item
+battery and not a point estimate. So the published floor of 5.1% was a property of the refusal decision rather
+than of the reader's reach, and what remains is narrower than "cannot decide": the reader finds the right
+sentence somewhere between a quarter and a half of the time and then fails to lift the answer out of it.
+
+**The same quantity under the other rule, for a reader who computes it.** If the question is instead whether
+the returned unit contains the phrase, the forced reader is 16 of 39 under the frozen scorer and 17 under the
+corrected one, and its ceiling on that rule is 25 of 30, which gives a closure of 49.2% rather than 42.3%. That
+rule is not wrong, it answers a different question: it counts a span that runs past the end of the answering
+sentence. Both numbers are printed so that neither is reachable only by choosing a rule, and the claim this
+section makes uses the contained-by-the-sentence rule, which section 7.1's strata of 13, 3 and 23 also use.
 
 **The cheap arm, at the same metric.** An earlier draft of this section compared the static-embedding arm's
 sentence rate, 13 of 39, against the forced reader's phrase rate, 2 of 39, and concluded that the cheap arm was
@@ -392,49 +433,17 @@ query, which is a reason to keep it in the product and not a reason to claim it 
 **Why the four defective items stay in the denominator.** Section 8 measures four of thirty-nine items as
 defective, and a defective item can only ever score as a miss, so every rate here is a floor. Worst case, with
 all four counted as failures, the counts become 16 of 35 at the sentence and 2 of 35 at the phrase, and the
-recovery moves from 45.9% to 51.5% at the sentence and from 14.0% to 15.6% at the phrase. Leaving them
-unrepaired therefore costs the finding at most 5.6 points of recovery and changes no direction, which is the
+recovery moves from 42.3% to 47.8% at the sentence and from 14.0% to 15.6% at the phrase. Leaving them
+unrepaired therefore costs the finding at most 5.5 points of recovery and changes no direction, which is the
 argument for leaving them in rather than an aesthetic preference for an unrepaired battery.
 
-**That the edit did not damage the reader is measured, not assumed.** A MobileBERT trained on SQuAD 1 has no
-refusal path to delete. Scored by the same code on the same items it returns the answering sentence 12 times
-in 39, against 13 of 39, interval 20.6 to 49.0, for the SQuAD 2.0 reader with the comparison deleted in that
-same scoring pass, and the two are indistinguishable, Fisher exact p = 0.50. An equivalence is a stronger validity argument than any
-difference in the table: it says the head-off run measured the reader rather than the edit, and it also means
-the span-versus-null check in 7.1 spoke about the exact phrase rather than about the whole result, which is
-narrower than this report first said. The 13 of 39 is
-that lane's own export of the same arm and the 16 of 39 above is this report's, which is why the two numbers
-appear separately rather than as one; they are the same behaviour scored by different code, and no number in
-this section compares them.
-
-**Each reader against its own ceiling, cell by cell.** Eight of the ten cells are significant, and this report
-prints the cells rather than a range:
-
-| reader | sentence, in-corpus ceiling | sentence, fact-alone ceiling | exact, in-corpus ceiling | exact, fact-alone ceiling |
-| --- | --- | --- | --- | --- |
-| forced SQuAD 2.0, 26.9 MB | 16/39 against 25/30, p = 0.0004 | not printed | 2/39 against 11/30, p = 0.0011 | not printed |
-| MobileBERT SQuAD 1, 26.5 MB | 12/39 against 24/30, p < 0.0001 | 18/30, p = 0.014 | 4/39 against 10/30, p = 0.020 | 4/30, p = 0.49 |
-| DistilBERT SQuAD 1 | 20/39 against 24/30, p = 0.013 | 19/30, p = 0.225 | 4/39 against 12/30, p = 0.004 | 9/30, p = 0.039 |
-
-The forced reader's fact-alone ceilings are not printed because they came from an earlier pass under a
-different scorer version. Using them would raise the sentence gap closure above 46% rather than lower it, so
-leaving them out costs this section nothing and keeps every printed number one that a file in the tree
-reproduces. The two SQuAD 1 rows print both ceilings because that lane measured both in one pass.
-
-**What this report can and cannot say.** It can say that removing the refusal decision leaves extraction at a
-third to a half of what the same reader does on the same questions, and the exact-phrase rate at about a tenth,
-in two model families, with the direction consistent and the magnitude varying by reader. It cannot say that
-any particular model difference in the table is real. At thirty-nine items nothing under about eight points is
-distinguishable, so the twenty-point spread between the two SQuAD 1 readers, 12 of 39 against 20 of 39, is a
-caution about model dependence rather than a finding about either model. An earlier draft of this section
-called the exact rate a replication across families; both readers return four of thirty-nine and they are
-different fours, sharing only item 2, which is two equal rates rather than a replicated effect.
-
-One property is stable and worth naming without claiming it as a test: the two SQuAD 1 readers return four of
-thirty-nine exact and they are not the same four, items 2, 8, 22 and 34 against 2, 7, 18 and 20. The count
-coincides and the identity does not, which is what a failure at the phrase boundary rather than at particular
-items would look like. Punctuation-normalised exact counts equal the raw ones for all three readers, so the
-decoder artefact described in 7.1 does not touch this table.
+**What this report can and cannot say.** It can say that removing the refusal decision leaves extraction at
+two-fifths to three-fifths of what the same readers do on the same questions, at the sentence, in three
+readers, one of which has no refusal path to remove at all. It cannot say that any cross-reader difference is
+real: at thirty-nine items nothing under about eight points is distinguishable, and the largest difference
+between any two of the three is five items. It cannot say that the head-off condition is a validated
+simulation of a reader that simply never refuses, because nothing in this run tests that; section 9 says what
+that leaves unproven.
 
 **7.1 The deletion run, in detail.** The span search was masked to context positions in both conditions,
 because the committed `oracle.py` searched the whole encoding and its argmax could land inside the question:
@@ -447,14 +456,24 @@ gold phrase 13 times in 39, sit in the right place with the wrong content 3 time
 times. A span placed at random lands inside the gold sentence 11.6% of the time, and the exact rate is at or
 below that floor under the deleted comparison: 3 observed against 4.90 expected, p = 0.89.
 
-**7.2 What is not run.** The blind judge has been run on the deletion arm's spans and not on either SQuAD 1
-reader's; its first round is described in section 8. The positional reading cannot be settled from this run,
-because the only independent set available has 16 of its 32 answering sentences at position four.
+**7.2 What is not run.** The blind judge has been run on the deletion arm's spans and on neither of the two
+SQuAD 1 readers', whose spans come from the second lane's run; its first round is described in section 8.
+The positional reading cannot be settled from this run, because the only independent set available has 16 of
+its 32 answering sentences at position four.
 
 ## 8. What this battery's golds get wrong
 
 The class is checked by construction: every gold phrase appears verbatim in its page, and every gold
 sentence contains its phrase. That check cannot see two failures, and both are present in this battery.
+
+One mechanism runs under both. The sentence-level field that the earlier record used to decide where a span
+landed finds no sentence at all for 34 of the 39 elliptical items, because the returned-unit lookup returns
+the first sentence containing the span's text and misses short and repeated spans. That is why the record
+reported a sentence rate of 2 of 39 where the spans were in fact inside the answering sentence 16 times: the
+field was not firing, and a rate computed from a field that cannot fire is a rate of the field rather than of
+the reader. Every sentence figure in section 7 is counted by character offset against the answering sentence
+for this reason, and the anchor ceiling it is compared against is counted the same way, 27 of 30 rather than
+the 25 a returned-unit count gave.
 
 **The check.** An independent reader, given twenty of the forced spans from section 7 with their questions and
 paragraphs and nothing else, was asked whether each span answers its question, and whether any other
@@ -485,7 +504,7 @@ sentence that states a rule where the question asks how, and a clause that gives
 thing.
 
 **What that does to the numbers in 7.** Every rate in 7 is measured against these golds, so the
-sentence-level rate of 17 of 39 is an upper bound on the class's difficulty rather than an estimate of it:
+sentence-level rate of 16 of 39 is an upper bound on the class's difficulty rather than an estimate of it:
 an item with a second valid answer scores a correct extraction wrong, and an item whose gold sentence cannot
 answer the question scores every reader wrong. At four affected items out of thirty-nine the bound is
 tight enough that the number stands as a measurement with a stated caveat; had it been twelve, it would not
@@ -527,8 +546,17 @@ It does not show that the reader beats the embedding method at sentence selectio
 does not.
 
 It does not show that a larger reader would fail on elliptical questions, though a second one does. A
-109 MB int8 reader, bert-base-cased-squad2, fails the same way on the same items: 4 of 39 exact and 23 of 39
-at the sentence, against an anchor of 26 of 30.
+109 MB int8 reader, bert-base-cased-squad2, fails the same way on the same items: 3 of 39 exact and 21 of 39
+at the sentence by the rule used in section 7, against an anchor of 27 of 30. Both figures come from that
+reader's committed per-item file; the 4 and the 23 an earlier draft printed are the same two counts under the
+corrected scorer and under the returned-unit rule.
+
+**What the head-off condition leaves unproven.** A forced SQuAD 2.0 reader scoring 41.0% where a reader that
+cannot refuse scores 56.4% is not an equivalence, and it is consistent with the head-off condition being a poor
+simulation of a reader that simply never refuses. That is a limit of the instrument rather than of the result:
+the three readers are 33.6, 46.4 and 49.0 points below their own 27 of 30 ceiling, and a difference of six
+items between two of them does not move any of those gaps. What it does mean is that this report cannot say
+what a reader would do if it had no null at all, only what one particular edit to a reader with a null did.
 
 It does not support any claim about scale or about a class of question: three documents, one corpus
 owner, questions and golds written by the person who built the system, one of forty golds known to be
@@ -569,18 +597,18 @@ refuse most of the elliptical class refuse most of the typed class with it: at 0
   those items out of the count, and if it found many the class would be broken golds rather than a hard
   case.
 - **The reader floor in section 6, which has now been run and gives a narrower answer than it was built to
-  give.** A reader that structurally cannot refuse returns the gold sentence 12 times in 39 and the exact
-  phrase 4 times in 39; a second family returns 20 and 4. The first is indistinguishable from the same
-  reader with the comparison merely deleted, 13 of 39, at p = 0.50, so the deletion run measured the reader
-  rather than the edit. Each reader sits below its own ceiling on at least one metric and the cells are
-  printed in section 7, with the two that are not significant named there. What the refusal decision accounts
-  for is most of the sentence floor, not all of it, and the exact-phrase rate under forced extraction is about
-  a tenth with the direction consistent across two families and the magnitude varying by reader.
+  give.** Three readers with the refusal path removed or absent return the answering sentence 16, 17 and 22
+  times in 39 against a ceiling of 27 of 30, and the exact phrase 2, 3 and 4 times in 39. No cross-reader
+  difference is established and each sits far below its own ceiling. What the refusal decision accounts for is
+  most of the sentence floor and not all of it, and the exact-phrase rate under forced extraction is about a
+  tenth. The condition itself is unproven as a simulation of a reader that never refuses, and section 9 says so.
 
-For the reader floor the falsifying experiment is the one named in section 6: a reader with the
-no-answer path removed, scored on the same forty oracle paragraphs. If it returned the answering
-sentence on most of them, the failure is the no-answer head rather than extraction, and the product
-reading changes from "this cannot extract" to "this cannot decide".
+For the reader floor the falsifying experiment was the one named in section 6, and it was run: a reader with
+the no-answer path removed, scored on the same forty oracle paragraphs. It returned the answering sentence on
+16 of 39, which is not most of them, so the floor was not only the no-answer head; and it returned the exact
+phrase on 2 of 39, so it was not extraction either. The product reading narrows from "this cannot extract" to
+"this cannot decide, and when it does decide it does not finish the extraction", which is a smaller claim than
+the one this section was written to test and the one the run supports.
 
 ## 11. The matched-input correction
 
@@ -626,15 +654,15 @@ draft cited numbers no script produced.
 
 The no-answer-removed run is in the tree as `noanswer.py`, with its run records and per-item logs under
 `docs/eval/noanswer-out/`, and the per-item answers for the arms and oracle runs under `docs/eval/answers/`,
-so every rate in sections 5 and 6 can be recomputed rather than trusted. It has also been reproduced
-independently, from the weights rather than from those files: a second party fetched a different int8 export
-of the same model (`onnx-community/mobilebert-uncased-squad-v2-ONNX`), ran the same forty oracle paragraphs
-and the same thirty anchor items head on and head off with the span search restricted to the context, and
-scored them with this report's own scorer. The counts differ by at most three items, which is what a
-different quantisation does at the margin, and the exact-phrase ceiling comes back at 11 of 30 from both
-exports. It is a robustness check rather than a second measurement of the same instrument, and the sentence
-to carry away is that the direction of every result in section 6 survives a change of export while the
-individual counts do not.
+so every rate in sections 5, 6 and 7 can be recomputed rather than trusted. The rule this report now applies
+to its own numbers is the one that would have caught the worst defect of the night: **no reader row is printed
+that does not come from a committed per-item file, or from a script that has been validated against one.** An
+earlier draft of this section claimed the run had been reproduced independently, from the weights, by a second
+party on a different int8 export. That claim is withdrawn in both its numbers. The second party's script was
+feeding the model all-zero segment ids, so it was running a different and worse model, and the agreement it
+reported was between a correct run and a broken one. What survives of it is narrower and is stated in section
+7: on the two exports, once the script was fixed, the sentence metric lands at the same place, 16 of 39 and 27
+of 30 on both, while the anchor's exact count differs by four items between them.
 
 Nothing in this repository before commit 77b8a15 can prove that the criteria for that run preceded it; from
 that commit forward both the criteria and the run order are machine-timestamped.
