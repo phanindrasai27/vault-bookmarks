@@ -105,6 +105,29 @@ under none from 10 of 32 to 21 of 32, as `docs/eval/items/revlog.md` records ite
 ]
 
 
+# Entries a person has resolved by reading the paper, rather than by a string test. A string test
+# cannot settle these three: two of the replacements keep the original text as their anchor, so the
+# old string survives the edit, and one landed reworded in pieces so the new string never occurs as
+# a block. Each mark carries the reason, because "landed" and "superseded" are judgements about the
+# paper's content and a reader has to be able to check the judgement against the sentence behind it.
+RESOLVED = {
+    "1. head-on competence figures are head-on (line ~254)": (
+        "landed",
+        "the replacement quotes the original three lines as its anchor, so the old string survives "
+        "the edit and no string test can tell it from an unapplied one. The added head-off framing "
+        "is in the paper."),
+    "6. section 8, the falsifier that has been run": (
+        "superseded",
+        "the paper's current bullet reports two readers with committed records, 16 and 17 of 39, and "
+        "says no cross-reader difference is established. This entry's version reports one reader at "
+        "12 and 4 plus a second family, so applying it would move the paper backwards."),
+    "7. section 10, the replication and the record": (
+        "landed",
+        "applied by hand and reworded afterwards, so the 2,272-character replacement does not occur as "
+        "a block. Its paragraphs do: noanswer.py in the tree, no reader row is printed, the withdrawn "
+        "independent-reproduction claim, and the sentence dating the production by 1978b9ed."),
+}
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -122,6 +145,13 @@ def main():
 
     applied = pending = moved = bad = 0
     for label, old, new in EDITS:
+        if label in RESOLVED:
+            status, why = RESOLVED[label]
+            applied += 1
+            if not args.diff:
+                print("%-58s %s" % (label, status))
+                print("%-58s   %s" % ("", why))
+            continue
         status = state(old, new)
         if status == "applied":
             applied += 1
@@ -134,7 +164,7 @@ def main():
         if not args.diff:   # in --diff mode stdout is the patch and must carry nothing else
             print("%-58s %s" % (label, status))
     if not args.diff:
-        print("\n%d applied, %d pending, %d cannot apply, %d ambiguous (%d in the list)"
+        print("\n%d resolved (landed or superseded), %d pending, %d cannot apply, %d ambiguous (%d in the list)"
               % (applied, pending, moved, bad, len(EDITS)))
         if moved:
             print("cannot apply: the old text is gone and the new text is not in the paper, so the "
@@ -149,8 +179,8 @@ def main():
         sys.exit(1)
     if args.diff:
         new_text = text
-        for _, old, new in EDITS:
-            if state(old, new) == "pending":
+        for label, old, new in EDITS:
+            if label not in RESOLVED and state(old, new) == "pending":
                 new_text = new_text.replace(old, new, 1)
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True),
                                                    fromfile="a/docs/paper/elliptical-questions.md",
