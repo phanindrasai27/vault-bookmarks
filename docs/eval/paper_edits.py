@@ -128,6 +128,13 @@ RESOLVED = {
         "independent-reproduction claim, and the sentence dating the production by 1978b9ed."),
 }
 
+# A mark whose key does not match an entry is not a mark: the entry stays unmarked, the string test
+# takes it back, and the patch that duplicates the paper comes back with exit 0 and nothing said. The
+# reviewer's negative control showed exactly that - removing entry 1's mark restores the duplicate
+# silently - so the keys are checked against the entries rather than trusted.
+assert set(RESOLVED) <= {label for label, _, _ in EDITS}, (
+    "RESOLVED names an entry that is not in EDITS: %r" % (set(RESOLVED) - {label for label, _, _ in EDITS}))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
