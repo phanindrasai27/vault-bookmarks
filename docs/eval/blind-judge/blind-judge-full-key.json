@@ -1,0 +1,392 @@
+[
+ {
+  "item": 1,
+  "source_n": 20,
+  "question": "what holds a thing while the program runs",
+  "span": "those values get popped off the stack",
+  "gold_phrase": "Each value in Rust has an owner",
+  "gold_sentence": "Keep these rules in mind as we work through the examples that illustrate them: - Each value in Rust has an owner.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 2,
+  "source_n": 9,
+  "question": "what should you pursue when nobody else cares",
+  "span": "boldly chase outlier ideas",
+  "gold_phrase": "outlier ideas",
+  "gold_sentence": "Boldly chase outlier ideas, even if other people aren't interested in them - in fact, especially if they aren't.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 3,
+  "source_n": 25,
+  "question": "in what sequence is that area cleared out",
+  "span": "last in, first out ( lifo )",
+  "gold_phrase": "stores values in the order it gets them",
+  "gold_sentence": "The stack stores values in the order it gets them and removes the values in the opposite order.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 4,
+  "source_n": 18,
+  "question": "how does order appear without being planned",
+  "span": "embraces chaos and laziness to create emergent structure",
+  "gold_phrase": "It embraces chaos and laziness to create emergent structure",
+  "gold_sentence": "It embraces chaos and laziness to create emergent structure.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 5,
+  "source_n": 24,
+  "question": "why does a number survive being handed to someone else",
+  "span": "if another part of code needs to use the same value in a different scope",
+  "gold_phrase": "trivially copied",
+  "gold_sentence": "The types covered previously are of a known size, can be stored on the stack and popped off the stack when their scope is over, and can be quickly and trivially copied to make a new, independent instance if another part of code needs to use the same value in a different scope.",
+  "exact": false,
+  "location": "right_place_wrong_content"
+ },
+ {
+  "item": 6,
+  "source_n": 23,
+  "question": "why won't a language silently duplicate everything for you",
+  "span": "rust will never automatically create “ deep ” copies of your data. therefore, any automatic copying can be assumed to be inexpensive in terms of runtime performance",
+  "gold_phrase": "never automatically create",
+  "gold_sentence": "In addition, there’s a design choice that’s implied by this: Rust will never automatically create “deep” copies of your data.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 7,
+  "source_n": 8,
+  "question": "why does it seem tidy until you walk up to it",
+  "span": "from a distance its edges look smooth, but once you learn enough to get close to one, they turn out to be full of gaps",
+  "gold_phrase": "they turn out to be full of gaps",
+  "gold_sentence": "Knowledge expands fractally, and from a distance its edges look smooth, but once you learn enough to get close to one, they turn out to be full of gaps.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 8,
+  "source_n": 12,
+  "question": "how should days be written down",
+  "span": "choose rules that feel comfortable to you",
+  "gold_phrase": "Use YYYY-MM-DD dates everywhere",
+  "gold_sentence": "- Use YYYY-MM-DD dates everywhere.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 9,
+  "source_n": 26,
+  "question": "why is reaching the flexible area slower",
+  "span": "because the pointer to the heap is a known, fixed size",
+  "gold_phrase": "you must follow the pointer",
+  "gold_sentence": "Because the pointer to the heap is a known, fixed size, you can store the pointer on the stack, but when you want the actual data, you must follow the pointer.",
+  "exact": false,
+  "location": "right_place_wrong_content"
+ },
+ {
+  "item": 10,
+  "source_n": 28,
+  "question": "how many pieces does the growable text have",
+  "span": "this isn ’ t quite what happens",
+  "gold_phrase": "made up of three parts",
+  "gold_sentence": "A String is made up of three parts, shown on the left: a pointer to the memory that holds the contents of the string, a length, and a capacity.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 11,
+  "source_n": 36,
+  "question": "what starts a discovery besides expertise",
+  "span": "asking questions about things that everyone else took for granted",
+  "gold_phrase": "Many discoveries have come from asking questions",
+  "gold_sentence": "Many discoveries have come from asking questions about things that everyone else took for granted.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 12,
+  "source_n": 17,
+  "question": "how many steps does the scoring have",
+  "span": "i need more granularity at the top, for the good experiences, and 10 is too granular",
+  "gold_phrase": "Anything with a rating uses an integer from 1 to 7",
+  "gold_sentence": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 13,
+  "source_n": 38,
+  "question": "how do I keep myself honest",
+  "span": "be aggressively willing to admit that you ' re mistaken",
+  "gold_phrase": "maintain a slight positive pressure in the opposite direction",
+  "gold_sentence": "One way to avoid intellectual dishonesty is to maintain a slight positive pressure in the opposite direction.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 14,
+  "source_n": 10,
+  "question": "what keeps my work alive after the app that made it dies",
+  "span": "vault template",
+  "gold_phrase": "files you can control",
+  "gold_sentence": "If you want to create digital artifacts that last, they must be files you can control, in formats that are easy to retrieve and read.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 15,
+  "source_n": 15,
+  "question": "how do I keep the same pages on every device",
+  "span": "pluralize categories and tags",
+  "gold_phrase": "Obsidian Sync to sync notes between my desktop, phone and tablet",
+  "gold_sentence": "- Obsidian Sync to sync notes between my desktop, phone and tablet.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 16,
+  "source_n": 2,
+  "question": "what happens to my stuff once the thing holding it disappears",
+  "span": "the value will be dropped",
+  "gold_phrase": "the value will be dropped",
+  "gold_sentence": "- When the owner goes out of scope, the value will be dropped.",
+  "exact": true,
+  "location": "right_span"
+ },
+ {
+  "item": 17,
+  "source_n": 29,
+  "question": "which drives push a person toward ambitious output",
+  "span": "interest will drive you to work harder than mere diligence ever could",
+  "gold_phrase": "The three most powerful motives",
+  "gold_sentence": "The three most powerful motives are curiosity, delight, and the desire to do something impressive.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 18,
+  "source_n": 39,
+  "question": "why is stalling on a single task easy to miss",
+  "span": "the time isn ' t quite right",
+  "gold_phrase": "camouflages itself as work",
+  "gold_sentence": "[8] One reason per-project procrastination is so dangerous is that it usually camouflages itself as work.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 19,
+  "source_n": 35,
+  "question": "what is the sequence for getting to original work",
+  "span": "steps two and four",
+  "gold_phrase": "Four steps: choose a field",
+  "gold_sentence": "[3] Four steps: choose a field, learn enough to get to the frontier, notice gaps, explore promising ones.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 20,
+  "source_n": 3,
+  "question": "which approach sweeps up after you automatically",
+  "span": "none of the features of ownership will slow down your program while it ’ s running",
+  "gold_phrase": "garbage collection",
+  "gold_sentence": "Some languages have garbage collection that regularly looks for no-longer-used memory as the program runs; in other languages, the programmer must explicitly allocate and free the memory.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 21,
+  "source_n": 33,
+  "question": "what gets admired even when it's clumsy",
+  "span": "laborious solutions",
+  "gold_phrase": "Laborious solutions will often have more prestige",
+  "gold_sentence": "Laborious solutions will often have more prestige in the short term.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 22,
+  "source_n": 19,
+  "question": "is a thing allowed two masters",
+  "span": "letting us focus on the actual details rather than boilerplate code. as a first example of ownership, we ’ ll look at the scope of some variables",
+  "gold_phrase": "There can only be one owner at a time",
+  "gold_sentence": "- There can only be one owner at a time.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 23,
+  "source_n": 4,
+  "question": "where does someone else's writing end up in his setup",
+  "span": "they exist solely to be linked to from other entries",
+  "gold_phrase": "things other people wrote",
+  "gold_sentence": "- Clippings where I save things other people wrote, mostly essays and articles.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 24,
+  "source_n": 6,
+  "question": "how does he get around without a tree",
+  "span": "i do not use nested sub - folders",
+  "gold_phrase": "quick switcher",
+  "gold_sentence": "I mostly navigate using the quick switcher, backlinks, or links within a note.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 25,
+  "source_n": 11,
+  "question": "how frequently should my agenda be rewritten",
+  "span": "choose rules that feel comfortable to you and write them down. make your own style guide. you can always change your rules later",
+  "gold_phrase": "Keep a single to-do list per week",
+  "gold_sentence": "- Keep a single to-do list per week.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 26,
+  "source_n": 16,
+  "question": "what turns the drafts into web pages",
+  "span": "convert them from markdown to html",
+  "gold_phrase": "I use a static site generator called Jekyll",
+  "gold_sentence": "I use a static site generator called Jekyll to automatically compile my notes into a website and convert them from Markdown to HTML.",
+  "exact": false,
+  "location": "right_place_wrong_content"
+ },
+ {
+  "item": 27,
+  "source_n": 5,
+  "question": "why doesn't he sort things into containers",
+  "span": "i don ’ t want the overhead of having to consider where something should go",
+  "gold_phrase": "many of my entries belong to more than one area of thought",
+  "gold_sentence": "I avoid folders because many of my entries belong to more than one area of thought.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 28,
+  "source_n": 7,
+  "question": "what steers and drives the best thing you'll ever make",
+  "span": "excited curiosity",
+  "gold_phrase": "excited curiosity",
+  "gold_sentence": "There's a kind of excited curiosity that's both the engine and the rudder of great work.",
+  "exact": true,
+  "location": "right_span"
+ },
+ {
+  "item": 29,
+  "source_n": 27,
+  "question": "how much room was reserved overall",
+  "span": "the capacity is the total amount of memory, in bytes, that the string has received from the allocator",
+  "gold_phrase": "the capacity is the total amount",
+  "gold_sentence": "The capacity is the total amount of memory, in bytes, that the String has received from the allocator.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 30,
+  "source_n": 21,
+  "question": "why are some numbers cheap to duplicate",
+  "span": "types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make",
+  "gold_phrase": "stored entirely on the stack",
+  "gold_sentence": "The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 31,
+  "source_n": 22,
+  "question": "what is the cost of storing things whose size isn't fixed in advance",
+  "span": "all data stored on the stack must have a known, fixed size",
+  "gold_phrase": "The heap is less organized",
+  "gold_sentence": "The heap is less organized: When you put data on the heap, you request a certain amount of space.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 32,
+  "source_n": 32,
+  "question": "why does success feed on itself",
+  "span": "its very difficulties will serve as a refuge from the difficulties of everyday life",
+  "gold_phrase": "Morale compounds via work",
+  "gold_sentence": "Morale compounds via work: high morale helps you do good work, which increases your morale and helps you do even better work.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 33,
+  "source_n": 13,
+  "question": "should the names for groupings be one or many",
+  "span": "avoid folders for organization. - avoid non - standard markdown",
+  "gold_phrase": "Always pluralize categories and tags",
+  "gold_sentence": "- Always pluralize categories and tags.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 34,
+  "source_n": 14,
+  "question": "how deep do the containers go",
+  "span": "i do not use nested sub - folders",
+  "gold_phrase": "I do not use nested sub-folders",
+  "gold_sentence": "I do not use nested sub-folders.",
+  "exact": true,
+  "location": "right_span"
+ },
+ {
+  "item": 35,
+  "source_n": 34,
+  "question": "how much do I need before I can contribute",
+  "span": "the next step is to learn enough about it to get you to one of the frontiers of knowledge",
+  "gold_phrase": "learn enough about it to get you to one of the frontiers of knowledge",
+  "gold_sentence": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 36,
+  "source_n": 40,
+  "question": "why is a profession unknowable until you do it",
+  "span": "you ' re not doing, and thus not learning about, most other kinds of work",
+  "gold_phrase": "you can't tell what most kinds of work are like except by doing them",
+  "gold_sentence": "The main reason it's hard is that you can't tell what most kinds of work are like except by doing them.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 37,
+  "source_n": 31,
+  "question": "how do I keep my spirits from sagging",
+  "span": "morale starts with your view of life.",
+  "gold_phrase": "Husband your morale",
+  "gold_sentence": "[27] Husband your morale.",
+  "exact": false,
+  "location": "wrong_place"
+ },
+ {
+  "item": 38,
+  "source_n": 37,
+  "question": "how should I sharpen my judgement of quality",
+  "span": "consciously cultivate your taste",
+  "gold_phrase": "Consciously cultivate your taste in the work done in your field",
+  "gold_sentence": "(Exception: Don't avoid love.) Consciously cultivate your taste in the work done in your field.",
+  "exact": false,
+  "location": "right_span"
+ },
+ {
+  "item": 39,
+  "source_n": 30,
+  "question": "what can give a bold undertaking the push it needs",
+  "span": "audacity of a project",
+  "gold_phrase": "delight at the sheer audacity of a project",
+  "gold_sentence": "For this sort of person, delight at the sheer audacity of a project sometimes supplies enough activation energy to get it started.",
+  "exact": false,
+  "location": "right_span"
+ }
+]

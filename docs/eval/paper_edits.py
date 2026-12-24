@@ -1,0 +1,120 @@
+"""The paper edits this lane forces, held as exact replacements so the diff is one command when it is wanted.
+
+--check verifies that every old string occurs exactly once in the paper and prints the verdict per edit.
+--diff  emits a unified diff to stdout and writes nothing. Nothing here edits the paper.
+
+Usage:
+    python3 docs/eval/paper_edits.py --check
+    python3 docs/eval/paper_edits.py --diff > /tmp/paper.diff
+"""
+import argparse, difflib, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PAPER = os.path.join(os.path.dirname(HERE), "paper", "elliptical-questions.md")
+
+EDITS = [
+    ("1. head-on competence figures are head-on (line ~254)", """**Well formed questions, n = 30, same chunk:** a 23/30 answered, 17/23 = 73.9% (54-87); b 23/30, 15/23 =
+65.2% (45-81); c 23/30, 16/23 = 69.6% (49-84).""",
+     """**Well formed questions, n = 30, same chunk:** a 23/30 answered, 17/23 = 73.9% (54-87); b 23/30, 15/23 =
+65.2% (45-81); c 23/30, 16/23 = 69.6% (49-84). These are head-on figures. With the no-answer decision
+removed and the same paragraphs handed over, arm c returns the gold phrase exactly on 11 of 30 (36.7%,
+interval 22 to 54). The no-answer head is doing real work even on the easy class, and 11 of 30 is the
+ceiling the elliptical class has to be measured against."""),
+
+    ("2. 'barely exercised' and 'which was not run' (line ~273)", """The component that fails is the
+no-answer head, which decides whether a passage answers the question; the span head is barely exercised,
+because the no-answer score wins first. This report does not separate the two: that needs a reader with
+the no-answer path removed, which was not run.""",
+     """The component that fails is the
+no-answer head, which decides whether a passage answers the question. The span head was barely exercised in
+the answers this section reports, and that turned out to be a statement about the decision rather than about
+the search: with the no-answer path removed (6.1) the span head does not find the answer either, so the two
+components are not separable with this instrument."""),
+
+    ("3. the abstentions bullet (line ~303)", """- The abstentions are the mechanism rather than a failure to find the span: 28 of 40 passages were
+  refused for arm a on its own cosine threshold, and 35 of 40 for b and c on the no-answer score, before
+  any span was read. The span head was barely exercised, and this report does not separate the two.""",
+     """- The abstentions and the failure to extract are the same failure. Removing the no-answer comparison
+  (6.1) returns the answering sentence 17 times in 39 against 2 with the head on, and the gold phrase
+  exactly 3 times in 39 against 2. On 32 of the 37 exact misses the forced span scores below the null the
+  same model gave with the head on, and the well-formed anchor shows the same comparison at 5 of 19. The
+  span head is unconfident in the same places the null is."""),
+
+    ("4. the quarter-to-a-half sentence (line ~350)", """gate on: any threshold low enough to pass the answerable classes passes between a quarter and a half of
+the elliptical class.""",
+     """gate on: at any threshold that lets the answerable classes through, the gate passes between
+five-sixths and nearly all of the class it has to refuse, 32 of 38 and 37 of 38. The only thresholds that
+refuse most of the elliptical class refuse most of the typed class with it: at 0.71 the gate passes 12 of
+38 elliptical and 1 of 5 typed."""),
+
+    ("5. the second reader (line ~336)", """It does not show that a larger reader would fail on elliptical questions. One class of extractor was
+tested, and the span head was barely exercised.""",
+     """It does not show that a larger reader would fail on elliptical questions, though a second one does. A
+109 MB int8 reader, bert-base-cased-squad2, fails the same way on the same items: 4 of 39 exact and 23 of 39
+at the sentence, against an anchor of 26 of 30."""),
+
+    # Additions: an old string that is the anchor paragraph's tail, kept in the replacement.
+    ("6. section 8, the falsifier that has been run", """  those items out of the count, and if it found many the class would be broken golds rather than a hard
+  case.""",
+     """  those items out of the count, and if it found many the class would be broken golds rather than a hard
+  case.
+- **The reader floor in section 6, which has now been run and gives a narrower answer than it was built to
+  give.** A reader that structurally cannot refuse returns the gold sentence 12 times in 39 and the exact
+  phrase 4 times in 39, against 13 and 1 when the comparison is merely deleted from a SQuAD 2.0 reader, and a
+  second family returns 20 and 4. The refusal accounts for most of the sentence floor and not all of it, and
+  the residual failure is at the phrase boundary at about a tenth of items rather than a collapse (section 7)."""),
+
+    ("7. section 10, the replication and the record", """does record is not a result. The oracle control was written after a review pointed out that an earlier
+draft cited numbers no script produced.""",
+     """does record is not a result. The oracle control was written after a review pointed out that an earlier
+draft cited numbers no script produced.
+
+The no-answer-removed run is in the tree as `noanswer.py`, with its run records and per-item logs under
+`docs/eval/noanswer-out/`, and the per-item answers for the arms and oracle runs under `docs/eval/answers/`,
+so every rate in sections 5 and 6 can be recomputed rather than trusted. It has also been reproduced
+independently, from the weights rather than from those files: a second party fetched a different int8 export
+of the same model (`onnx-community/mobilebert-uncased-squad-v2-ONNX`), ran the same forty oracle paragraphs
+and the same thirty anchor items head on and head off with the span search restricted to the context, and
+scored them with this report's own scorer. The counts differ by at most three items, which is what a
+different quantisation does at the margin, and the exact-phrase ceiling comes back at 11 of 30 from both
+exports. It is a robustness check rather than a second measurement of the same instrument, and the sentence
+to carry away is that the direction of every result in section 6 survives a change of export while the
+individual counts do not.
+
+Nothing in this repository before commit 77b8a15 can prove that the criteria for that run preceded it; from
+that commit forward both the criteria and the run order are machine-timestamped."""),
+]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--diff", action="store_true")
+    args = ap.parse_args()
+    text = open(PAPER, encoding="utf-8").read()
+    bad = 0
+    for label, old, new in EDITS:
+        n = text.count(old)
+        status = "ok" if n == 1 else ("MISSING" if n == 0 else "AMBIGUOUS x%d" % n)
+        if n != 1:
+            bad += 1
+        if not args.diff:   # in --diff mode stdout is the patch and must carry nothing else
+            print("%-58s %s" % (label, status))
+    if not args.diff:
+        print("\n%d of %d edits apply cleanly" % (len(EDITS) - bad, len(EDITS)))
+    if args.check:
+        sys.exit(1 if bad else 0)
+    if bad:
+        sys.stderr.write("refusing to emit a diff: %d edits do not apply\n" % bad)
+        sys.exit(1)
+    if args.diff:
+        new_text = text
+        for _, old, new in EDITS:
+            new_text = new_text.replace(old, new, 1)
+        sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True),
+                                                   fromfile="a/docs/paper/elliptical-questions.md",
+                                                   tofile="b/docs/paper/elliptical-questions.md"))
+
+
+if __name__ == "__main__":
+    main()

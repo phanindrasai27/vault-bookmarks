@@ -1,6 +1,6 @@
 """The ceiling arm: the same questions over the same paragraphs, answered by a large hosted model.
 
-The oracle control shows the 26.6 MB reader refuses most of the elliptical class even when handed the
+The oracle control shows the 30.5 MB reader refuses most of the elliptical class even when handed the
 passage that contains the answer. That result is only interesting if the questions are answerable from
 that passage at all: if a large model cannot answer them either, the class is measuring broken golds
 rather than a small model's floor. This is the arm that tells the two apart.

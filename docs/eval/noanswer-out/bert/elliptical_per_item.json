@@ -1,0 +1,2722 @@
+[
+ {
+  "n": 1,
+  "doc": "rust",
+  "question": "who decides when my data is freed without me asking",
+  "gold_phrase": "how a Rust program manages memory",
+  "gold_sentence": "Ownership is a set of rules that govern how a Rust program manages memory.",
+  "paragraph_sha256": "916c8dd53da14bd3f51047fe4c8d0c85b74d842e38b4ff861c502905b83196bd",
+  "cosine": 0.1581721007823944,
+  "null": 10.975881576538086,
+  "ctx_start": 12,
+  "ctx_end": 147,
+  "chance_floor": 0.08888888888888889,
+  "excluded_broken_gold": true,
+  "gold_sent_offset": 19,
+  "gold_sent_frac": 0.03035143769968051,
+  "gold_sent_index": 2,
+  "n_sentences": 7,
+  "paragraph_tokens": 135,
+  "arm_a_sentence": "What Is Ownership?",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 10.975881576538086,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "programmer",
+   "tok": [
+    78,
+    78
+   ],
+   "tok_len": 1,
+   "score": 2.8912277221679688,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "What Is Ownership?",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "What Is Ownership?",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 2,
+  "doc": "rust",
+  "question": "what happens to my stuff once the thing holding it disappears",
+  "gold_phrase": "the value will be dropped",
+  "gold_sentence": "- When the owner goes out of scope, the value will be dropped.",
+  "paragraph_sha256": "bc24dc8ece980efd52866186180ad237bb34e6d6e1cf7e52544fb5833d8abfb7",
+  "cosine": 0.2405495047569275,
+  "null": 8.506275177001953,
+  "ctx_start": 13,
+  "ctx_end": 154,
+  "chance_floor": 0.07092198581560284,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 43,
+  "gold_sent_frac": 0.07363013698630137,
+  "gold_sent_index": 2,
+  "n_sentences": 6,
+  "paragraph_tokens": 141,
+  "arm_a_sentence": "- When the owner goes out of scope, the value will be dropped.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 8.506275177001953,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "When the owner goes out of scope, the value will be dropped",
+   "tok": [
+    25,
+    37
+   ],
+   "tok_len": 13,
+   "score": 4.432220458984375,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "- When the owner goes out of scope, the value will be dropped.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "- When the owner goes out of scope, the value will be dropped.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 3,
+  "doc": "rust",
+  "question": "which approach sweeps up after you automatically",
+  "gold_phrase": "garbage collection",
+  "gold_sentence": "Some languages have garbage collection that regularly looks for no-longer-used memory as the program runs; in other languages, the programmer must explicitly allocate and free the memory.",
+  "paragraph_sha256": "916c8dd53da14bd3f51047fe4c8d0c85b74d842e38b4ff861c502905b83196bd",
+  "cosine": 0.29424917697906494,
+  "null": 9.507190704345703,
+  "ctx_start": 10,
+  "ctx_end": 145,
+  "chance_floor": 0.25925925925925924,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 174,
+  "gold_sent_frac": 0.2779552715654952,
+  "gold_sent_index": 4,
+  "n_sentences": 7,
+  "paragraph_tokens": 135,
+  "arm_a_sentence": "If any of the rules are violated, the program won’t compile.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 9.507190704345703,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "third",
+   "tok": [
+    91,
+    91
+   ],
+   "tok_len": 1,
+   "score": 2.522015333175659,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "If any of the rules are violated, the program won’t compile.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "If any of the rules are violated, the program won’t compile.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 4,
+  "doc": "vault",
+  "question": "where does someone else's writing end up in his setup",
+  "gold_phrase": "things other people wrote",
+  "gold_sentence": "- Clippings where I save things other people wrote, mostly essays and articles.",
+  "paragraph_sha256": "5ae669ab7d36f16ceadc322fd4fae58a4acf35783cdbf4369f2d69d0027a01af",
+  "cosine": 0.28221237659454346,
+  "null": 2.105335235595703,
+  "ctx_start": 14,
+  "ctx_end": 189,
+  "chance_floor": 0.08,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 115,
+  "gold_sent_frac": 0.17319277108433734,
+  "gold_sent_index": 4,
+  "n_sentences": 10,
+  "paragraph_tokens": 175,
+  "arm_a_sentence": "I do not write anything in daily notes, they exist solely to be linked to from other entries.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 2.105335235595703,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "Clippings",
+   "tok": [
+    49,
+    52
+   ],
+   "tok_len": 4,
+   "score": -0.7413915395736694,
+   "in_context": true,
+   "location": "right_place_wrong_content",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "I do not write anything in daily notes, they exist solely to be linked to from other entries.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "I do not write anything in daily notes, they exist solely to be linked to from other entries.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 5,
+  "doc": "vault",
+  "question": "why doesn't he sort things into containers",
+  "gold_phrase": "many of my entries belong to more than one area of thought",
+  "gold_sentence": "I avoid folders because many of my entries belong to more than one area of thought.",
+  "paragraph_sha256": "22ff58d8735a6b93c53afd0401d083989f5a300eed1af05fc4cc7566a4120f83",
+  "cosine": 0.37033355236053467,
+  "null": 8.430867195129395,
+  "ctx_start": 11,
+  "ctx_end": 168,
+  "chance_floor": 0.044585987261146494,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 469,
+  "gold_sent_frac": 0.6927621861152142,
+  "gold_sent_index": 10,
+  "n_sentences": 12,
+  "paragraph_tokens": 157,
+  "arm_a_sentence": "I avoid folders because many of my entries belong to more than one area of thought.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 8.430867195129395,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "I avoid folders",
+   "tok": [
+    123,
+    126
+   ],
+   "tok_len": 4,
+   "score": 1.8570034503936768,
+   "in_context": true,
+   "location": "right_place_wrong_content",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "I avoid folders because many of my entries belong to more than one area of thought.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "I avoid folders because many of my entries belong to more than one area of thought.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 6,
+  "doc": "vault",
+  "question": "how does he get around without a tree",
+  "gold_phrase": "quick switcher",
+  "gold_sentence": "I mostly navigate using the quick switcher, backlinks, or links within a note.",
+  "paragraph_sha256": "fe28766add5c77a19ef1e019ce6715fa80c65358a75d282b49fb196e98df4f89",
+  "cosine": 0.22807875275611877,
+  "null": 2.528663158416748,
+  "ctx_start": 10,
+  "ctx_end": 162,
+  "chance_floor": 0.1118421052631579,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 85,
+  "gold_sent_frac": 0.12724550898203593,
+  "gold_sent_index": 3,
+  "n_sentences": 9,
+  "paragraph_tokens": 152,
+  "arm_a_sentence": "If a note is in the root, I know it’s something I wrote, or relates directly to me.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 2.528663158416748,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "If a note is in the root, I know it ’ s something I wrote, or relates directly to me",
+   "tok": [
+    118,
+    139
+   ],
+   "tok_len": 22,
+   "score": -1.9186160564422607,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "If a note is in the root, I know it’s something I wrote, or relates directly to me.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "If a note is in the root, I know it’s something I wrote, or relates directly to me.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 7,
+  "doc": "work",
+  "question": "what steers and drives the best thing you'll ever make",
+  "gold_phrase": "excited curiosity",
+  "gold_sentence": "There's a kind of excited curiosity that's both the engine and the rudder of great work.",
+  "paragraph_sha256": "78e3ec1a4ca76f9c928282b6a41d5d61422d36d6ec2b0930e6ebd4080b615ad6",
+  "cosine": 0.4162602722644806,
+  "null": 9.17428970336914,
+  "ctx_start": 15,
+  "ctx_end": 173,
+  "chance_floor": 0.13291139240506328,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 382,
+  "gold_sent_frac": 0.5504322766570605,
+  "gold_sent_index": 6,
+  "n_sentences": 9,
+  "paragraph_tokens": 158,
+  "arm_a_sentence": "It will not only drive you, but if you let it have its way, will also show you what to work on.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 9.17428970336914,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "the engine and the rudder of great work",
+   "tok": [
+    109,
+    117
+   ],
+   "tok_len": 9,
+   "score": 2.973341941833496,
+   "in_context": true,
+   "location": "right_place_wrong_content",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "It will not only drive you, but if you let it have its way, will also show you what to work on.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "It will not only drive you, but if you let it have its way, will also show you what to work on.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 8,
+  "doc": "work",
+  "question": "why does it seem tidy until you walk up to it",
+  "gold_phrase": "they turn out to be full of gaps",
+  "gold_sentence": "Knowledge expands fractally, and from a distance its edges look smooth, but once you learn enough to get close to one, they turn out to be full of gaps.",
+  "paragraph_sha256": "88a4542a36a8aae052ea69c59fefec584acedb2ae6909d4aa2813b0d4b46dbda",
+  "cosine": 0.4053477346897125,
+  "null": 4.981959342956543,
+  "ctx_start": 14,
+  "ctx_end": 166,
+  "chance_floor": 0.19078947368421054,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 153,
+  "gold_sent_frac": 0.2220609579100145,
+  "gold_sent_index": 2,
+  "n_sentences": 8,
+  "paragraph_tokens": 152,
+  "arm_a_sentence": "[2] If the answers seem strange, so much the better.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 4.981959342956543,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "its edges look smooth,",
+   "tok": [
+    60,
+    64
+   ],
+   "tok_len": 5,
+   "score": 2.4618706703186035,
+   "in_context": true,
+   "location": "right_place_wrong_content",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "[2] If the answers seem strange, so much the better.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "[2] If the answers seem strange, so much the better.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 9,
+  "doc": "work",
+  "question": "what should you pursue when nobody else cares",
+  "gold_phrase": "outlier ideas",
+  "gold_sentence": "Boldly chase outlier ideas, even if other people aren't interested in them - in fact, especially if they aren't.",
+  "paragraph_sha256": "3f114168928d553a3803e6b0699ae458ba0c76a188de3f7b77dd99275016728e",
+  "cosine": 0.514307975769043,
+  "null": 6.874534606933594,
+  "ctx_start": 10,
+  "ctx_end": 153,
+  "chance_floor": 0.18181818181818182,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 78,
+  "gold_sent_frac": 0.1260096930533118,
+  "gold_sent_index": 2,
+  "n_sentences": 6,
+  "paragraph_tokens": 143,
+  "arm_a_sentence": "If you're excited about some possibility that everyone else ignores, and you have enough expertise to say precisely what they're all overlooking, that's as good a bet as you'll find.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 6.874534606933594,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "chase outlier ideas",
+   "tok": [
+    30,
+    33
+   ],
+   "tok_len": 4,
+   "score": 3.0107336044311523,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "If you're excited about some possibility that everyone else ignores, and you have enough expertise to say precisely what they're all overlooking, that's as good a bet as you'll find.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "If you're excited about some possibility that everyone else ignores, and you have enough expertise to say precisely what they're all overlooking, that's as good a bet as you'll find.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 10,
+  "doc": "vault",
+  "question": "what keeps my work alive after the app that made it dies",
+  "gold_phrase": "files you can control",
+  "gold_sentence": "If you want to create digital artifacts that last, they must be files you can control, in formats that are easy to retrieve and read.",
+  "paragraph_sha256": "3af6f0f98c382f015dd3bd7f8380a1b0f078cda2682ab66a828ece6f57cf04da",
+  "cosine": 0.3189292550086975,
+  "null": 8.708688735961914,
+  "ctx_start": 14,
+  "ctx_end": 179,
+  "chance_floor": 0.15151515151515152,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 343,
+  "gold_sent_frac": 0.5,
+  "gold_sent_index": 6,
+  "n_sentences": 10,
+  "paragraph_tokens": 165,
+  "arm_a_sentence": "This is important because it adheres to my file over app philosophy.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 8.708688735961914,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "Obsidian gives you that freedom",
+   "tok": [
+    125,
+    131
+   ],
+   "tok_len": 7,
+   "score": -2.5017497539520264,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "This is important because it adheres to my file over app philosophy.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "This is important because it adheres to my file over app philosophy.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 11,
+  "doc": "vault",
+  "question": "how frequently should my agenda be rewritten",
+  "gold_phrase": "Keep a single to-do list per week",
+  "gold_sentence": "- Keep a single to-do list per week.",
+  "paragraph_sha256": "22ff58d8735a6b93c53afd0401d083989f5a300eed1af05fc4cc7566a4120f83",
+  "cosine": 0.4645041227340698,
+  "null": 4.936618328094482,
+  "ctx_start": 10,
+  "ctx_end": 167,
+  "chance_floor": 0.012738853503184714,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 74,
+  "gold_sent_frac": 0.10930576070901034,
+  "gold_sent_index": 3,
+  "n_sentences": 12,
+  "paragraph_tokens": 157,
+  "arm_a_sentence": "I don’t want the overhead of having to consider where something should go.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 4.936618328094482,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "Keep a single to - do list per week",
+   "tok": [
+    35,
+    43
+   ],
+   "tok_len": 9,
+   "score": 3.905510187149048,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "I don’t want the overhead of having to consider where something should go.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "I don’t want the overhead of having to consider where something should go.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 12,
+  "doc": "vault",
+  "question": "how should days be written down",
+  "gold_phrase": "Use YYYY-MM-DD dates everywhere",
+  "gold_sentence": "- Use YYYY-MM-DD dates everywhere.",
+  "paragraph_sha256": "22ff58d8735a6b93c53afd0401d083989f5a300eed1af05fc4cc7566a4120f83",
+  "cosine": 0.47583574056625366,
+  "null": 4.121127128601074,
+  "ctx_start": 8,
+  "ctx_end": 165,
+  "chance_floor": 0.012738853503184714,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 2,
+  "gold_sent_frac": 0.0029542097488921715,
+  "gold_sent_index": 1,
+  "n_sentences": 12,
+  "paragraph_tokens": 157,
+  "arm_a_sentence": "Choose rules that feel comfortable to you and write them down.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 4.121127128601074,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "7 - point scale for ratings. - Keep a single to - do list per week",
+   "tok": [
+    25,
+    41
+   ],
+   "tok_len": 17,
+   "score": -1.1771955490112305,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "Choose rules that feel comfortable to you and write them down.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "Choose rules that feel comfortable to you and write them down.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 13,
+  "doc": "vault",
+  "question": "should the names for groupings be one or many",
+  "gold_phrase": "Always pluralize categories and tags",
+  "gold_sentence": "- Always pluralize categories and tags.",
+  "paragraph_sha256": "a2dd5209684cff0f75a7c712e0ad0e0f9844180ad57c5821b10d3ee3fa3a4f22",
+  "cosine": 0.222700834274292,
+  "null": -4.261030197143555,
+  "ctx_start": 12,
+  "ctx_end": 189,
+  "chance_floor": 0.011299435028248588,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 623,
+  "gold_sent_frac": 0.9002890173410405,
+  "gold_sent_index": 11,
+  "n_sentences": 12,
+  "paragraph_tokens": 177,
+  "arm_a_sentence": "- Always pluralize categories and tags.",
+  "unmasked": {
+   "span": "pluralize categories and tags",
+   "tok": [
+    175,
+    179
+   ],
+   "tok_len": 5,
+   "score": -1.9274827241897583,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": true,
+   "answered": true,
+   "sent": "- Always pluralize categories and tags.",
+   "sent_right": true
+  },
+  "masked": {
+   "span": "pluralize categories and tags",
+   "tok": [
+    175,
+    179
+   ],
+   "tok_len": 5,
+   "score": -1.9274827241897583,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": true,
+   "answered": true,
+   "sent": "- Always pluralize categories and tags.",
+   "sent_right": true
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "- Always pluralize categories and tags.",
+   "sent_head_on_unmasked": "- Always pluralize categories and tags.",
+   "sent_head_off": "- Always pluralize categories and tags.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "- Always pluralize categories and tags.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 14,
+  "doc": "vault",
+  "question": "how deep do the containers go",
+  "gold_phrase": "I do not use nested sub-folders",
+  "gold_sentence": "I do not use nested sub-folders.",
+  "paragraph_sha256": "fe28766add5c77a19ef1e019ce6715fa80c65358a75d282b49fb196e98df4f89",
+  "cosine": 0.2052094042301178,
+  "null": 3.6780104637145996,
+  "ctx_start": 8,
+  "ctx_end": 160,
+  "chance_floor": 0.013157894736842105,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 0,
+  "gold_sent_frac": 0.0,
+  "gold_sent_index": 1,
+  "n_sentences": 9,
+  "paragraph_tokens": 152,
+  "arm_a_sentence": "I do not use nested sub-folders.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 3.6780104637145996,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "Most of my notes are in the root of the vault, not a folder",
+   "tok": [
+    78,
+    92
+   ],
+   "tok_len": 15,
+   "score": -1.1251418590545654,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "I do not use nested sub-folders.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "I do not use nested sub-folders.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 15,
+  "doc": "vault",
+  "question": "how do I keep the same pages on every device",
+  "gold_phrase": "Obsidian Sync to sync notes between my desktop, phone and tablet",
+  "gold_sentence": "- Obsidian Sync to sync notes between my desktop, phone and tablet.",
+  "paragraph_sha256": "a2dd5209684cff0f75a7c712e0ad0e0f9844180ad57c5821b10d3ee3fa3a4f22",
+  "cosine": 0.38403981924057007,
+  "null": 4.409926414489746,
+  "ctx_start": 12,
+  "ctx_end": 189,
+  "chance_floor": 0.011299435028248588,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 291,
+  "gold_sent_frac": 0.42052023121387283,
+  "gold_sent_index": 5,
+  "n_sentences": 12,
+  "paragraph_tokens": 177,
+  "arm_a_sentence": "- Obsidian Sync to sync notes between my desktop, phone and tablet.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 4.409926414489746,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "- Obsidian Sync to sync notes between my desktop, phone and tablet",
+   "tok": [
+    87,
+    103
+   ],
+   "tok_len": 17,
+   "score": -0.6576168537139893,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": true,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "- Obsidian Sync to sync notes between my desktop, phone and tablet.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "- Obsidian Sync to sync notes between my desktop, phone and tablet.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 16,
+  "doc": "vault",
+  "question": "what turns the drafts into web pages",
+  "gold_phrase": "I use a static site generator called Jekyll",
+  "gold_sentence": "I use a static site generator called Jekyll to automatically compile my notes into a website and convert them from Markdown to HTML.",
+  "paragraph_sha256": "1efe164d8518975c4f0a2fb9c7f1cfe42df9c42f9468c30f14d0e33744a19331",
+  "cosine": 0.3729257583618164,
+  "null": 2.7066569328308105,
+  "ctx_start": 10,
+  "ctx_end": 177,
+  "chance_floor": 0.12574850299401197,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 88,
+  "gold_sent_frac": 0.1282798833819242,
+  "gold_sent_index": 2,
+  "n_sentences": 7,
+  "paragraph_tokens": 167,
+  "arm_a_sentence": "My publishing flow is easy to use, but a bit technical to set up.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 2.7066569328308105,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "notes into a website and convert them from Markdown to HTML",
+   "tok": [
+    47,
+    60
+   ],
+   "tok_len": 14,
+   "score": -4.808182716369629,
+   "in_context": true,
+   "location": "right_place_wrong_content",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "My publishing flow is easy to use, but a bit technical to set up.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "My publishing flow is easy to use, but a bit technical to set up.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 17,
+  "doc": "vault",
+  "question": "how many steps does the scoring have",
+  "gold_phrase": "Anything with a rating uses an integer from 1 to 7",
+  "gold_sentence": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+  "paragraph_sha256": "630ecac2d9232dd1190999cbdd311836a4a458937f42e0750d9ca430d893ac03",
+  "cosine": 0.24190428853034973,
+  "null": 3.65429949760437,
+  "ctx_start": 9,
+  "ctx_end": 175,
+  "chance_floor": 0.608433734939759,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 0,
+  "gold_sent_frac": 0.0,
+  "gold_sent_index": 1,
+  "n_sentences": 3,
+  "paragraph_tokens": 166,
+  "arm_a_sentence": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+  "unmasked": {
+   "span": "1 to 7",
+   "tok": [
+    20,
+    22
+   ],
+   "tok_len": 3,
+   "score": 4.039934158325195,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": true,
+   "answered": true,
+   "sent": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+   "sent_right": true
+  },
+  "masked": {
+   "span": "1 to 7",
+   "tok": [
+    20,
+    22
+   ],
+   "tok_len": 3,
+   "score": 4.039934158325195,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": true,
+   "answered": true,
+   "sent": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+   "sent_right": true
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+   "sent_head_on_unmasked": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+   "sent_head_off": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 — Perfect, must try, life-changing, go out of your way to seek this out - 6 — Excellent, worth repeating - 5 — Good, don’t go out of your way, but enjoyable - 4 — Passable, works in a pinch - 3 — Bad, don’t do this if you can - 2 — Atrocious, actively avoid, repulsive - 1 — Evil, life-changing in a bad way Why this scale?",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 18,
+  "doc": "vault",
+  "question": "how does order appear without being planned",
+  "gold_phrase": "It embraces chaos and laziness to create emergent structure",
+  "gold_sentence": "It embraces chaos and laziness to create emergent structure.",
+  "paragraph_sha256": "3af6f0f98c382f015dd3bd7f8380a1b0f078cda2682ab66a828ece6f57cf04da",
+  "cosine": 0.26182931661605835,
+  "null": 0.9371815919876099,
+  "ctx_start": 9,
+  "ctx_end": 174,
+  "chance_floor": 0.012121212121212121,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 161,
+  "gold_sent_frac": 0.23469387755102042,
+  "gold_sent_index": 3,
+  "n_sentences": 10,
+  "paragraph_tokens": 165,
+  "arm_a_sentence": "This is my bottom-up approach to note-taking and organizing things I am interested in.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 0.9371815919876099,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "chaos and laziness to create emergent structure",
+   "tok": [
+    50,
+    59
+   ],
+   "tok_len": 10,
+   "score": -1.039618968963623,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": true,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "This is my bottom-up approach to note-taking and organizing things I am interested in.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "This is my bottom-up approach to note-taking and organizing things I am interested in.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 19,
+  "doc": "rust",
+  "question": "is a thing allowed two masters",
+  "gold_phrase": "There can only be one owner at a time",
+  "gold_sentence": "- There can only be one owner at a time.",
+  "paragraph_sha256": "bc24dc8ece980efd52866186180ad237bb34e6d6e1cf7e52544fb5833d8abfb7",
+  "cosine": 0.1778700053691864,
+  "null": 2.483187198638916,
+  "ctx_start": 8,
+  "ctx_end": 149,
+  "chance_floor": 0.014184397163120567,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 2,
+  "gold_sent_frac": 0.003424657534246575,
+  "gold_sent_index": 1,
+  "n_sentences": 6,
+  "paragraph_tokens": 141,
+  "arm_a_sentence": "A scope is the range within a program for which an item is valid.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 2.483187198638916,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "There can only be one owner at a time",
+   "tok": [
+    9,
+    17
+   ],
+   "tok_len": 9,
+   "score": 1.3534107208251953,
+   "in_context": true,
+   "location": "right_span",
+   "exact": true,
+   "span_contains": true,
+   "phrase_contains": true,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "A scope is the range within a program for which an item is valid.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "A scope is the range within a program for which an item is valid.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 20,
+  "doc": "rust",
+  "question": "what holds a thing while the program runs",
+  "gold_phrase": "Each value in Rust has an owner",
+  "gold_sentence": "Keep these rules in mind as we work through the examples that illustrate them: - Each value in Rust has an owner.",
+  "paragraph_sha256": "5cd3ecca945232a117f86b41bed457c7a679ee67f366f62079551d6e190cb65a",
+  "cosine": 0.4269917607307434,
+  "null": 5.011780261993408,
+  "ctx_start": 10,
+  "ctx_end": 163,
+  "chance_floor": 0.11764705882352941,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 584,
+  "gold_sent_frac": 0.8378766140602583,
+  "gold_sent_index": 6,
+  "n_sentences": 6,
+  "paragraph_tokens": 153,
+  "arm_a_sentence": "Keeping track of what parts of code are using what data on the heap, minimizing the amount of duplicate data on the heap, and cleaning up unused data on the heap so that you don’t run out of space are all problems that ownership addresses.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 5.011780261993408,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "those values get popped off the stack",
+   "tok": [
+    16,
+    22
+   ],
+   "tok_len": 7,
+   "score": 2.2001686096191406,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "Keeping track of what parts of code are using what data on the heap, minimizing the amount of duplicate data on the heap, and cleaning up unused data on the heap so that you don’t run out of space are all problems that ownership addresses.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "Keeping track of what parts of code are using what data on the heap, minimizing the amount of duplicate data on the heap, and cleaning up unused data on the heap so that you don’t run out of space are all problems that ownership addresses.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 21,
+  "doc": "rust",
+  "question": "why are some numbers cheap to duplicate",
+  "gold_phrase": "stored entirely on the stack",
+  "gold_sentence": "The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make.",
+  "paragraph_sha256": "10d990d492ff508d1f18690704ab044f5a1bdd2c3a6ddde128f2da65b8e47dce",
+  "cosine": 0.5218870639801025,
+  "null": 6.39027214050293,
+  "ctx_start": 10,
+  "ctx_end": 199,
+  "chance_floor": 0.164021164021164,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 534,
+  "gold_sent_frac": 0.7650429799426934,
+  "gold_sent_index": 5,
+  "n_sentences": 5,
+  "paragraph_tokens": 189,
+  "arm_a_sentence": "The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 6.39027214050293,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "types such as integers that have a known size at compile time are stored entirely on the stack,",
+   "tok": [
+    168,
+    187
+   ],
+   "tok_len": 20,
+   "score": 1.283823847770691,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make.",
+   "right_gate_off": true,
+   "right_head_on": true
+  }
+ },
+ {
+  "n": 22,
+  "doc": "rust",
+  "question": "what is the cost of storing things whose size isn't fixed in advance",
+  "gold_phrase": "The heap is less organized",
+  "gold_sentence": "The heap is less organized: When you put data on the heap, you request a certain amount of space.",
+  "paragraph_sha256": "fca97b7232abf1e7f186eea1962980e1dc6641e601dfad84f3367fef950f324d",
+  "cosine": 0.4730035662651062,
+  "null": 5.997765064239502,
+  "ctx_start": 17,
+  "ctx_end": 149,
+  "chance_floor": 0.13636363636363635,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 478,
+  "gold_sent_frac": 0.831304347826087,
+  "gold_sent_index": 6,
+  "n_sentences": 6,
+  "paragraph_tokens": 132,
+  "arm_a_sentence": "All data stored on the stack must have a known, fixed size.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 5.997765064239502,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "All data stored on the stack must have a known, fixed size",
+   "tok": [
+    90,
+    102
+   ],
+   "tok_len": 13,
+   "score": 1.29853355884552,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "All data stored on the stack must have a known, fixed size.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "All data stored on the stack must have a known, fixed size.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 23,
+  "doc": "rust",
+  "question": "why won't a language silently duplicate everything for you",
+  "gold_phrase": "never automatically create",
+  "gold_sentence": "In addition, there’s a design choice that’s implied by this: Rust will never automatically create “deep” copies of your data.",
+  "paragraph_sha256": "b1e1ad367a92a7f0f2841cdd8d67b6fabe97055d9d855a9aaf3c9e29188d045b",
+  "cosine": 0.4097123146057129,
+  "null": 9.56503963470459,
+  "ctx_start": 14,
+  "ctx_end": 170,
+  "chance_floor": 0.1794871794871795,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 189,
+  "gold_sent_frac": 0.2703862660944206,
+  "gold_sent_index": 3,
+  "n_sentences": 6,
+  "paragraph_tokens": 156,
+  "arm_a_sentence": "In addition, there’s a design choice that’s implied by this: Rust will never automatically create “deep” copies of your data.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 9.56503963470459,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "Rust will never automatically create “ deep ” copies of your data.",
+   "tok": [
+    77,
+    90
+   ],
+   "tok_len": 14,
+   "score": 6.1253132820129395,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "In addition, there’s a design choice that’s implied by this: Rust will never automatically create “deep” copies of your data.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "In addition, there’s a design choice that’s implied by this: Rust will never automatically create “deep” copies of your data.",
+   "right_gate_off": true,
+   "right_head_on": true
+  }
+ },
+ {
+  "n": 24,
+  "doc": "rust",
+  "question": "why does a number survive being handed to someone else",
+  "gold_phrase": "trivially copied",
+  "gold_sentence": "The types covered previously are of a known size, can be stored on the stack and popped off the stack when their scope is over, and can be quickly and trivially copied to make a new, independent instance if another part of code needs to use the same value in a different scope.",
+  "paragraph_sha256": "c40239a09d3d6b6bc0ba4303addbc2502a61ca15c577de455e9eb050931f84e4",
+  "cosine": 0.2400958240032196,
+  "null": 9.952369689941406,
+  "ctx_start": 12,
+  "ctx_end": 154,
+  "chance_floor": 0.39436619718309857,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 159,
+  "gold_sent_frac": 0.2434915773353752,
+  "gold_sent_index": 2,
+  "n_sentences": 4,
+  "paragraph_tokens": 142,
+  "arm_a_sentence": "The types covered previously are of a known size, can be stored on the stack and popped off the stack when their scope is over, and can be quickly and trivially copied to make a new, independent instance if another part of code needs to use the same value in a different scope.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 9.952369689941406,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "another part of code needs to use the same value in a different scope",
+   "tok": [
+    90,
+    103
+   ],
+   "tok_len": 14,
+   "score": 7.155403137207031,
+   "in_context": true,
+   "location": "right_place_wrong_content",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "The types covered previously are of a known size, can be stored on the stack and popped off the stack when their scope is over, and can be quickly and trivially copied to make a new, independent instance if another part of code needs to use the same value in a different scope.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "The types covered previously are of a known size, can be stored on the stack and popped off the stack when their scope is over, and can be quickly and trivially copied to make a new, independent instance if another part of code needs to use the same value in a different scope.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 25,
+  "doc": "rust",
+  "question": "in what sequence is that area cleared out",
+  "gold_phrase": "stores values in the order it gets them",
+  "gold_sentence": "The stack stores values in the order it gets them and removes the values in the opposite order.",
+  "paragraph_sha256": "f333c1ec3ea8c164ba6f4738d16dd40ec267487432a9c7b81806e4468ad95737",
+  "cosine": 0.16997145116329193,
+  "null": 10.633773803710938,
+  "ctx_start": 10,
+  "ctx_end": 136,
+  "chance_floor": 0.09523809523809523,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 448,
+  "gold_sent_frac": 0.7554806070826307,
+  "gold_sent_index": 4,
+  "n_sentences": 5,
+  "paragraph_tokens": 126,
+  "arm_a_sentence": "Parts of ownership will be described in relation to the stack and the heap later in this chapter, so here is a brief explanation in preparation.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 10.633773803710938,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "last in, first out ( LIFO )",
+   "tok": [
+    125,
+    134
+   ],
+   "tok_len": 10,
+   "score": 1.8149068355560303,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "Parts of ownership will be described in relation to the stack and the heap later in this chapter, so here is a brief explanation in preparation.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "Parts of ownership will be described in relation to the stack and the heap later in this chapter, so here is a brief explanation in preparation.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 26,
+  "doc": "rust",
+  "question": "why is reaching the flexible area slower",
+  "gold_phrase": "you must follow the pointer",
+  "gold_sentence": "Because the pointer to the heap is a known, fixed size, you can store the pointer on the stack, but when you want the actual data, you must follow the pointer.",
+  "paragraph_sha256": "fc6340565404e0b95a9a94f052f4ce0c1a6da0f0236c46029c8388a0dc922c78",
+  "cosine": 0.18970099091529846,
+  "null": 6.351757526397705,
+  "ctx_start": 9,
+  "ctx_end": 156,
+  "chance_floor": 0.23129251700680273,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 317,
+  "gold_sent_frac": 0.4869431643625192,
+  "gold_sent_index": 3,
+  "n_sentences": 5,
+  "paragraph_tokens": 147,
+  "arm_a_sentence": "This process is called allocating on the heap and is sometimes abbreviated as just allocating (pushing values onto the stack is not considered allocating).",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 6.351757526397705,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "pushing values onto the stack is not considered allocating ). Because the pointer to the heap is a known, fixed size",
+   "tok": [
+    67,
+    92
+   ],
+   "tok_len": 26,
+   "score": -0.29294657707214355,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "This process is called allocating on the heap and is sometimes abbreviated as just allocating (pushing values onto the stack is not considered allocating).",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "This process is called allocating on the heap and is sometimes abbreviated as just allocating (pushing values onto the stack is not considered allocating).",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 27,
+  "doc": "rust",
+  "question": "how much room was reserved overall",
+  "gold_phrase": "the capacity is the total amount",
+  "gold_sentence": "The capacity is the total amount of memory, in bytes, that the String has received from the allocator.",
+  "paragraph_sha256": "c9733cc533e9e0374920540067c3e4d4358b15edfe5c437fc3303053d710cdf0",
+  "cosine": 0.22152265906333923,
+  "null": 9.49393081665039,
+  "ctx_start": 8,
+  "ctx_end": 167,
+  "chance_floor": 0.11949685534591195,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 180,
+  "gold_sent_frac": 0.26666666666666666,
+  "gold_sent_index": 2,
+  "n_sentences": 6,
+  "paragraph_tokens": 159,
+  "arm_a_sentence": "The capacity is the total amount of memory, in bytes, that the String has received from the allocator.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 9.49393081665039,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "total amount of memory",
+   "tok": [
+    54,
+    57
+   ],
+   "tok_len": 4,
+   "score": -3.7081871032714844,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "The capacity is the total amount of memory, in bytes, that the String has received from the allocator.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "The capacity is the total amount of memory, in bytes, that the String has received from the allocator.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 28,
+  "doc": "rust",
+  "question": "how many pieces does the growable text have",
+  "gold_phrase": "made up of three parts",
+  "gold_sentence": "A String is made up of three parts, shown on the left: a pointer to the memory that holds the contents of the string, a length, and a capacity.",
+  "paragraph_sha256": "048ea6f9a6c276b5fceb2c6546a2082716c18455ee80f5e21d9a1db125aba2b8",
+  "cosine": 0.41942882537841797,
+  "null": 6.343142509460449,
+  "ctx_start": 11,
+  "ctx_end": 178,
+  "chance_floor": 0.18562874251497005,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 377,
+  "gold_sent_frac": 0.6012759170653907,
+  "gold_sent_index": 4,
+  "n_sentences": 6,
+  "paragraph_tokens": 167,
+  "arm_a_sentence": "Take a look at Figure 4-1 to see what is happening to String under the covers.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 6.343142509460449,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "A String is made up of three parts",
+   "tok": [
+    119,
+    126
+   ],
+   "tok_len": 8,
+   "score": 1.0083636045455933,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "Take a look at Figure 4-1 to see what is happening to String under the covers.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "Take a look at Figure 4-1 to see what is happening to String under the covers.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 29,
+  "doc": "work",
+  "question": "which drives push a person toward ambitious output",
+  "gold_phrase": "The three most powerful motives",
+  "gold_sentence": "The three most powerful motives are curiosity, delight, and the desire to do something impressive.",
+  "paragraph_sha256": "c7af365dc0acc95afb0ad8247f188dcd7b8e75c85f1daab7b6d315cf28071422",
+  "cosine": 0.3789675235748291,
+  "null": -1.7114300727844238,
+  "ctx_start": 10,
+  "ctx_end": 148,
+  "chance_floor": 0.10144927536231885,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 300,
+  "gold_sent_frac": 0.487012987012987,
+  "gold_sent_index": 4,
+  "n_sentences": 7,
+  "paragraph_tokens": 138,
+  "arm_a_sentence": "The three most powerful motives are curiosity, delight, and the desire to do something impressive.",
+  "unmasked": {
+   "span": "Interest will drive you to work harder than mere diligence ever could",
+   "tok": [
+    61,
+    74
+   ],
+   "tok_len": 14,
+   "score": 0.9499537944793701,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Interest will drive you to work harder than mere diligence ever could.",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "Interest will drive you to work harder than mere diligence ever could",
+   "tok": [
+    61,
+    74
+   ],
+   "tok_len": 14,
+   "score": 0.9499537944793701,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Interest will drive you to work harder than mere diligence ever could.",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "The three most powerful motives are curiosity, delight, and the desire to do something impressive.",
+   "sent_head_on_unmasked": "The three most powerful motives are curiosity, delight, and the desire to do something impressive.",
+   "sent_head_off": "The three most powerful motives are curiosity, delight, and the desire to do something impressive.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "The three most powerful motives are curiosity, delight, and the desire to do something impressive.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 30,
+  "doc": "work",
+  "question": "what can give a bold undertaking the push it needs",
+  "gold_phrase": "delight at the sheer audacity of a project",
+  "gold_sentence": "For this sort of person, delight at the sheer audacity of a project sometimes supplies enough activation energy to get it started.",
+  "paragraph_sha256": "f9de81d9de0a5a39e8b1893d374806bcdaa8a839e6caebd6782c593e2c1f73bb",
+  "cosine": 0.19739006459712982,
+  "null": 4.56633186340332,
+  "ctx_start": 12,
+  "ctx_end": 153,
+  "chance_floor": 0.12056737588652482,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 0,
+  "gold_sent_frac": 0.0,
+  "gold_sent_index": 1,
+  "n_sentences": 8,
+  "paragraph_tokens": 141,
+  "arm_a_sentence": "For this sort of person, delight at the sheer audacity of a project sometimes supplies enough activation energy to get it started.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 4.56633186340332,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "delight at the sheer audacity of a project sometimes supplies enough activation energy",
+   "tok": [
+    18,
+    32
+   ],
+   "tok_len": 15,
+   "score": 3.9593417644500732,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "For this sort of person, delight at the sheer audacity of a project sometimes supplies enough activation energy to get it started.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "For this sort of person, delight at the sheer audacity of a project sometimes supplies enough activation energy to get it started.",
+   "right_gate_off": true,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 31,
+  "doc": "work",
+  "question": "how do I keep my spirits from sagging",
+  "gold_phrase": "Husband your morale",
+  "gold_sentence": "[27] Husband your morale.",
+  "paragraph_sha256": "928c0da12c36d6d352c279c360028fa0539974311adc1adbdb6aa93e9dc818c8",
+  "cosine": 0.24265071749687195,
+  "null": -8.383194923400879,
+  "ctx_start": 11,
+  "ctx_end": 156,
+  "chance_floor": 0.034482758620689655,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 452,
+  "gold_sent_frac": 0.6996904024767802,
+  "gold_sent_index": 4,
+  "n_sentences": 7,
+  "paragraph_tokens": 145,
+  "arm_a_sentence": "If you don't have them, there is no middle path: you must either force yourself to learn management as a second language, or avoid such projects.",
+  "unmasked": {
+   "span": "Husband your morale",
+   "tok": [
+    111,
+    114
+   ],
+   "tok_len": 4,
+   "score": -5.007583141326904,
+   "in_context": true,
+   "location": "right_span",
+   "exact": true,
+   "span_contains": true,
+   "phrase_contains": true,
+   "answered": true,
+   "sent": "[27] Husband your morale.",
+   "sent_right": true
+  },
+  "masked": {
+   "span": "Husband your morale",
+   "tok": [
+    111,
+    114
+   ],
+   "tok_len": 4,
+   "score": -5.007583141326904,
+   "in_context": true,
+   "location": "right_span",
+   "exact": true,
+   "span_contains": true,
+   "phrase_contains": true,
+   "answered": true,
+   "sent": "[27] Husband your morale.",
+   "sent_right": true
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "If you don't have them, there is no middle path: you must either force yourself to learn management as a second language, or avoid such projects.",
+   "sent_head_on_unmasked": "If you don't have them, there is no middle path: you must either force yourself to learn management as a second language, or avoid such projects.",
+   "sent_head_off": "If you don't have them, there is no middle path: you must either force yourself to learn management as a second language, or avoid such projects.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "If you don't have them, there is no middle path: you must either force yourself to learn management as a second language, or avoid such projects.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 32,
+  "doc": "work",
+  "question": "why does success feed on itself",
+  "gold_phrase": "Morale compounds via work",
+  "gold_sentence": "Morale compounds via work: high morale helps you do good work, which increases your morale and helps you do even better work.",
+  "paragraph_sha256": "aa464e2444a728191cb271b705bec2fdcf1fe394dda7cc41ac749ea214fcbcf6",
+  "cosine": 0.3745092749595642,
+  "null": 1.591942310333252,
+  "ctx_start": 8,
+  "ctx_end": 143,
+  "chance_floor": 0.16296296296296298,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 461,
+  "gold_sent_frac": 0.7866894197952219,
+  "gold_sent_index": 5,
+  "n_sentences": 5,
+  "paragraph_tokens": 135,
+  "arm_a_sentence": "You're more likely to do great work if you're an optimist, and more likely to if you think of yourself as lucky than if you think of yourself as a victim.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 1.591942310333252,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "high morale helps you do good work, which increases your morale and helps you do even better work.",
+   "tok": [
+    123,
+    142
+   ],
+   "tok_len": 20,
+   "score": 0.5019845366477966,
+   "in_context": true,
+   "location": "right_place_wrong_content",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "You're more likely to do great work if you're an optimist, and more likely to if you think of yourself as lucky than if you think of yourself as a victim.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "You're more likely to do great work if you're an optimist, and more likely to if you think of yourself as lucky than if you think of yourself as a victim.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 33,
+  "doc": "work",
+  "question": "what gets admired even when it's clumsy",
+  "gold_phrase": "Laborious solutions will often have more prestige",
+  "gold_sentence": "Laborious solutions will often have more prestige in the short term.",
+  "paragraph_sha256": "f047ce3aacb500d295f8352e74144ec638aacd3d15e74be69f394302d15ea942",
+  "cosine": 0.3860926628112793,
+  "null": -3.851512908935547,
+  "ctx_start": 11,
+  "ctx_end": 157,
+  "chance_floor": 0.0410958904109589,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 290,
+  "gold_sent_frac": 0.4566929133858268,
+  "gold_sent_index": 5,
+  "n_sentences": 8,
+  "paragraph_tokens": 146,
+  "arm_a_sentence": "Whereas some of the very best work will seem like it took comparatively little effort, because it was in a sense already there.",
+  "unmasked": {
+   "span": "Elegance can be a long - term bet, though. Laborious solutions will often have more prestige in the short term",
+   "tok": [
+    70,
+    94
+   ],
+   "tok_len": 25,
+   "score": -1.2973995208740234,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Elegance can be a long - term bet, though. Laborious solutions will often have more prestige in the short term",
+   "sent_right": true
+  },
+  "masked": {
+   "span": "Elegance can be a long - term bet, though. Laborious solutions will often have more prestige in the short term",
+   "tok": [
+    70,
+    94
+   ],
+   "tok_len": 25,
+   "score": -1.2973995208740234,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": true,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Elegance can be a long - term bet, though. Laborious solutions will often have more prestige in the short term",
+   "sent_right": true
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "Whereas some of the very best work will seem like it took comparatively little effort, because it was in a sense already there.",
+   "sent_head_on_unmasked": "Whereas some of the very best work will seem like it took comparatively little effort, because it was in a sense already there.",
+   "sent_head_off": "Whereas some of the very best work will seem like it took comparatively little effort, because it was in a sense already there.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "Whereas some of the very best work will seem like it took comparatively little effort, because it was in a sense already there.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 34,
+  "doc": "work",
+  "question": "how much do I need before I can contribute",
+  "gold_phrase": "learn enough about it to get you to one of the frontiers of knowledge",
+  "gold_sentence": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+  "paragraph_sha256": "88a4542a36a8aae052ea69c59fefec584acedb2ae6909d4aa2813b0d4b46dbda",
+  "cosine": 0.4380972385406494,
+  "null": -2.8908426761627197,
+  "ctx_start": 11,
+  "ctx_end": 163,
+  "chance_floor": 0.13815789473684212,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 0,
+  "gold_sent_frac": 0.0,
+  "gold_sent_index": 1,
+  "n_sentences": 8,
+  "paragraph_tokens": 152,
+  "arm_a_sentence": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": -2.8908426761627197,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "math",
+   "tok": [
+    161,
+    161
+   ],
+   "tok_len": 1,
+   "score": -5.702445030212402,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+   "sent_head_off_right": true
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+   "right_gate_off": true,
+   "right_head_on": true
+  }
+ },
+ {
+  "n": 35,
+  "doc": "work",
+  "question": "what is the sequence for getting to original work",
+  "gold_phrase": "Four steps: choose a field",
+  "gold_sentence": "[3] Four steps: choose a field, learn enough to get to the frontier, notice gaps, explore promising ones.",
+  "paragraph_sha256": "3f114168928d553a3803e6b0699ae458ba0c76a188de3f7b77dd99275016728e",
+  "cosine": 0.24597801268100739,
+  "null": 1.1829129457473755,
+  "ctx_start": 11,
+  "ctx_end": 154,
+  "chance_floor": 0.13986013986013987,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 374,
+  "gold_sent_frac": 0.6042003231017771,
+  "gold_sent_index": 4,
+  "n_sentences": 6,
+  "paragraph_tokens": 143,
+  "arm_a_sentence": "Steps two and four will require hard work.",
+  "unmasked": {
+   "span": "Boldly chase outlier ideas",
+   "tok": [
+    29,
+    34
+   ],
+   "tok_len": 6,
+   "score": 5.4809465408325195,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Boldly chase outlier ideas, even if other people aren't interested in them - in fact, especially if they aren't.",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "Boldly chase outlier ideas",
+   "tok": [
+    29,
+    34
+   ],
+   "tok_len": 6,
+   "score": 5.4809465408325195,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Boldly chase outlier ideas, even if other people aren't interested in them - in fact, especially if they aren't.",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "Steps two and four will require hard work.",
+   "sent_head_on_unmasked": "Steps two and four will require hard work.",
+   "sent_head_off": "Steps two and four will require hard work.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "Steps two and four will require hard work.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 36,
+  "doc": "work",
+  "question": "what starts a discovery besides expertise",
+  "gold_phrase": "Many discoveries have come from asking questions",
+  "gold_sentence": "Many discoveries have come from asking questions about things that everyone else took for granted.",
+  "paragraph_sha256": "88a4542a36a8aae052ea69c59fefec584acedb2ae6909d4aa2813b0d4b46dbda",
+  "cosine": 0.35371387004852295,
+  "null": 4.346452236175537,
+  "ctx_start": 8,
+  "ctx_end": 160,
+  "chance_floor": 0.06578947368421052,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 454,
+  "gold_sent_frac": 0.6589259796806967,
+  "gold_sent_index": 5,
+  "n_sentences": 8,
+  "paragraph_tokens": 152,
+  "arm_a_sentence": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+  "unmasked": {
+   "span": "asking questions about things that everyone else took for granted",
+   "tok": [
+    116,
+    125
+   ],
+   "tok_len": 10,
+   "score": 4.740534782409668,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Many discoveries have come from asking questions about things that everyone else took for granted.",
+   "sent_right": true
+  },
+  "masked": {
+   "span": "asking questions about things that everyone else took for granted",
+   "tok": [
+    116,
+    125
+   ],
+   "tok_len": 10,
+   "score": 4.740534782409668,
+   "in_context": true,
+   "location": "right_span",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Many discoveries have come from asking questions about things that everyone else took for granted.",
+   "sent_right": true
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+   "sent_head_on_unmasked": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+   "sent_head_off": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 37,
+  "doc": "work",
+  "question": "how should I sharpen my judgement of quality",
+  "gold_phrase": "Consciously cultivate your taste in the work done in your field",
+  "gold_sentence": "(Exception: Don't avoid love.) Consciously cultivate your taste in the work done in your field.",
+  "paragraph_sha256": "985cde6349289b03b4ee8579403f7733d141621742302369598983f848ff3310",
+  "cosine": 0.32734426856040955,
+  "null": 1.075465440750122,
+  "ctx_start": 11,
+  "ctx_end": 176,
+  "chance_floor": 0.07878787878787878,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 0,
+  "gold_sent_frac": 0.0,
+  "gold_sent_index": 1,
+  "n_sentences": 6,
+  "paragraph_tokens": 165,
+  "arm_a_sentence": "Until you know which is the best and what makes it so, you don't know what you're aiming for.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": 1.075465440750122,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "ambition to be the best is a qualitatively different thing from ambition to be good",
+   "tok": [
+    157,
+    174
+   ],
+   "tok_len": 18,
+   "score": 0.4508359730243683,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "Until you know which is the best and what makes it so, you don't know what you're aiming for.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "Until you know which is the best and what makes it so, you don't know what you're aiming for.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 38,
+  "doc": "work",
+  "question": "how do I keep myself honest",
+  "gold_phrase": "maintain a slight positive pressure in the opposite direction",
+  "gold_sentence": "One way to avoid intellectual dishonesty is to maintain a slight positive pressure in the opposite direction.",
+  "paragraph_sha256": "4f4eb9005caeed5e8331dd51d0e3b2e11840a1892b8c660dd5f44f5d65807de5",
+  "cosine": 0.4740225672721863,
+  "null": -0.23193180561065674,
+  "ctx_start": 8,
+  "ctx_end": 152,
+  "chance_floor": 0.08333333333333333,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 145,
+  "gold_sent_frac": 0.22036474164133737,
+  "gold_sent_index": 3,
+  "n_sentences": 10,
+  "paragraph_tokens": 144,
+  "arm_a_sentence": "Be aggressively willing to admit that you're mistaken.",
+  "unmasked": {
+   "span": "[CLS]",
+   "tok": [
+    0,
+    0
+   ],
+   "tok_len": 1,
+   "score": -0.23193180561065674,
+   "in_context": false,
+   "location": "empty",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "Once you ' ve admitted you were mistaken about something, you ' re free",
+   "tok": [
+    75,
+    89
+   ],
+   "tok_len": 15,
+   "score": -0.5518953204154968,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": false,
+   "sent": "",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": false,
+   "head_on_unmasked": false,
+   "sent_head_on_masked": "",
+   "sent_head_on_unmasked": "",
+   "sent_head_off": "Be aggressively willing to admit that you're mistaken.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": true,
+   "sent_gate_off": "Be aggressively willing to admit that you're mistaken.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 39,
+  "doc": "work",
+  "question": "why is stalling on a single task easy to miss",
+  "gold_phrase": "camouflages itself as work",
+  "gold_sentence": "[8] One reason per-project procrastination is so dangerous is that it usually camouflages itself as work.",
+  "paragraph_sha256": "55216f0784495a2756876cd9e10f0305a42e80125dafd597be253af3edbbb792",
+  "cosine": 0.24222639203071594,
+  "null": 2.4859812259674072,
+  "ctx_start": 13,
+  "ctx_end": 172,
+  "chance_floor": 0.13836477987421383,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 551,
+  "gold_sent_frac": 0.8399390243902439,
+  "gold_sent_index": 7,
+  "n_sentences": 7,
+  "paragraph_tokens": 159,
+  "arm_a_sentence": "You put off starting that ambitious project from year to year because the time isn't quite right.",
+  "unmasked": {
+   "span": "You put off starting that ambitious project from year to year because the time isn ' t quite right",
+   "tok": [
+    104,
+    122
+   ],
+   "tok_len": 19,
+   "score": 3.311480760574341,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "You put off starting that ambitious project from year to year because the time isn ' t quite right",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "You put off starting that ambitious project from year to year because the time isn ' t quite right",
+   "tok": [
+    104,
+    122
+   ],
+   "tok_len": 19,
+   "score": 3.311480760574341,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "You put off starting that ambitious project from year to year because the time isn ' t quite right",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "You put off starting that ambitious project from year to year because the time isn't quite right.",
+   "sent_head_on_unmasked": "You put off starting that ambitious project from year to year because the time isn't quite right.",
+   "sent_head_off": "You put off starting that ambitious project from year to year because the time isn't quite right.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "You put off starting that ambitious project from year to year because the time isn't quite right.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ },
+ {
+  "n": 40,
+  "doc": "work",
+  "question": "why is a profession unknowable until you do it",
+  "gold_phrase": "you can't tell what most kinds of work are like except by doing them",
+  "gold_sentence": "The main reason it's hard is that you can't tell what most kinds of work are like except by doing them.",
+  "paragraph_sha256": "45bae9e68f5875efa07ad50dd29c4187ad6dbcfcf04bb1d695b893f923f6590e",
+  "cosine": 0.3968663513660431,
+  "null": 0.8727428913116455,
+  "ctx_start": 15,
+  "ctx_end": 167,
+  "chance_floor": 0.07236842105263158,
+  "excluded_broken_gold": false,
+  "gold_sent_offset": 89,
+  "gold_sent_frac": 0.135258358662614,
+  "gold_sent_index": 2,
+  "n_sentences": 7,
+  "paragraph_tokens": 152,
+  "arm_a_sentence": "And in the meantime you're not doing, and thus not learning about, most other kinds of work.",
+  "unmasked": {
+   "span": "you may have to work at something for years before you know how much you like it or how good you are at it",
+   "tok": [
+    67,
+    90
+   ],
+   "tok_len": 24,
+   "score": 4.798226356506348,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Which means the four steps overlap: you may have to work at something for years before you know how much you like it or how good you are at it.",
+   "sent_right": false
+  },
+  "masked": {
+   "span": "you may have to work at something for years before you know how much you like it or how good you are at it",
+   "tok": [
+    67,
+    90
+   ],
+   "tok_len": 24,
+   "score": 4.798226356506348,
+   "in_context": true,
+   "location": "wrong_place",
+   "exact": false,
+   "span_contains": false,
+   "phrase_contains": false,
+   "answered": true,
+   "sent": "Which means the four steps overlap: you may have to work at something for years before you know how much you like it or how good you are at it.",
+   "sent_right": false
+  },
+  "arm_b": {
+   "head_on_masked": true,
+   "head_on_unmasked": true,
+   "sent_head_on_masked": "And in the meantime you're not doing, and thus not learning about, most other kinds of work.",
+   "sent_head_on_unmasked": "And in the meantime you're not doing, and thus not learning about, most other kinds of work.",
+   "sent_head_off": "And in the meantime you're not doing, and thus not learning about, most other kinds of work.",
+   "sent_head_off_right": false
+  },
+  "arm_a": {
+   "answered": false,
+   "sent_gate_off": "And in the meantime you're not doing, and thus not learning about, most other kinds of work.",
+   "right_gate_off": false,
+   "right_head_on": false
+  }
+ }
+]

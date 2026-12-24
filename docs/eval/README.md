@@ -24,12 +24,17 @@ measurements starts here, not there.
 | `arms.py` | the three arms (published method, split, full pipeline) on both classes |
 | `matched.py` | their method and ours on identical chunks, and each with its own retrieval |
 | `oracle.py` | the oracle-paragraph control: the paragraph containing the gold, handed to each arm |
+| `noanswer.py` | the falsifier: the same reader on the same oracle paragraphs with the no-answer path removed and the span search masked, both conditions in one process; `python3 docs/eval/noanswer.py --models <dir with mobilebert-qa-int8.onnx and mb-tok/> --scorer fixed --out noanswer-out` writes `results.md` and the per-item logs, and `--scorer paper` reproduces the frozen record |
 | `ceiling.py` | the ceiling arm: a large hosted model on the same oracle paragraphs. Needs a key and a network call; no run of it is committed, so the report claims no ceiling |
 | `ceiling_balanced.py`, `draw_one.py` | the class-balanced draw for that arm, in one batch and one item per invocation |
 | `coverage_sweep.py` | coverage on the shipped metric for all 174 questions in eight classes, with the threshold table |
 | `traps.json` | the ten vocabulary traps, moved out of `matched.py` so every runner reads the same ten |
 | `appextract.py` | the app's HTML-to-text reduction, in Python, so the pages become the same passages |
 | `ceiling-run.md`, `matched-comparison.md`, `paraphrase-and-arms.md`, `reader-battery.md` | the run records, including the ones a later run superseded and the corrections that superseded them |
+| `runs/falsifier-no-answer-removed.md`, `runs/falsifier-elliptical-per-item.json`, `runs/falsifier-anchor-per-item.json` | the falsifier's record: the run summary with its gate tables, and the two per-item logs that hold the row behind every rate, with the paragraph hash, context start, span offsets, span score and null score |
+| `runs/oracle-masked.txt`, `runs/oracle-unmasked.txt` | the two oracle runs' full output, whose counter lines carry the span-position figure: 70 of 80 reader calls outside the context unmasked, 0 of 80 masked, with identical decision counts |
+| `noanswer-out/distilbert-fixed/` | the third reader's anchor and elliptical runs in one process: `dump_distilbert.py` on the Xenova distilbert community export, model sha256 `22f2b002`, 67,004,982 bytes, export revision `2887f9bb`; the run summary and both per-item logs, the anchor being the ceiling that row gets in section 9 |
+| `runs/open-defect-cross-model-rows.md` | the record of a disagreement between a second model export's counts and this one's, resolved as two quantisations rather than a decoder defect |
 
 ## What they need
 
@@ -37,7 +42,7 @@ Python 3.10 with `onnxruntime`, `transformers` and `model2vec`, and two model ex
 directory:
 
 - `mobilebert-qa-int8.onnx` and `mb-tok/`, from `csarron/mobilebert-uncased-squad-v2`, exported and
-  dynamically quantised to int8 (26.6 MB);
+  dynamically quantised to int8 (30,511,266 bytes, the file the committed run records name);
 - `minishlab/potion-base-8M`, which `model2vec` fetches by name.
 
 ## Rebuilding the reader model
@@ -69,10 +74,11 @@ ONNX and quantised to int8 with onnxruntime:
     tok.save_pretrained("mb-tok")
     PY
 
-That writes the fp32 export, the int8 file the arms load, and the tokenizer directory. The sizes depend on
-the exporter: with torch 2.14 and onnxruntime 1.23 this gives a 30.5 MB int8 file where the runs used a
-26.6 MB one, so the recipe reproduces the model's behaviour rather than its bytes. It was checked by running
-both files over the first ten in-corpus items, and the predicted spans are identical on ten of ten.
+That writes the fp32 export, the int8 file the arms load, and the tokenizer directory. The bytes depend on
+the exporter: with torch 2.14 and onnxruntime 1.23 this gives the 30,511,266-byte file the committed run
+records name, so the recipe reproduces the model's behaviour and not a fixed digest. It was checked by running
+the rebuilt file and the export the published runs used - a different, 26.6 MB file that is not in this
+repository - over the first ten in-corpus items, and the predicted spans are identical on ten of ten.
 
 So the sweep and the battery builders run from a checkout with no model files at all, and the arms need this
 export step before they will start.
