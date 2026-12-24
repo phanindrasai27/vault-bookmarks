@@ -71,7 +71,7 @@ With a model key, the written answer appears underneath and is checked against t
 **Settings** holds the four things the app needs from you: the GitHub token, the repository, the model
 key, and the folder the notes are written to.
 
-The seventh screen, the capture sheet, has no image: it is a modal bottom sheet in its own window, and
+The capture sheet, 06 in that numbering, has no image: it is a modal bottom sheet in its own window, and
 the harness's blank-frame assertion caught it rendering as a single colour. The test drops it rather
 than shipping a black rectangle, and the assertion stays so the next screen that cannot be drawn fails
 the build instead of landing in the README.
