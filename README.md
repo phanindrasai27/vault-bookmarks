@@ -37,6 +37,9 @@ pull request and uploads them as an artifact, so a layout that breaks is visible
 README nobody re-reads. The day the Today screen is drawn on is pinned in the test, so the images do not
 change at midnight.
 
+The files are numbered 01 to 07 with no 06, and that is deliberate rather than a missing file: 06 was the
+capture sheet, which the harness cannot draw. The paragraph at the end of this section says why.
+
 ![Home](docs/screens/01-today.png)
 
 **Home** is one saved item a day, the same one all day, chosen from everything in the library. It is
