@@ -26,7 +26,7 @@ build.
 ./gradlew assembleDebug       # the debug APK
 ```
 
-CI runs both on every push and pull request (`.github/workflows/check.yml`).
+CI runs two jobs on every push and pull request (`.github/workflows/check.yml`). `unit-tests` builds the debug APK and runs the JVM suite. `report-pdf` rebuilds the paper's PDF with pandoc and wkhtmltopdf and compares its text with the committed one, so a change under `docs/paper/` can turn that job red on its own.
 
 ## What is where
 
@@ -34,7 +34,12 @@ CI runs both on every push and pull request (`.github/workflows/check.yml`).
 app/src/main/java/dev/vaultbookmarks/app/capture/   share intents, HTML and link extraction, enrichment
 app/src/main/java/dev/vaultbookmarks/app/classify/  on-phone classification, the queue and its worker
 app/src/main/java/dev/vaultbookmarks/app/data/      the bookmark model, the store, preferences
+app/src/main/java/dev/vaultbookmarks/app/llm/       the model call, and topic assignment from a controlled list
+app/src/main/java/dev/vaultbookmarks/app/note/      the Markdown note and its slug
+app/src/main/java/dev/vaultbookmarks/app/search/    retrieval over the saved clips
+app/src/main/java/dev/vaultbookmarks/app/sync/      HTTP, the GitHub API, the sync worker
 app/src/main/java/dev/vaultbookmarks/app/ask/       retrieval over the library, grounding, the prompt
+app/src/main/java/dev/vaultbookmarks/app/ui/        the screens
 app/src/test/java/                                  the JVM tests (27 files)
 docs/                                               the evaluation, the reranker finding, the paper notes
 evidence/                                           the unit-test report a claim in the docs points at
