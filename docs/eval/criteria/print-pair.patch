@@ -1,0 +1,14 @@
+diff --git a/docs/eval/audit_run.py b/docs/eval/audit_run.py
+index c518afd..5385b88 100644
+--- a/docs/eval/audit_run.py
++++ b/docs/eval/audit_run.py
+@@ -178,6 +178,9 @@ def main():
+     loc_sent = sum(1 for x in prim if x["masked"].get("location") in ("right_span", "right_place_wrong_content"))
+     loc_ceil = sum(1 for x in anch if x.get("location") in ("right_span", "right_place_wrong_content"))
+     gs_loc = (loc_sent / n - base_sent / n) / (loc_ceil / m - base_sent / n)
++    print("\ncharacter range (the rule the paper uses), the pair section 7 prints:")
++    print("  elliptical, head off, n=%d:      sentence %s" % (n, rate(loc_sent, n)))
++    print("  anchor, gold paragraph, n=%d:    sentence %s" % (m, rate(loc_ceil, m)))
+     print("\ngap closed by removing the head, character range (the rule the paper uses): sentence %.1f%%"
+           % (100 * gs_loc))
+     print("  head-on baseline %s, ceiling %s" % (rate(base_sent, n), rate(loc_ceil, m)))

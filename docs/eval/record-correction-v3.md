@@ -109,8 +109,10 @@ It is not the elliptical comparator and is not pooled with the class.
 
 Neither per-item JSON carries a timestamp and neither records a run order, so the anchor having run
 first rests on this record rather than on an artifact. The same holds for the claim that the criteria
-preceded the run: nothing in the tree before commit `77b8a15` can prove it. From that commit forward the
-order is machine-timestamped, and both facts should appear once in the paper so they never have to again.
+preceded the run: no commit in this tree can prove it, because the criteria files first enter the repository
+after the run. The production is dated by `1978b9ed` (22:50:31 on a branch, reaching main at `11f17f6`,
+23:18:02), and the freeze record's own timestamps are file content rather than commits. Both facts should
+appear once in the paper so they never have to again.
 
 ## 8. What is still open
 

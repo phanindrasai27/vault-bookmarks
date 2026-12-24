@@ -1,0 +1,89 @@
+diff --git a/app/src/main/java/dev/vaultbookmarks/app/ui/TodayScreen.kt b/app/src/main/java/dev/vaultbookmarks/app/ui/TodayScreen.kt
+index a68d29d..c2c1a41 100644
+--- a/app/src/main/java/dev/vaultbookmarks/app/ui/TodayScreen.kt
++++ b/app/src/main/java/dev/vaultbookmarks/app/ui/TodayScreen.kt
+@@ -26,13 +26,24 @@ import java.time.LocalDate
+ import java.time.format.DateTimeFormatter
+ import java.util.Locale
+ 
+-/** Shows one saved item without requiring a search query. */
++/**
++ * Shows one saved item without requiring a search query.
++ *
++ * [day] is a parameter rather than a call to [LocalDate.now] so that a render can pin it. The header
++ * prints the date and the card rotates with the epoch day, so a render taken from the wall clock shows
++ * a different screen at midnight: the screenshot test passes a fixed date and asserts the card it
++ * expects, which is the only way a committed image stays true.
++ */
+ @Composable
+-fun TodayScreen(onOpen: (Bookmark) -> Unit, onAdd: () -> Unit, onSearch: () -> Unit) {
++fun TodayScreen(
++    onOpen: (Bookmark) -> Unit,
++    onAdd: () -> Unit,
++    onSearch: () -> Unit,
++    day: LocalDate = LocalDate.now(),
++) {
+     val items by Graph.store.items.collectAsState()
+     val waiting = items.count { it.state != Bookmark.STATE_PUSHED }
+-    val day = remember { LocalDate.now() }
+-    val card = remember(items) { Today.pick(items, day.toEpochDay()) }
++    val card = remember(items, day) { Today.pick(items, day.toEpochDay()) }
+ 
+     Column(
+         Modifier
+diff --git a/app/src/test/java/dev/vaultbookmarks/app/ScreenshotTest.kt b/app/src/test/java/dev/vaultbookmarks/app/ScreenshotTest.kt
+index 57d9a1d..4f86e3d 100644
+--- a/app/src/test/java/dev/vaultbookmarks/app/ScreenshotTest.kt
++++ b/app/src/test/java/dev/vaultbookmarks/app/ScreenshotTest.kt
+@@ -18,6 +18,7 @@ import dev.vaultbookmarks.app.ui.AskScreen
+ import dev.vaultbookmarks.app.ui.BookmarksTheme
+ import dev.vaultbookmarks.app.ui.LibraryScreen
+ import dev.vaultbookmarks.app.ui.SettingsScreen
++import dev.vaultbookmarks.app.ui.Today
+ import dev.vaultbookmarks.app.ui.TodayScreen
+ import dev.vaultbookmarks.app.ui.TopicsScreen
+ import org.junit.Assert.assertEquals
+@@ -33,6 +34,7 @@ import org.robolectric.annotation.Config
+ import org.robolectric.annotation.GraphicsMode
+ import java.io.File
+ import java.io.FileOutputStream
++import java.time.LocalDate
+ 
+ /**
+  * Renders the app's own screens on the JVM and writes them to PNGs.
+@@ -50,6 +52,16 @@ class ScreenshotTest {
+     private val width = 1080
+     private val height = 2340
+ 
++    /**
++     * The day every render is taken on.
++     *
++     * The Today screen prints the date and picks its card by epoch day, so a render taken from the wall
++     * clock is a different picture tomorrow: the test would fail at midnight for a reason nobody caused,
++     * and the committed image would stop matching for the same reason. Pinning the day keeps the render
++     * true on any date.
++     */
++    private val pinnedDay: LocalDate = LocalDate.of(2026, 12, 24)
++
+     @Before
+     fun seed() {
+         val app = RuntimeEnvironment.getApplication()
+@@ -169,8 +181,17 @@ class ScreenshotTest {
+ 
+     @Test
+     fun today() {
++        // The card rotates with the epoch day, so the test names the save it expects rather than
++        // letting the data source decide which one the image is of. If the seed data or the rotation
++        // changes, this fails here instead of writing a picture that quietly differs from the one in
++        // docs/screens.
++        assertEquals(
++            "the pinned day no longer picks the save 01-today was taken from",
++            "Why full-text search still beats embeddings for small corpora",
++            Today.pick(Graph.store.items.value, pinnedDay.toEpochDay())?.title,
++        )
+         render("01-today") {
+-            TodayScreen(onOpen = {}, onAdd = {}, onSearch = {})
++            TodayScreen(onOpen = {}, onAdd = {}, onSearch = {}, day = pinnedDay)
+         }
+     }
+ 

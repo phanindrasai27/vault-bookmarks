@@ -81,8 +81,11 @@ exports. It is a robustness check rather than a second measurement of the same i
 to carry away is that the direction of every result in section 6 survives a change of export while the
 individual counts do not.
 
-Nothing in this repository before commit 77b8a15 can prove that the criteria for that run preceded it; from
-that commit forward both the criteria and the run order are machine-timestamped."""),
+No commit in this repository can prove that the criteria for that run preceded it: the criteria files first
+enter it in the commit that adds them, after the run, so there is no earlier commit of theirs to compare
+against. What dates the production is 1978b9ed, 22:50:31 on a branch, reaching main at 11f17f6, 23:18:02;
+the freeze record's own timestamps, 22:58:50 for version 1 and 23:01:56 for version 2, are file content
+rather than commits, and the ordering they describe rests on that record and on the lane's messages."""),
 ]
 
 
