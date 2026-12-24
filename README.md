@@ -127,26 +127,17 @@ The GitHub token and the Groq key are encrypted with a key held by the Android k
 
 ## Build
 
-JDK 17 and Android SDK Platform 35 (`compileSdk 35`, `minSdk 26`). Gradle 8.10.2 comes from the wrapper.
+JDK 17 and Android SDK Platform 35. Gradle comes from the wrapper, so nothing else needs installing.
 
-    git clone https://github.com/phanindrasai27/vault-bookmarks.git
-    cd vault-bookmarks
     ./gradlew testDebugUnitTest assembleDebug
 
-The APK lands at `app/build/outputs/apk/debug/app-debug.apk`. Point `ANDROID_HOME` at your SDK, or open the project in Android Studio. CI runs the same command on every push and pull request (`.github/workflows/check.yml`).
-
-Each run can leave a record of itself:
-
-    python3 scripts/unit-test-evidence.py
-
-That reads `app/build/test-results/testDebugUnitTest/`, takes the commit from git rather than from anyone typing it, and writes `evidence/android-unit-tests.json` with the test counts, the suite count and the debug APK. The file is generated: do not edit it by hand. The commit it names is the one whose code was built, so it is the parent of the commit that carries the file.
+The APK lands at `app/build/outputs/apk/debug/app-debug.apk`. The full setup, what each CI job checks, and how to record a run of the tests are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The tests are JVM tests over the parts that have no Android in them: link normalisation, the HTML reader, oEmbed parsing, note building, tagging, tokenising, Markdown parsing, grounding, prompt building, share payloads, text captures, the classifier and the library index. There is no instrumented test yet, so the share target and the screens are checked by hand.
 
 ## Contribute
 
 - Bugs and ideas: open an issue. The template asks for the app version, the Android version, a small example link and what you expected.
-- Code: fork, branch, and keep `./gradlew testDebugUnitTest assembleDebug` passing. Add a test for anything that touches capture, text extraction, Markdown or sync. Fill in the PR template.
 - Use invented notes and test accounts. No real vault contents, no screenshots of a real vault, no tokens, no model transcripts in issues or pull requests.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It is short.
 

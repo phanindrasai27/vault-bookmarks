@@ -26,7 +26,19 @@ build.
 ./gradlew assembleDebug       # the debug APK
 ```
 
-CI runs two jobs on every push and pull request (`.github/workflows/check.yml`). `unit-tests` builds the debug APK and runs the JVM suite. `report-pdf` rebuilds the paper's PDF with pandoc and wkhtmltopdf and compares its text with the committed one, so a change under `docs/paper/` can turn that job red on its own.
+CI runs three jobs on every push and pull request (`.github/workflows/check.yml`):
+
+- `unit-tests` builds the debug APK and runs the JVM suite.
+- `report-pdf` rebuilds the paper's PDF with pandoc and wkhtmltopdf and compares its text with the committed one, so a change under `docs/paper/` can turn that job red on its own.
+- `record-conformance` checks every results record under `docs/eval/noanswer-out/` against the per-item log beside it, so a change under `docs/eval/` can turn that job red on its own. It fails when it finds no records at all rather than passing on an empty directory.
+
+A run can leave a record of itself:
+
+```bash
+python3 scripts/unit-test-evidence.py
+```
+
+That reads `app/build/test-results/testDebugUnitTest/`, takes the commit from git rather than from anyone typing it, and writes `evidence/android-unit-tests.json` with the test counts, the suite count and the debug APK. The file is generated: do not edit it by hand. The commit it names is the one whose code was built, so it is the parent of the commit that carries the file.
 
 ## What is where
 
@@ -40,7 +52,7 @@ app/src/main/java/dev/vaultbookmarks/app/search/    retrieval over the saved cli
 app/src/main/java/dev/vaultbookmarks/app/sync/      HTTP, the GitHub API, the sync worker
 app/src/main/java/dev/vaultbookmarks/app/ask/       retrieval over the library, grounding, the prompt
 app/src/main/java/dev/vaultbookmarks/app/ui/        the screens
-app/src/test/java/                                  the JVM tests (27 files)
+app/src/test/java/                                  the JVM tests (28 files)
 docs/                                               the evaluation, the reranker finding, the paper notes
 evidence/                                           the unit-test report a claim in the docs points at
 ```
