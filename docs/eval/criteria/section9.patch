@@ -1,0 +1,1144 @@
+diff --git a/docs/eval/noanswer-out/mobilebert-squad1-fixed/elliptical_per_item.json b/docs/eval/noanswer-out/mobilebert-squad1-fixed/elliptical_per_item.json
+index 630386f..c01e99a 100644
+--- a/docs/eval/noanswer-out/mobilebert-squad1-fixed/elliptical_per_item.json
++++ b/docs/eval/noanswer-out/mobilebert-squad1-fixed/elliptical_per_item.json
+@@ -37,25 +37,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "Ownership is a set of rules that govern how a Rust program manages memory",
+-   "tok": [
+-    16,
+-    29
+-   ],
+-   "tok_len": 14,
+-   "score": -18.31037139892578,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": true,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Ownership is a set of rules that govern how a Rust program manages memory.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "What Is Ownership?",
+@@ -109,25 +91,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "the value will be dropped",
+-   "tok": [
+-    33,
+-    37
+-   ],
+-   "tok_len": 5,
+-   "score": -21.5768985748291,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": true,
+-   "span_contains": true,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "- When the owner goes out of scope, the value will be dropped.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "- When the owner goes out of scope, the value will be dropped.",
+@@ -181,25 +145,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "Memory is managed through a system of ownership",
+-   "tok": [
+-    87,
+-    94
+-   ],
+-   "tok_len": 8,
+-   "score": -19.28998565673828,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Rust uses a third approach: Memory is managed through a system of ownership with a set of rules that the compiler checks.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "If any of the rules are violated, the program won\u2019t compile.",
+@@ -253,25 +199,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "Three admin folders exist so that their contents don\u2019t show up in the file navigation",
+-   "tok": [
+-    63,
+-    81
+-   ],
+-   "tok_len": 19,
+-   "score": -25.12175750732422,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Three admin folders exist so that their contents don\u2019t show up in the file navigation: - Attachments for images, audio, videos, PDFs, etc.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "I do not write anything in daily notes, they exist solely to be linked to from other entries.",
+@@ -325,25 +253,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "I don\u2019t want the overhead of having to consider where something should go.",
+-   "tok": [
+-    148,
+-    163
+-   ],
+-   "tok_len": 16,
+-   "score": -27.075342178344727,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "I don\u2019t want the overhead of having to consider where something should go.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "I avoid folders because many of my entries belong to more than one area of thought.",
+@@ -397,25 +307,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "I mostly navigate using the quick switcher, backlinks, or links within a note",
+-   "tok": [
+-    32,
+-    49
+-   ],
+-   "tok_len": 18,
+-   "score": -25.092172622680664,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": true,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "I mostly navigate using the quick switcher, backlinks, or links within a note.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "If a note is in the root, I know it\u2019s something I wrote, or relates directly to me.",
+@@ -469,25 +361,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "curiosity",
+-   "tok": [
+-    101,
+-    101
+-   ],
+-   "tok_len": 1,
+-   "score": -18.80074691772461,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "There's a kind of excited curiosity that's both the engine and the rudder of great work.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "It will not only drive you, but if you let it have its way, will also show you what to work on.",
+@@ -541,25 +415,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "they turn out to be full of gaps",
+-   "tok": [
+-    73,
+-    80
+-   ],
+-   "tok_len": 8,
+-   "score": -17.421566009521484,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": true,
+-   "span_contains": true,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "Knowledge expands fractally, and from a distance its edges look smooth, but once you learn enough to get close to one, they turn out to be full of gaps.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "[2] If the answers seem strange, so much the better.",
+@@ -613,25 +469,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "Boldly chase outlier ideas",
+-   "tok": [
+-    28,
+-    33
+-   ],
+-   "tok_len": 6,
+-   "score": -17.60028076171875,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": true,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Boldly chase outlier ideas, even if other people aren't interested in them - in fact, especially if they aren't.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "If you're excited about some possibility that everyone else ignores, and you have enough expertise to say precisely what they're all overlooking, that's as good a bet as you'll find.",
+@@ -685,25 +523,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "a \u201cvault\u201d is simply a folder of files. This is important because it adheres to my file over app philosophy",
+-   "tok": [
+-    67,
+-    90
+-   ],
+-   "tok_len": 24,
+-   "score": -24.491615295410156,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "This is important because it adheres to my file over app philosophy.",
+@@ -757,25 +577,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "You can always change your rules later",
+-   "tok": [
+-    99,
+-    105
+-   ],
+-   "tok_len": 7,
+-   "score": -25.320209503173828,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "You can always change your rules later.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "I don\u2019t want the overhead of having to consider where something should go.",
+@@ -829,25 +631,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "Choose rules that feel comfortable to you and write them down",
+-   "tok": [
+-    79,
+-    89
+-   ],
+-   "tok_len": 11,
+-   "score": -17.565006256103516,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Choose rules that feel comfortable to you and write them down.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "Choose rules that feel comfortable to you and write them down.",
+@@ -901,25 +685,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "Avoid folders for organization. - Avoid non-standard Markdown. - Always pluralize categories and tags. - Use internal links profusely.",
+-   "tok": [
+-    134,
+-    163
+-   ],
+-   "tok_len": 30,
+-   "score": -30.840309143066406,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": true,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "- Always pluralize categories and tags.",
+@@ -973,25 +739,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "I do not use the file explorer much for navigation. I mostly navigate using the quick switcher, backlinks, or links within a note",
+-   "tok": [
+-    19,
+-    47
+-   ],
+-   "tok_len": 29,
+-   "score": -29.893836975097656,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "I do not use nested sub-folders.",
+@@ -1045,25 +793,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "Always pluralize categories and tags. - Use internal links profusely.",
+-   "tok": [
+-    149,
+-    163
+-   ],
+-   "tok_len": 15,
+-   "score": -25.45947265625,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "- Obsidian Sync to sync notes between my desktop, phone and tablet.",
+@@ -1117,25 +847,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "I break one of my rules listed above \u2014 I have a separate vault",
+-   "tok": [
+-    13,
+-    26
+-   ],
+-   "tok_len": 14,
+-   "score": -25.51325225830078,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "To do this, I break one of my rules listed above \u2014 I have a separate vault for my site.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "My publishing flow is easy to use, but a bit technical to set up.",
+@@ -1189,25 +901,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "1 to 7",
+-   "tok": [
+-    19,
+-    21
+-   ],
+-   "tok_len": 3,
+-   "score": -23.93370246887207,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 \u2014 Perfect, must try, life-changing, go out of your way to seek this out - 6 \u2014 Excellent, worth repeating - 5 \u2014 Good, don\u2019t go out of your way, but enjoyable - 4 \u2014 Passable, works in a pinch - 3 \u2014 Bad, don\u2019t do this if you can - 2 \u2014 Atrocious, actively avoid, repulsive - 1 \u2014 Evil, life-changing in a bad way Why this scale?",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "Rating system Anything with a rating uses an integer from 1 to 7: - 7 \u2014 Perfect, must try, life-changing, go out of your way to seek this out - 6 \u2014 Excellent, worth repeating - 5 \u2014 Good, don\u2019t go out of your way, but enjoyable - 4 \u2014 Passable, works in a pinch - 3 \u2014 Bad, don\u2019t do this if you can - 2 \u2014 Atrocious, actively avoid, repulsive - 1 \u2014 Evil, life-changing in a bad way Why this scale?",
+@@ -1261,25 +955,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "embraces chaos and laziness to create emergent structure",
+-   "tok": [
+-    46,
+-    57
+-   ],
+-   "tok_len": 12,
+-   "score": -23.81488037109375,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "It embraces chaos and laziness to create emergent structure.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "This is my bottom-up approach to note-taking and organizing things I am interested in.",
+@@ -1333,25 +1009,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "There can only be one owner at a time",
+-   "tok": [
+-    9,
+-    17
+-   ],
+-   "tok_len": 9,
+-   "score": -25.583126068115234,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": true,
+-   "span_contains": true,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "- There can only be one owner at a time.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "A scope is the range within a program for which an item is valid.",
+@@ -1405,25 +1063,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "Ownership Rules First, let\u2019s take a look at the ownership rules",
+-   "tok": [
+-    121,
+-    134
+-   ],
+-   "tok_len": 14,
+-   "score": -20.75899887084961,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Ownership Rules First, let\u2019s take a look at the ownership rules.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "Keeping track of what parts of code are using what data on the heap, minimizing the amount of duplicate data on the heap, and cleaning up unused data on the heap so that you don\u2019t run out of space are all problems that ownership addresses.",
+@@ -1477,25 +1117,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "copies of the actual values are quick to make.",
+-   "tok": [
+-    184,
+-    193
+-   ],
+-   "tok_len": 10,
+-   "score": -23.932466506958008,
+-   "in_context": true,
+-   "location": "right_place_wrong_content",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make.",
+@@ -1549,25 +1171,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "The heap is less organized",
+-   "tok": [
+-    125,
+-    129
+-   ],
+-   "tok_len": 5,
+-   "score": -26.535099029541016,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": true,
+-   "span_contains": true,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "The heap is less organized: When you put data on the heap, you request a certain amount of space.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "All data stored on the stack must have a known, fixed size.",
+@@ -1621,25 +1225,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "Rust will never automatically create \u201cdeep\u201d copies of your data",
+-   "tok": [
+-    76,
+-    87
+-   ],
+-   "tok_len": 12,
+-   "score": -27.297325134277344,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": true,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "In addition, there\u2019s a design choice that\u2019s implied by this: Rust will never automatically create \u201cdeep\u201d copies of your data.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "In addition, there\u2019s a design choice that\u2019s implied by this: Rust will never automatically create \u201cdeep\u201d copies of your data.",
+@@ -1693,25 +1279,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "the String type",
+-   "tok": [
+-    130,
+-    132
+-   ],
+-   "tok_len": 3,
+-   "score": -22.537525177001953,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "The String Type To illustrate the rules of ownership, we need a data type that is more complex than those we covered in the \u201cData Types\u201d section of Chapter 3.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "The types covered previously are of a known size, can be stored on the stack and popped off the stack when their scope is over, and can be quickly and trivially copied to make a new, independent instance if another part of code needs to use the same value in a different scope.",
+@@ -1765,25 +1333,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "The stack stores values in the order it gets them and removes the values in the opposite order",
+-   "tok": [
+-    100,
+-    117
+-   ],
+-   "tok_len": 18,
+-   "score": -23.971818923950195,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": true,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "The stack stores values in the order it gets them and removes the values in the opposite order.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "Parts of ownership will be described in relation to the stack and the heap later in this chapter, so here is a brief explanation in preparation.",
+@@ -1837,25 +1387,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "Because the pointer to the heap is a known, fixed size",
+-   "tok": [
+-    76,
+-    87
+-   ],
+-   "tok_len": 12,
+-   "score": -27.934022903442383,
+-   "in_context": true,
+-   "location": "right_place_wrong_content",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Because the pointer to the heap is a known, fixed size, you can store the pointer on the stack, but when you want the actual data, you must follow the pointer.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "This process is called allocating on the heap and is sometimes abbreviated as just allocating (pushing values onto the stack is not considered allocating).",
+@@ -1909,25 +1441,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "The capacity is the total amount of memory, in bytes, that the String has received from the allocator",
+-   "tok": [
+-    49,
+-    70
+-   ],
+-   "tok_len": 22,
+-   "score": -27.69123077392578,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": true,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "The capacity is the total amount of memory, in bytes, that the String has received from the allocator.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "The capacity is the total amount of memory, in bytes, that the String has received from the allocator.",
+@@ -1981,25 +1495,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "three",
+-   "tok": [
+-    125,
+-    125
+-   ],
+-   "tok_len": 1,
+-   "score": -22.73098373413086,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "A String is made up of three parts, shown on the left: a pointer to the memory that holds the contents of the string, a length, and a capacity.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "Take a look at Figure 4-1 to see what is happening to String under the covers.",
+@@ -2053,25 +1549,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "Interest",
+-   "tok": [
+-    61,
+-    61
+-   ],
+-   "tok_len": 1,
+-   "score": -18.620182037353516,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "That's why it's essential to work on something you're deeply interested in.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "The three most powerful motives are curiosity, delight, and the desire to do something impressive.",
+@@ -2125,25 +1603,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "delight at the sheer audacity of a project",
+-   "tok": [
+-    18,
+-    27
+-   ],
+-   "tok_len": 10,
+-   "score": -17.8986759185791,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": true,
+-   "span_contains": true,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "For this sort of person, delight at the sheer audacity of a project sometimes supplies enough activation energy to get it started.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "For this sort of person, delight at the sheer audacity of a project sometimes supplies enough activation energy to get it started.",
+@@ -2197,25 +1657,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "Morale starts with your view of life",
+-   "tok": [
+-    143,
+-    149
+-   ],
+-   "tok_len": 7,
+-   "score": -10.829578399658203,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Morale starts with your view of life.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "If you don't have them, there is no middle path: you must either force yourself to learn management as a second language, or avoid such projects.",
+@@ -2269,25 +1711,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "Morale compounds via work: high morale helps you do good work, which increases your morale and helps you do even better work",
+-   "tok": [
+-    116,
+-    139
+-   ],
+-   "tok_len": 24,
+-   "score": -20.764854431152344,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": true,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "Morale compounds via work: high morale helps you do good work, which increases your morale and helps you do even better work.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "You're more likely to do great work if you're an optimist, and more likely to if you think of yourself as lucky than if you think of yourself as a victim.",
+@@ -2341,25 +1765,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "Laborious solutions",
+-   "tok": [
+-    77,
+-    79
+-   ],
+-   "tok_len": 3,
+-   "score": -20.3726806640625,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "Laborious solutions will often have more prestige in the short term.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "Whereas some of the very best work will seem like it took comparatively little effort, because it was in a sense already there.",
+@@ -2413,25 +1819,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "learn enough about it to get you to one of the frontiers of knowledge",
+-   "tok": [
+-    30,
+-    43
+-   ],
+-   "tok_len": 14,
+-   "score": -26.42585563659668,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": true,
+-   "span_contains": true,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+@@ -2485,25 +1873,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "choose a field, learn enough to get to the frontier",
+-   "tok": [
+-    104,
+-    114
+-   ],
+-   "tok_len": 11,
+-   "score": -14.246131896972656,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "[3] Four steps: choose a field, learn enough to get to the frontier, notice gaps, explore promising ones.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "Steps two and four will require hard work.",
+@@ -2557,25 +1927,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "your brain wants to ignore such gaps",
+-   "tok": [
+-    91,
+-    97
+-   ],
+-   "tok_len": 7,
+-   "score": -19.254968643188477,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "This takes some skill, because your brain wants to ignore such gaps in order to make a simpler model of the world.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+@@ -2629,25 +1981,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "Consciously cultivate your taste in the work done in your field",
+-   "tok": [
+-    21,
+-    32
+-   ],
+-   "tok_len": 12,
+-   "score": -17.98992156982422,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": true,
+-   "span_contains": true,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "(Exception: Don't avoid love.) Consciously cultivate your taste in the work done in your field.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "Until you know which is the best and what makes it so, you don't know what you're aiming for.",
+@@ -2701,25 +2035,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": true
+   },
+-  "unmasked": {
+-   "span": "maintain a slight positive pressure in the opposite direction",
+-   "tok": [
+-    54,
+-    62
+-   ],
+-   "tok_len": 9,
+-   "score": -21.623733520507812,
+-   "in_context": true,
+-   "location": "right_span",
+-   "exact": true,
+-   "span_contains": true,
+-   "phrase_contains": true,
+-   "answered": true,
+-   "sent": "One way to avoid intellectual dishonesty is to maintain a slight positive pressure in the opposite direction.",
+-   "sent_right": true,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": true,
+    "sent_gate_off": "Be aggressively willing to admit that you're mistaken.",
+@@ -2773,25 +2089,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "the time isn't quite right",
+-   "tok": [
+-    114,
+-    120
+-   ],
+-   "tok_len": 7,
+-   "score": -25.908763885498047,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "You put off starting that ambitious project from year to year because the time isn't quite right.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "You put off starting that ambitious project from year to year because the time isn't quite right.",
+@@ -2845,25 +2143,7 @@
+    "sent_head_off": true,
+    "sent_head_off_right": false
+   },
+-  "unmasked": {
+-   "span": "you're not doing, and thus not learning about, most other kinds of work",
+-   "tok": [
+-    95,
+-    111
+-   ],
+-   "tok_len": 17,
+-   "score": -17.935632705688477,
+-   "in_context": true,
+-   "location": "wrong_place",
+-   "exact": false,
+-   "span_contains": false,
+-   "phrase_contains": false,
+-   "answered": true,
+-   "sent": "And in the meantime you're not doing, and thus not learning about, most other kinds of work.",
+-   "sent_right": false,
+-   "sent_head_off": false,
+-   "sent_head_off_right": false
+-  },
++  "unmasked": null,
+   "arm_a": {
+    "answered": false,
+    "sent_gate_off": "And in the meantime you're not doing, and thus not learning about, most other kinds of work.",
+diff --git a/docs/eval/noanswer-out/mobilebert-squad1-fixed/results.md b/docs/eval/noanswer-out/mobilebert-squad1-fixed/results.md
+index 6929f11..dd51dc4 100644
+--- a/docs/eval/noanswer-out/mobilebert-squad1-fixed/results.md
++++ b/docs/eval/noanswer-out/mobilebert-squad1-fixed/results.md
+@@ -67,6 +67,14 @@ are each missed by two. The count coincides and the items do not.
+ **The returned-unit field agrees with the placement rule here**, on all 39 items and the same set, as it does
+ on the DistilBERT file. It is the two MobileBERT records' producers that disagree, not the field's definition.
+ 
++## One schema difference from the other four records, and why
++
++This reader has no null token, so there is no head-on condition to record: the elliptical file's `unmasked`
++field is `null` for every item rather than a second decode. An earlier revision of this file carried a copy of
++the `masked` block under that key, which any tool written against the other four records would have read as a
++head-on run, and it would have been false. The anchor file is flat with `location` at the top level, which is
++the same shape as the other four anchor records.
++
+ ## What this record does not support
+ 
+ The exact counts, 8 of 39 and 11 of 30, are not comparable to the other readers' exact counts: three readers,
+diff --git a/docs/paper/elliptical-questions.md b/docs/paper/elliptical-questions.md
+index aff254e..2e12b59 100644
+--- a/docs/paper/elliptical-questions.md
++++ b/docs/paper/elliptical-questions.md
+@@ -603,13 +603,29 @@ The single item it has ever dropped is 14, under the frozen scorer, whose hyphen
+ which the corrected scorer fixes. That is why `location` is the metric and the returned-unit field is a
+ convenience nobody should print.
+ 
+-**What the head-off condition leaves unproven.** The comparison that would settle whether the head-off
+-condition simulates a reader that never refuses is a within-model one, and it is not available from committed
+-files: the MobileBERT SQuAD 1 export that would supply it has no per-item log in this repository, so its 22 of
+-39 is not printed and no gap is claimed from it. What the committed files do show is two readers 46.4 and 49.0
+-points below their own 27 of 30 ceiling (17 and 16 of 39 against 90.0%), and a difference of one item between
+-them moves neither gap. So this report cannot say what a reader would do if it had no null at all, only what
+-one particular edit to a reader with a null did.
++**What the head-off condition leaves unproven.** The comparison that would settle whether deleting the null
++simulates a reader that never had one is now available, because a reader that never had one exists and its
++per-item log is committed: MobileBERT SQuAD 1, 22 of 39 at the sentence against the same 27 of 30 anchor,
++section 7's third row. Set against this report's own deletion run on the same 39 items, that is 22 against 16,
++one-sided Fisher p = 0.129. Both readers have the same ceiling, 27 of 30, so the six items are not a
++competence difference on ordinary questions, and the direction, if there is one, is that the reader which
++never had a null did slightly better.
++
++That is a null, and it is the strongest form of the simulation claim this run can carry: the edit lands within
++noise of the condition it is meant to stand in for. It is not equivalence. Six items on thirty-nine, with the
++deletion run's interval running from 27 to 57 per cent, is an instrument that cannot measure a difference of
++that size rather than a demonstration that none exists. Nor are the two readers otherwise identical: one was
++trained with unanswerable items and had the comparison deleted, the other was never trained with one, so the
++training data differ as well as the null, and even a measured difference would not have been attributable to
++the null alone. What the three committed records do show is three readers 33.6, 46.4 and 49.0 points below a
++ceiling of the same count (22, 17 and 16 of 39 against 90.0%), none of them distinguishable from another.
++
++What remains unproven is the part section 7.1's null-score check speaks to and cannot settle: whether deleting
++the comparison leaves a residual belief about answerability inside the span scores of a model trained with
++one. On this model the forced spans score below the null the same weights gave on 32 of 37 misses, so the
++deletion does not reveal a confident answer that the null had been suppressing. Whether such a residual would
++be absent in a reader that never had a null cannot be tested, because there is no null score to compare
++against.
+ 
+ It does not support any claim about scale or about a class of question: three documents, one corpus
+ owner, questions and golds written by the person who built the system, one of forty golds known to be

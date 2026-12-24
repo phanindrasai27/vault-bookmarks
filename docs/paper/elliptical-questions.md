@@ -760,8 +760,17 @@ reported was between a correct run and a broken one. What survives of it is narr
 7: on the two exports, once the script was fixed, the sentence metric lands at the same place, 16 of 39 and 27
 of 30 on both, while the anchor's exact count differs by four items between them.
 
-Nothing in this repository before commit 77b8a15 can prove that the criteria for that run preceded it; from
-that commit forward both the criteria and the run order are machine-timestamped.
+No commit in this repository can prove that the criteria for that run preceded it: the criteria files first
+enter it in the commit that adds them, after the run, so there is no earlier commit of theirs to compare
+against. What dates the production is 1978b9ed, 22:50:31 on a branch, reaching main at 11f17f6, 23:18:02;
+the freeze record's own timestamps, 22:58:50 for version 1 and 23:01:56 for version 2, are file content
+rather than commits, and the ordering they describe rests on that record and on the lane's messages.
+
+The criteria were re-frozen at 23:01:56 on 23 December, after a run record carrying these numbers had been
+committed at 22:50:31 on a branch (1978b9ed) and before any head-off number was read against them. That record
+reached main at 11f17f6, 23:18:02, so main's history alone shows every record commit after the freeze;
+1978b9ed is the commit that dates the production. The second half of the order - that no number had been read
+at 23:01:56 - rests on the adversary lane's own record and the timing of its messages rather than on a commit.
 
 ## 13. What we would try next
 
