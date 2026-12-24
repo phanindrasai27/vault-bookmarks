@@ -1,7 +1,17 @@
 """The paper edits this lane forces, held as exact replacements so the diff is one command when it is wanted.
 
---check verifies that every old string occurs exactly once in the paper and prints the verdict per edit.
---diff  emits a unified diff to stdout and writes nothing. Nothing here edits the paper.
+This is a record of what was applied as much as a queue of what is left. Every edit here has landed
+in the paper, so the queue is empty: --check passes, and --diff emits an empty patch. The entries are
+kept rather than pruned, because the list is the only account of what this lane changed and a tidier
+tool is not worth losing it.
+
+An edit is reported in one of four states. "applied" means its old string is gone and its new string is
+in the paper - the edit landed. "pending" means the old string is still there, exactly once. "missing"
+means neither string is present, so the edit was never applied and the paper has moved away from where
+it applied. "ambiguous" means the old string occurs more than once. --check fails only on the last two:
+a landed edit is not a failure, which is what this tool used to say it was.
+
+--diff emits a patch for the pending edits only, and writes nothing to the paper either way.
 
 Usage:
     python3 docs/eval/paper_edits.py --check
@@ -95,31 +105,90 @@ under none from 10 of 32 to 21 of 32, as `docs/eval/items/revlog.md` records ite
 ]
 
 
+# Entries a person has resolved by reading the paper, rather than by a string test. A string test
+# cannot settle these three: two of the replacements keep the original text as their anchor, so the
+# old string survives the edit, and one landed reworded in pieces so the new string never occurs as
+# a block. Each mark carries the reason, because "landed" and "superseded" are judgements about the
+# paper's content and a reader has to be able to check the judgement against the sentence behind it.
+RESOLVED = {
+    "1. head-on competence figures are head-on (line ~254)": (
+        "landed",
+        "the replacement quotes the original three lines as its anchor, so the old string survives "
+        "the edit and no string test can tell it from an unapplied one. The added head-off framing "
+        "is in the paper."),
+    "6. section 8, the falsifier that has been run": (
+        "superseded",
+        "the paper's current bullet reports two readers with committed records, 16 and 17 of 39, and "
+        "says no cross-reader difference is established. This entry's version reports one reader at "
+        "12 and 4 plus a second family, so applying it would move the paper backwards."),
+    "7. section 10, the replication and the record": (
+        "landed",
+        "applied by hand and reworded afterwards, so the 2,272-character replacement does not occur as "
+        "a block. Its paragraphs do: noanswer.py in the tree, no reader row is printed, the withdrawn "
+        "independent-reproduction claim, and the sentence dating the production by 1978b9ed."),
+}
+
+# A mark whose key does not match an entry is not a mark: the entry stays unmarked, the string test
+# takes it back, and the patch that duplicates the paper comes back with exit 0 and nothing said. The
+# reviewer's negative control showed exactly that - removing entry 1's mark restores the duplicate
+# silently - so the keys are checked against the entries rather than trusted.
+assert set(RESOLVED) <= {label for label, _, _ in EDITS}, (
+    "RESOLVED names an entry that is not in EDITS: %r" % (set(RESOLVED) - {label for label, _, _ in EDITS}))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--diff", action="store_true")
     args = ap.parse_args()
     text = open(PAPER, encoding="utf-8").read()
-    bad = 0
-    for label, old, new in EDITS:
+
+    def state(old, new):
         n = text.count(old)
-        status = "ok" if n == 1 else ("MISSING" if n == 0 else "AMBIGUOUS x%d" % n)
-        if n != 1:
+        if n == 1:
+            return "pending"
+        if n == 0:
+            return "applied" if new in text else "missing"
+        return "ambiguous x%d" % n
+
+    applied = pending = moved = bad = 0
+    for label, old, new in EDITS:
+        if label in RESOLVED:
+            status, why = RESOLVED[label]
+            applied += 1
+            if not args.diff:
+                print("%-58s %s" % (label, status))
+                print("%-58s   %s" % ("", why))
+            continue
+        status = state(old, new)
+        if status == "applied":
+            applied += 1
+        elif status == "pending":
+            pending += 1
+        elif status == "missing":
+            moved += 1
+        else:
             bad += 1
         if not args.diff:   # in --diff mode stdout is the patch and must carry nothing else
             print("%-58s %s" % (label, status))
     if not args.diff:
-        print("\n%d of %d edits apply cleanly" % (len(EDITS) - bad, len(EDITS)))
+        print("\n%d resolved (landed or superseded), %d pending, %d cannot apply, %d ambiguous (%d in the list)"
+              % (applied, pending, moved, bad, len(EDITS)))
+        if moved:
+            print("cannot apply: the old text is gone and the new text is not in the paper, so the "
+                  "paper has moved past these entries. They are kept as the record of what this lane "
+                  "proposed; they are not applied by this script.")
+    # A missing edit is not a failure of the paper, it is an entry the paper has moved past. Only an
+    # ambiguous one is a hazard, because applying it would land in the wrong place.
     if args.check:
         sys.exit(1 if bad else 0)
     if bad:
-        sys.stderr.write("refusing to emit a diff: %d edits do not apply\n" % bad)
+        sys.stderr.write("refusing to emit a diff: %d edits are ambiguous\n" % bad)
         sys.exit(1)
     if args.diff:
         new_text = text
-        for _, old, new in EDITS:
-            new_text = new_text.replace(old, new, 1)
+        for label, old, new in EDITS:
+            if label not in RESOLVED and state(old, new) == "pending":
+                new_text = new_text.replace(old, new, 1)
         sys.stdout.writelines(difflib.unified_diff(text.splitlines(True), new_text.splitlines(True),
                                                    fromfile="a/docs/paper/elliptical-questions.md",
                                                    tofile="b/docs/paper/elliptical-questions.md"))

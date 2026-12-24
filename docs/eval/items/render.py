@@ -1,8 +1,17 @@
 import json
+import os
 from collections import Counter
 from patch import TYPE
 
-d = json.load(open("items.json"))
+# Every path in this file is resolved against this file's own directory, not against the
+# current one. Run from elsewhere with an items.json in the way, the section files below were
+# not found, os.path.exists said so quietly, and the script wrote a plausible items.md with
+# both revision logs, the appendix and the calibration missing - 67,241 characters instead of
+# 74,677, exit 0. A generator that produces a quietly incomplete deliverable is worse than one
+# that refuses.
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+d = json.load(open(os.path.join(HERE, "items.json")))
 A, B = d["A"], d["B"]
 
 NOTE = {
@@ -109,7 +118,10 @@ w("")
 
 import os
 for _sec in ("revlog.md", "brevlog.md", "appendix.md", "calib.md"):
-    if os.path.exists(_sec):
-        L.append(open(_sec).read())
-open("items.md", "w").write("\n".join(L))
+    _path = os.path.join(HERE, _sec)
+    if os.path.exists(_path):
+        L.append(open(_path).read())
+    else:
+        raise SystemExit("render.py: %s is missing beside this script; refusing to write an items.md without it" % _sec)
+open(os.path.join(HERE, "items.md"), "w").write("\n".join(L))
 print("wrote items.md", len("\n".join(L)), "chars")
