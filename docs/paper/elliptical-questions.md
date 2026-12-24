@@ -766,6 +766,12 @@ against. What dates the production is 1978b9ed, 22:50:31 on a branch, reaching m
 the freeze record's own timestamps, 22:58:50 for version 1 and 23:01:56 for version 2, are file content
 rather than commits, and the ordering they describe rests on that record and on the lane's messages.
 
+The independent set the positional reading rests on is committed at `docs/eval/items/`, and how far its
+blindness reaches is stated in `docs/eval/items/MANIFEST.md` rather than here. In short: the questions and the
+answers predate the findings, and the gold sentences were reworded after them to remove the question's own
+vocabulary, which moved items at rank 1 under all three measures from 14 of 32 to 0 of 32 and items at rank 1
+under none from 10 of 32 to 21 of 32, as `docs/eval/items/revlog.md` records item by item.
+
 The criteria were re-frozen at 23:01:56 on 23 December, after a run record carrying these numbers had been
 committed at 22:50:31 on a branch (1978b9ed) and before any head-off number was read against them. That record
 reached main at 11f17f6, 23:18:02, so main's history alone shows every record commit after the freeze;
