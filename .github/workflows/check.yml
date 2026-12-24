@@ -16,6 +16,15 @@ jobs:
           java-version: '17'
       - name: Build debug APK and run local unit tests
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Render the screens
+        run: ./gradlew --no-daemon :app:testDebugUnitTest --tests "dev.vaultbookmarks.app.ScreenshotTest"
+      - name: Upload the renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vault-bookmarks-screens
+          path: /tmp/shots/*.png
+          if-no-files-found: error
 
   report-pdf:
     # 22.04 because wkhtmltopdf, which the render script needs, has no installation candidate on 24.04.
@@ -41,3 +50,41 @@ jobs:
           xvfb-run -a sh docs/paper/build-pdf.sh
           pdftotext docs/paper/elliptical-questions.pdf /tmp/rebuilt.txt
           diff -u /tmp/committed.txt /tmp/rebuilt.txt
+
+  record-conformance:
+    # Every run record must agree with the per-item log beside it. This job exists because the checker was
+    # written and then never run: three of the four records disagreed with it and nothing failed, which is how
+    # a check becomes a comment. It also fails when it finds no records at all, because a job that passes on
+    # an empty directory is the same defect one level up.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Every record agrees with the per-item log beside it
+        run: |
+          found=0
+          status=0
+          for dir in docs/eval/noanswer-out/*/; do
+            # A directory with no record is a data directory, not a record; one with a record and no log is a
+            # record nobody can check, and that fails rather than being skipped.
+            [ -f "${dir}results.md" ] || continue
+            if [ ! -f "${dir}elliptical_per_item.json" ]; then
+              echo "FAIL: ${dir}results.md has no elliptical_per_item.json beside it"
+              status=1
+              continue
+            fi
+            found=$((found + 1))
+            echo "== $dir"
+            python3 docs/eval/conformance.py \
+              --record "${dir}results.md" \
+              --items "${dir}elliptical_per_item.json" \
+              --anchor "${dir}anchor_per_item.json" || status=1
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "FAIL: no record directories found; this job checked nothing"
+            exit 1
+          fi
+          echo "$found record(s) checked"
+          exit $status

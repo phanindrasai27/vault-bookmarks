@@ -26,13 +26,24 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-/** Shows one saved item without requiring a search query. */
+/**
+ * Shows one saved item without requiring a search query.
+ *
+ * [day] is a parameter rather than a call to [LocalDate.now] so that a render can pin it. The header
+ * prints the date and the card rotates with the epoch day, so a render taken from the wall clock shows
+ * a different screen at midnight: the screenshot test passes a fixed date and asserts the card it
+ * expects, which is the only way a committed image stays true.
+ */
 @Composable
-fun TodayScreen(onOpen: (Bookmark) -> Unit, onAdd: () -> Unit, onSearch: () -> Unit) {
+fun TodayScreen(
+    onOpen: (Bookmark) -> Unit,
+    onAdd: () -> Unit,
+    onSearch: () -> Unit,
+    day: LocalDate = LocalDate.now(),
+) {
     val items by Graph.store.items.collectAsState()
     val waiting = items.count { it.state != Bookmark.STATE_PUSHED }
-    val day = remember { LocalDate.now() }
-    val card = remember(items) { Today.pick(items, day.toEpochDay()) }
+    val card = remember(items, day) { Today.pick(items, day.toEpochDay()) }
 
     Column(
         Modifier

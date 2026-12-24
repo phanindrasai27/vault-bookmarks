@@ -1,0 +1,371 @@
+{
+ "criteria_sha256": "c0746ff3ff28d179161bd86a330cecf9339e3137d6fbf6199da738f80fc0ef65",
+ "condition": "oracle paragraph, the passage containing the gold phrase, handed to each arm",
+ "model_sha256": "86bbda1ada9f0f1cb78348ad65aeaf988436de19239f4b99bd90b258913f49ba",
+ "reader": "csarron/mobilebert-uncased-squad-v2 rev 6d49c30d06c6042041039f6fe076b011f0c2053c, ONNX opset 14, int8 dynamic",
+ "unmasked_search": false,
+ "spans_outside_context": 0,
+ "reader_calls": 80,
+ "rows": [
+  {
+   "question": "who decides when my data is freed without me asking",
+   "gold_phrase": "how a Rust program manages memory",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what happens to my stuff once the thing holding it disappears",
+   "gold_phrase": "the value will be dropped",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "which approach sweeps up after you automatically",
+   "gold_phrase": "garbage collection",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "where does someone else's writing end up in his setup",
+   "gold_phrase": "things other people wrote",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "why doesn't he sort things into containers",
+   "gold_phrase": "many of my entries belong to more than one area of thought",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how does he get around without a tree",
+   "gold_phrase": "quick switcher",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what steers and drives the best thing you'll ever make",
+   "gold_phrase": "excited curiosity",
+   "answers": {
+    "a": "It will not only drive you, but if you let it have its way, will also show you what to work on.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "why does it seem tidy until you walk up to it",
+   "gold_phrase": "they turn out to be full of gaps",
+   "answers": {
+    "a": "[2] If the answers seem strange, so much the better.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what should you pursue when nobody else cares",
+   "gold_phrase": "outlier ideas",
+   "answers": {
+    "a": "If you're excited about some possibility that everyone else ignores, and you have enough expertise to say precisely what they're all overlooking, that's as good a bet as you'll find.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what keeps my work alive after the app that made it dies",
+   "gold_phrase": "files you can control",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how frequently should my agenda be rewritten",
+   "gold_phrase": "Keep a single to-do list per week",
+   "answers": {
+    "a": "I don’t want the overhead of having to consider where something should go.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how should days be written down",
+   "gold_phrase": "Use YYYY-MM-DD dates everywhere",
+   "answers": {
+    "a": "Choose rules that feel comfortable to you and write them down.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "should the names for groupings be one or many",
+   "gold_phrase": "Always pluralize categories and tags",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how deep do the containers go",
+   "gold_phrase": "I do not use nested sub-folders",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how do I keep the same pages on every device",
+   "gold_phrase": "Obsidian Sync to sync notes between my desktop, phone and tablet",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what turns the drafts into web pages",
+   "gold_phrase": "I use a static site generator called Jekyll",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how many steps does the scoring have",
+   "gold_phrase": "Anything with a rating uses an integer from 1 to 7",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how does order appear without being planned",
+   "gold_phrase": "It embraces chaos and laziness to create emergent structure",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "is a thing allowed two masters",
+   "gold_phrase": "There can only be one owner at a time",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what holds a thing while the program runs",
+   "gold_phrase": "Each value in Rust has an owner",
+   "answers": {
+    "a": "Keeping track of what parts of code are using what data on the heap, minimizing the amount of duplicate data on the heap, and cleaning up unused data on the heap so that you don’t run out of space are all problems that ownership addresses.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "why are some numbers cheap to duplicate",
+   "gold_phrase": "stored entirely on the stack",
+   "answers": {
+    "a": "The reason is that types such as integers that have a known size at compile time are stored entirely on the stack, so copies of the actual values are quick to make.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what is the cost of storing things whose size isn't fixed in advance",
+   "gold_phrase": "The heap is less organized",
+   "answers": {
+    "a": "All data stored on the stack must have a known, fixed size.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "why won't a language silently duplicate everything for you",
+   "gold_phrase": "never automatically create",
+   "answers": {
+    "a": "In addition, there’s a design choice that’s implied by this: Rust will never automatically create “deep” copies of your data.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "why does a number survive being handed to someone else",
+   "gold_phrase": "trivially copied",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "in what sequence is that area cleared out",
+   "gold_phrase": "stores values in the order it gets them",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "why is reaching the flexible area slower",
+   "gold_phrase": "you must follow the pointer",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how much room was reserved overall",
+   "gold_phrase": "the capacity is the total amount",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how many pieces does the growable text have",
+   "gold_phrase": "made up of three parts",
+   "answers": {
+    "a": "Take a look at Figure 4-1 to see what is happening to String under the covers.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "which drives push a person toward ambitious output",
+   "gold_phrase": "The three most powerful motives",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what can give a bold undertaking the push it needs",
+   "gold_phrase": "delight at the sheer audacity of a project",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how do I keep my spirits from sagging",
+   "gold_phrase": "Husband your morale",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "why does success feed on itself",
+   "gold_phrase": "Morale compounds via work",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what gets admired even when it's clumsy",
+   "gold_phrase": "Laborious solutions will often have more prestige",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "how much do I need before I can contribute",
+   "gold_phrase": "learn enough about it to get you to one of the frontiers of knowledge",
+   "answers": {
+    "a": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what is the sequence for getting to original work",
+   "gold_phrase": "Four steps: choose a field",
+   "answers": {
+    "a": "",
+    "b": "",
+    "c": ""
+   }
+  },
+  {
+   "question": "what starts a discovery besides expertise",
+   "gold_phrase": "Many discoveries have come from asking questions",
+   "answers": {
+    "a": "",
+    "b": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+    "c": "Many discoveries have come from asking questions about things that everyone else took for granted."
+   }
+  },
+  {
+   "question": "how should I sharpen my judgement of quality",
+   "gold_phrase": "Consciously cultivate your taste in the work done in your field",
+   "answers": {
+    "a": "",
+    "b": "Until you know which is the best and what makes it so, you don't know what you're aiming for.",
+    "c": "(Exception: Don't avoid love.) Consciously cultivate your taste in the work done in your field."
+   }
+  },
+  {
+   "question": "how do I keep myself honest",
+   "gold_phrase": "maintain a slight positive pressure in the opposite direction",
+   "answers": {
+    "a": "Be aggressively willing to admit that you're mistaken.",
+    "b": "Be aggressively willing to admit that you're mistaken.",
+    "c": "be aggressively willing to admit that you ' re mistaken"
+   }
+  },
+  {
+   "question": "why is stalling on a single task easy to miss",
+   "gold_phrase": "camouflages itself as work",
+   "answers": {
+    "a": "",
+    "b": "You put off starting that ambitious project from year to year because the time isn't quite right.",
+    "c": "the time isn ' t quite right"
+   }
+  },
+  {
+   "question": "why is a profession unknowable until you do it",
+   "gold_phrase": "you can't tell what most kinds of work are like except by doing them",
+   "answers": {
+    "a": "",
+    "b": "And in the meantime you're not doing, and thus not learning about, most other kinds of work.",
+    "c": "you ' re not doing, and thus not learning about, most other kinds of work"
+   }
+  }
+ ]
+}

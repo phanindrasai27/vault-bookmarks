@@ -30,6 +30,52 @@ The debug build is signed with the debug key. Keep it on your own phone; it is n
 
 **Settings** holds the GitHub token, the repository, the model key and the notes folder.
 
+## The screens
+
+These are rendered rather than staged: `check.yml` draws the app's own composables to PNGs on every push and
+pull request and uploads them as an artifact, so a layout that breaks is visible in CI and not only in a
+README nobody re-reads. The day the Today screen is drawn on is pinned in the test, so the images do not
+change at midnight.
+
+The files are numbered 01 to 07 with no 06, and that is deliberate rather than a missing file: 06 was the
+capture sheet, which the harness cannot draw. The paragraph at the end of this section says why.
+
+![Home](docs/screens/01-today.png)
+
+**Home** is one saved item a day, the same one all day, chosen from everything in the library. It is
+also where a link gets added by hand and where search starts.
+
+![Library](docs/screens/02-library.png)
+
+**Library** is the whole library: search across titles, links, your lines, your highlights, the page
+text and the categories, with the items still waiting to reach the vault counted at the top and a Retry
+for the ones that failed. Nothing is hidden for having no category.
+
+![Library filtered by a category](docs/screens/03-library-topic.png)
+
+The same library filtered to one topic, which is what a chip does.
+
+![Topics](docs/screens/04-topics.png)
+
+**Topics** shows what the on-phone classifier has actually assigned, with counts, so a wrong guess is
+visible as a topic that grew where it should not have. The screen is headed "Topics" in the app, and
+the chips in Library filter on the same list.
+
+![Ask](docs/screens/05-ask.png)
+
+**Ask** takes a question in your words and shows the passages that match before any model is involved.
+With a model key, the written answer appears underneath and is checked against those same passages.
+
+![Settings](docs/screens/07-settings.png)
+
+**Settings** holds the four things the app needs from you: the GitHub token, the repository, the model
+key, and the folder the notes are written to.
+
+The capture sheet, 06 in that numbering, has no image: it is a modal bottom sheet in its own window, and
+the harness's blank-frame assertion caught it rendering as a single colour. The test drops it rather
+than shipping a black rectangle, and the assertion stays so the next screen that cannot be drawn fails
+the build instead of landing in the README.
+
 ## What it does today
 
 ### Capture

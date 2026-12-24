@@ -23,6 +23,13 @@ def widths(m):
         return table
     total = sum(sizes) or 1
     pct = [max(6, round(100 * s / total)) for s in sizes]
+    # In the reader table only, the sentence column holds a count and an interval and must fit both on one
+    # line: "22 of 39, 56.4% (41-71)" wraps at the hyphen otherwise, and a confidence interval split across two
+    # lines reads as two numbers. Scoped to that table because widening it everywhere squeezed the class names
+    # in section 2 until "natural-rewritten" broke mid-word.
+    header = re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>', rows[0], re.S) if rows else []
+    if len(pct) > 1 and header and re.sub(r'<[^>]+>', '', header[0]).strip() == "reader":
+        pct[1] = max(pct[1], 24)
     scale = 100 / sum(pct)
     pct = [round(p * scale, 1) for p in pct]
     cols_html = ''.join('<col style="width:%.1f%%">' % p for p in pct)

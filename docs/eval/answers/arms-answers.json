@@ -1,0 +1,2647 @@
+{
+ "criteria_sha256": "c0746ff3ff28d179161bd86a330cecf9339e3137d6fbf6199da738f80fc0ef65",
+ "condition": "each arm its own retrieval, then the same chunk fed to both",
+ "model_sha256": "86bbda1ada9f0f1cb78348ad65aeaf988436de19239f4b99bd90b258913f49ba",
+ "rows": [
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what does ownership govern",
+   "gold": "how a Rust program manages memory",
+   "answer": "What Is Ownership?",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "how does rust manage memory",
+   "gold": "a system of ownership with a set of rules that the compiler checks",
+   "answer": "Ownership is a set of rules that govern how a Rust program manages memory.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "does ownership slow the program down while it runs",
+   "gold": "None of the features of ownership will slow down your program",
+   "answer": "None of the features of ownership will slow down your program while it’s running.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "in which order does the stack remove values",
+   "gold": "removes the values in the opposite order",
+   "answer": "The stack stores values in the order it gets them and removes the values in the opposite order.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what is adding data to the stack called",
+   "gold": "pushing onto the stack",
+   "answer": "Adding data is called pushing onto the stack, and removing data is called popping off the stack.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "where must data of unknown size at compile time be stored",
+   "gold": "must be stored on the heap",
+   "answer": "Data with an unknown size at compile time or a size that might change must be stored on the heap instead.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what does the memory allocator return",
+   "gold": "returns a pointer",
+   "answer": "- We need a way of returning this memory to the allocator when we’re done with our String.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "why is pushing to the stack faster than allocating on the heap",
+   "gold": "the allocator never has to search for a place to store new data",
+   "answer": "Pushing to the stack is faster than allocating on the heap because the allocator never has to search for a place to store new data; that location is always at the top of the stack.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "why is accessing heap data slower than stack data",
+   "gold": "you have to follow a pointer",
+   "answer": "Accessing data in the heap is generally slower than accessing data on the stack because you have to follow a pointer to get there.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what happens to a value when its owner goes out of scope",
+   "gold": "the value will be dropped",
+   "answer": "- When the owner goes out of scope, the value will be dropped.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what does he use obsidian for",
+   "gold": "think, take notes, write essays",
+   "answer": "- In Obsidian open the folder as a vault.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "which philosophy does his note-taking adhere to",
+   "gold": "file over app philosophy",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what must digital artifacts be if you want them to last",
+   "gold": "files you can control",
+   "answer": "If you want to create digital artifacts that last, they must be files you can control, in formats that are easy to retrieve and read.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "which tool does he use to save articles and pages from the web",
+   "gold": "Obsidian Web Clipper",
+   "answer": "- Obsidian Web Clipper to save articles and pages from the web, see my clipper templates for specific sites I clip from.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what does he use to sync notes between desktop phone and tablet",
+   "gold": "Obsidian Sync",
+   "answer": "- Obsidian Sync to sync notes between my desktop, phone and tablet.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "why does he avoid folders",
+   "gold": "many of my entries belong to more than one area of thought",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "how are his notes primarily organized",
+   "gold": "the categories property",
+   "answer": "My notes are primarily organized using the categories property.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what do the admin folders do",
+   "gold": "don’t show up in the file navigation",
+   "answer": "Three admin folders exist so that their contents don’t show up in the file navigation: - Attachments for images, audio, videos, PDFs, etc.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what does he write in daily notes",
+   "gold": "I do not write anything in daily notes",
+   "answer": "I do not write anything in daily notes, they exist solely to be linked to from other entries.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what are clippings for",
+   "gold": "things other people wrote, mostly essays and articles",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "when was this essay written",
+   "gold": "July 2023",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what three qualities does the work you choose need",
+   "gold": "a natural aptitude for, that you have a deep interest in, and that offers scope to do great work",
+   "answer": "The work you choose needs to have three qualities: it has to be something you have a natural aptitude for, that you have a deep interest in, and that offers scope to do great work.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what is both the engine and the rudder of great work",
+   "gold": "excited curiosity",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "how does knowledge expand",
+   "gold": "Knowledge expands fractally",
+   "answer": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what do the edges of knowledge turn out to be up close",
+   "gold": "they turn out to be full of gaps",
+   "answer": "Knowledge expands fractally, and from a distance its edges look smooth, but once you learn enough to get close to one, they turn out to be full of gaps.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "where have many discoveries come from",
+   "gold": "asking questions about things that everyone else took for granted",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what should you chase even if other people are not interested",
+   "gold": "outlier ideas",
+   "answer": "Boldly chase outlier ideas, even if other people aren't interested in them - in fact, especially if they aren't.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what should you do if you are excited about something everyone ignores",
+   "gold": "as good a bet as you",
+   "answer": "If you're excited about some possibility that everyone else ignores, and you have enough expertise to say precisely what they're all overlooking, that's as good a bet as you'll find.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "where do some of the biggest discoveries come from",
+   "gold": "noticing connections between different fields",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_in_corpus",
+   "question": "what will great work probably be on",
+   "gold": "a project of your own",
+   "answer": "And we can assume effort, if you do in fact want to do great work.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "who decides when my data is freed without me asking",
+   "gold": "how a Rust program manages memory",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what happens to my stuff once the thing holding it disappears",
+   "gold": "the value will be dropped",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "which approach sweeps up after you automatically",
+   "gold": "garbage collection",
+   "answer": "[10] If you set your life up right, it will deliver the focus-relax cycle automatically.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "where does someone else's writing end up in his setup",
+   "gold": "things other people wrote",
+   "answer": "There are two options: get paid for doing work close to what you want and hope to push it closer, or get paid for doing something else entirely and do your own projects on the side.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why doesn't he sort things into containers",
+   "gold": "many of my entries belong to more than one area of thought",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how does he get around without a tree",
+   "gold": "quick switcher",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what steers and drives the best thing you'll ever make",
+   "gold": "excited curiosity",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why does it seem tidy until you walk up to it",
+   "gold": "they turn out to be full of gaps",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what should you pursue when nobody else cares",
+   "gold": "outlier ideas",
+   "answer": "How would you say what to be, instead of what not to be?",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what keeps my work alive after the app that made it dies",
+   "gold": "files you can control",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how frequently should my agenda be rewritten",
+   "gold": "Keep a single to-do list per week",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how should days be written down",
+   "gold": "Use YYYY-MM-DD dates everywhere",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "should the names for groupings be one or many",
+   "gold": "Always pluralize categories and tags",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how deep do the containers go",
+   "gold": "I do not use nested sub-folders",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how do I keep the same pages on every device",
+   "gold": "Obsidian Sync to sync notes between my desktop, phone and tablet",
+   "answer": "Writing a page a day doesn't sound like much, but if you do it every day you'll write a book a year.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what turns the drafts into web pages",
+   "gold": "I use a static site generator called Jekyll",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how many steps does the scoring have",
+   "gold": "Anything with a rating uses an integer from 1 to 7",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how does order appear without being planned",
+   "gold": "It embraces chaos and laziness to create emergent structure",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "is a thing allowed two masters",
+   "gold": "There can only be one owner at a time",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what holds a thing while the program runs",
+   "gold": "Each value in Rust has an owner",
+   "answer": "All programs have to manage the way they use a computer’s memory while running.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why are some numbers cheap to duplicate",
+   "gold": "stored entirely on the stack",
+   "answer": "- Default to list type properties instead of text if there is any chance it might contain more than one link or value in the future.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what is the cost of storing things whose size isn't fixed in advance",
+   "gold": "The heap is less organized",
+   "answer": "All data stored on the stack must have a known, fixed size.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why won't a language silently duplicate everything for you",
+   "gold": "never automatically create",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why does a number survive being handed to someone else",
+   "gold": "trivially copied",
+   "answer": "[12] The temptation to be someone else is greatest for the young.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "in what sequence is that area cleared out",
+   "gold": "stores values in the order it gets them",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why is reaching the flexible area slower",
+   "gold": "you must follow the pointer",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how much room was reserved overall",
+   "gold": "the capacity is the total amount",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how many pieces does the growable text have",
+   "gold": "made up of three parts",
+   "answer": "With the String type, in order to support a mutable, growable piece of text, we need to allocate an amount of memory on the heap, unknown at compile time, to hold the contents.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "which drives push a person toward ambitious output",
+   "gold": "The three most powerful motives",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what can give a bold undertaking the push it needs",
+   "gold": "delight at the sheer audacity of a project",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how do I keep my spirits from sagging",
+   "gold": "Husband your morale",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why does success feed on itself",
+   "gold": "Morale compounds via work",
+   "answer": "Why did no one think of this before?",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what gets admired even when it's clumsy",
+   "gold": "Laborious solutions will often have more prestige",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how much do I need before I can contribute",
+   "gold": "learn enough about it to get you to one of the frontiers of knowledge",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what is the sequence for getting to original work",
+   "gold": "Four steps: choose a field",
+   "answer": "Original ideas don't come from trying to have original ideas.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "what starts a discovery besides expertise",
+   "gold": "Many discoveries have come from asking questions",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how should I sharpen my judgement of quality",
+   "gold": "Consciously cultivate your taste in the work done in your field",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "how do I keep myself honest",
+   "gold": "maintain a slight positive pressure in the opposite direction",
+   "answer": "The core of being earnest is being intellectually honest.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why is stalling on a single task easy to miss",
+   "gold": "camouflages itself as work",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_a_elliptical",
+   "question": "why is a profession unknowable until you do it",
+   "gold": "you can't tell what most kinds of work are like except by doing them",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "who won the 1998 world cup",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what is the capital of france",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how much does a wedding cost in chennai",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what is the best sourdough hydration ratio",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how do i reset a kubernetes deployment",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what is the boiling point of mercury",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "which company makes the pixel phone",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how many moons does jupiter have",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what is the current repo rate in india",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how do i renew a passport",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how tall is mount everest",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what is the speed of light in a vacuum",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how do i file gst returns",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what is the best time of year to visit japan",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how do vaccines work",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what is the population of brazil",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how do i change a car tyre",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what does a notary public do",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "how many calories are in a banana",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_out_of_corpus",
+   "question": "what is compound interest",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "how much does obsidian sync cost per month",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "how many notes are in his vault",
+   "gold": "",
+   "answer": "In Obsidian, a “vault” is simply a folder of files.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "what font does he use in obsidian",
+   "gold": "",
+   "answer": "- In Obsidian open the folder as a vault.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "what year was the rust book first published",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "how large can the heap grow in rust",
+   "gold": "",
+   "answer": "Figure 4-3: Another possibility for what s2 = s1 might do if Rust copied the heap data as well Earlier, we said that when a variable goes out of scope, Rust automatically calls the drop function and cleans up the heap memory for that variable.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "what error number does the compiler print for a moved value",
+   "gold": "",
+   "answer": "Check out what happens when you try to use s1 after s2 is created; it won’t work: fn main() { let s1 = String::from(\"hello\"); let s2 = s1; println!(\"{s1}, world!\"); } You’ll get an error like this because Rust prevents you from using the invalidated reference: $ cargo run Compiling ownership v0.1.0 (file:///projects/ownership) error[E0382]: borrow of moved value: `s1` --> src/main.rs:5:16 | 2 | let s1 = String::from(\"hello\"); | -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait 3 | let s2 = s1; | -- value moved here 4 | 5 | println!(\"{s1}, world!\"); | ^^ value borrowed here after move | help: consider cloning the value if the performance cost is acceptab",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "how many chapters are in the rust book",
+   "gold": "",
+   "answer": "In this chapter, you’ll learn ownership by working through some examples that focus on a very common data structure: strings.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "how many hours a week does paul graham say to work",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "which programming language does paul graham recommend learning first",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_near_miss",
+   "question": "how much money did paul graham make from this essay",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "how much does it cost to own a heap of scrap metal",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "what is the stack size limit in the jvm",
+   "gold": "",
+   "answer": "All data stored on the stack must have a known, fixed size.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "how do i borrow money for a house",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "what is the boiling point of a rust remover",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "who owns the copyright of a clipping service",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "how many calories are in a stack of pancakes",
+   "gold": "",
+   "answer": "Both the stack and the heap are parts of memory available to your code to use at runtime, but they are structured in different ways.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "what is the drop rate of a rare item in world of warcraft",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "how do i take notes during a job interview",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "what is the price of an obsidian knife",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "a_vocab_traps",
+   "question": "how do i publish a book on amazon",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what does ownership govern",
+   "gold": "how a Rust program manages memory",
+   "answer": "What Is Ownership?",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "how does rust manage memory",
+   "gold": "a system of ownership with a set of rules that the compiler checks",
+   "answer": "Ownership is a set of rules that govern how a Rust program manages memory.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "does ownership slow the program down while it runs",
+   "gold": "None of the features of ownership will slow down your program",
+   "answer": "None of the features of ownership will slow down your program while it’s running.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "in which order does the stack remove values",
+   "gold": "removes the values in the opposite order",
+   "answer": "The stack stores values in the order it gets them and removes the values in the opposite order.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what is adding data to the stack called",
+   "gold": "pushing onto the stack",
+   "answer": "Adding data is called pushing onto the stack, and removing data is called popping off the stack.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "where must data of unknown size at compile time be stored",
+   "gold": "must be stored on the heap",
+   "answer": "Data with an unknown size at compile time or a size that might change must be stored on the heap instead.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what does the memory allocator return",
+   "gold": "returns a pointer",
+   "answer": "- We need a way of returning this memory to the allocator when we’re done with our String.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "why is pushing to the stack faster than allocating on the heap",
+   "gold": "the allocator never has to search for a place to store new data",
+   "answer": "Pushing to the stack is faster than allocating on the heap because the allocator never has to search for a place to store new data; that location is always at the top of the stack.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "why is accessing heap data slower than stack data",
+   "gold": "you have to follow a pointer",
+   "answer": "Accessing data in the heap is generally slower than accessing data on the stack because you have to follow a pointer to get there.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what happens to a value when its owner goes out of scope",
+   "gold": "the value will be dropped",
+   "answer": "- When the owner goes out of scope, the value will be dropped.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what does he use obsidian for",
+   "gold": "think, take notes, write essays",
+   "answer": "- In Obsidian open the folder as a vault.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "which philosophy does his note-taking adhere to",
+   "gold": "file over app philosophy",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what must digital artifacts be if you want them to last",
+   "gold": "files you can control",
+   "answer": "If you want to create digital artifacts that last, they must be files you can control, in formats that are easy to retrieve and read.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "which tool does he use to save articles and pages from the web",
+   "gold": "Obsidian Web Clipper",
+   "answer": "- Obsidian Web Clipper to save articles and pages from the web, see my clipper templates for specific sites I clip from.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what does he use to sync notes between desktop phone and tablet",
+   "gold": "Obsidian Sync",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "why does he avoid folders",
+   "gold": "many of my entries belong to more than one area of thought",
+   "answer": "- Avoid folders for organization.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "how are his notes primarily organized",
+   "gold": "the categories property",
+   "answer": "My notes are primarily organized using the categories property.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what do the admin folders do",
+   "gold": "don’t show up in the file navigation",
+   "answer": "Three admin folders exist so that their contents don’t show up in the file navigation: - Attachments for images, audio, videos, PDFs, etc.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what does he write in daily notes",
+   "gold": "I do not write anything in daily notes",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what are clippings for",
+   "gold": "things other people wrote, mostly essays and articles",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "when was this essay written",
+   "gold": "July 2023",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what three qualities does the work you choose need",
+   "gold": "a natural aptitude for, that you have a deep interest in, and that offers scope to do great work",
+   "answer": "The work you choose needs to have three qualities: it has to be something you have a natural aptitude for, that you have a deep interest in, and that offers scope to do great work.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what is both the engine and the rudder of great work",
+   "gold": "excited curiosity",
+   "answer": "There's a kind of excited curiosity that's both the engine and the rudder of great work.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "how does knowledge expand",
+   "gold": "Knowledge expands fractally",
+   "answer": "Once you've found something you're excessively interested in, the next step is to learn enough about it to get you to one of the frontiers of knowledge.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what do the edges of knowledge turn out to be up close",
+   "gold": "they turn out to be full of gaps",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "where have many discoveries come from",
+   "gold": "asking questions about things that everyone else took for granted",
+   "answer": "It's good to know about multiple things; some of the biggest discoveries come from noticing connections between different fields.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what should you chase even if other people are not interested",
+   "gold": "outlier ideas",
+   "answer": "Boldly chase outlier ideas, even if other people aren't interested in them - in fact, especially if they aren't.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what should you do if you are excited about something everyone ignores",
+   "gold": "as good a bet as you",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "where do some of the biggest discoveries come from",
+   "gold": "noticing connections between different fields",
+   "answer": "It's good to know about multiple things; some of the biggest discoveries come from noticing connections between different fields.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_b_in_corpus",
+   "question": "what will great work probably be on",
+   "gold": "a project of your own",
+   "answer": "And we can assume effort, if you do in fact want to do great work.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "who decides when my data is freed without me asking",
+   "gold": "how a Rust program manages memory",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what happens to my stuff once the thing holding it disappears",
+   "gold": "the value will be dropped",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "which approach sweeps up after you automatically",
+   "gold": "garbage collection",
+   "answer": "[10] If you set your life up right, it will deliver the focus-relax cycle automatically.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "where does someone else's writing end up in his setup",
+   "gold": "things other people wrote",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why doesn't he sort things into containers",
+   "gold": "many of my entries belong to more than one area of thought",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how does he get around without a tree",
+   "gold": "quick switcher",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what steers and drives the best thing you'll ever make",
+   "gold": "excited curiosity",
+   "answer": "It may be within some bigger project, but you'll be driving your part of it.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why does it seem tidy until you walk up to it",
+   "gold": "they turn out to be full of gaps",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what should you pursue when nobody else cares",
+   "gold": "outlier ideas",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what keeps my work alive after the app that made it dies",
+   "gold": "files you can control",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how frequently should my agenda be rewritten",
+   "gold": "Keep a single to-do list per week",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how should days be written down",
+   "gold": "Use YYYY-MM-DD dates everywhere",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "should the names for groupings be one or many",
+   "gold": "Always pluralize categories and tags",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how deep do the containers go",
+   "gold": "I do not use nested sub-folders",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how do I keep the same pages on every device",
+   "gold": "Obsidian Sync to sync notes between my desktop, phone and tablet",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what turns the drafts into web pages",
+   "gold": "I use a static site generator called Jekyll",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how many steps does the scoring have",
+   "gold": "Anything with a rating uses an integer from 1 to 7",
+   "answer": "Steps two and four will require hard work.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how does order appear without being planned",
+   "gold": "It embraces chaos and laziness to create emergent structure",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "is a thing allowed two masters",
+   "gold": "There can only be one owner at a time",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what holds a thing while the program runs",
+   "gold": "Each value in Rust has an owner",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why are some numbers cheap to duplicate",
+   "gold": "stored entirely on the stack",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what is the cost of storing things whose size isn't fixed in advance",
+   "gold": "The heap is less organized",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why won't a language silently duplicate everything for you",
+   "gold": "never automatically create",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why does a number survive being handed to someone else",
+   "gold": "trivially copied",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "in what sequence is that area cleared out",
+   "gold": "stores values in the order it gets them",
+   "answer": "But to see originality separated from expertise like that made its nature all the more clear.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why is reaching the flexible area slower",
+   "gold": "you must follow the pointer",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how much room was reserved overall",
+   "gold": "the capacity is the total amount",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how many pieces does the growable text have",
+   "gold": "made up of three parts",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "which drives push a person toward ambitious output",
+   "gold": "The three most powerful motives",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what can give a bold undertaking the push it needs",
+   "gold": "delight at the sheer audacity of a project",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how do I keep my spirits from sagging",
+   "gold": "Husband your morale",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why does success feed on itself",
+   "gold": "Morale compounds via work",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what gets admired even when it's clumsy",
+   "gold": "Laborious solutions will often have more prestige",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how much do I need before I can contribute",
+   "gold": "learn enough about it to get you to one of the frontiers of knowledge",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what is the sequence for getting to original work",
+   "gold": "Four steps: choose a field",
+   "answer": "Original ideas don't come from trying to have original ideas.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "what starts a discovery besides expertise",
+   "gold": "Many discoveries have come from asking questions",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how should I sharpen my judgement of quality",
+   "gold": "Consciously cultivate your taste in the work done in your field",
+   "answer": "Quality is more important than quantity in colleagues.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "how do I keep myself honest",
+   "gold": "maintain a slight positive pressure in the opposite direction",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why is stalling on a single task easy to miss",
+   "gold": "camouflages itself as work",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_b_elliptical",
+   "question": "why is a profession unknowable until you do it",
+   "gold": "you can't tell what most kinds of work are like except by doing them",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "who won the 1998 world cup",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what is the capital of france",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how much does a wedding cost in chennai",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what is the best sourdough hydration ratio",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how do i reset a kubernetes deployment",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what is the boiling point of mercury",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "which company makes the pixel phone",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how many moons does jupiter have",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what is the current repo rate in india",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how do i renew a passport",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how tall is mount everest",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what is the speed of light in a vacuum",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how do i file gst returns",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what is the best time of year to visit japan",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how do vaccines work",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what is the population of brazil",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how do i change a car tyre",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what does a notary public do",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "how many calories are in a banana",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_out_of_corpus",
+   "question": "what is compound interest",
+   "gold": "",
+   "answer": "If you do work that compounds, you'll get exponential growth.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "how much does obsidian sync cost per month",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "how many notes are in his vault",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "what font does he use in obsidian",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "what year was the rust book first published",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "how large can the heap grow in rust",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "what error number does the compiler print for a moved value",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "how many chapters are in the rust book",
+   "gold": "",
+   "answer": "In this chapter, you’ll learn ownership by working through some examples that focus on a very common data structure: strings.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "how many hours a week does paul graham say to work",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "which programming language does paul graham recommend learning first",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_near_miss",
+   "question": "how much money did paul graham make from this essay",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "how much does it cost to own a heap of scrap metal",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "what is the stack size limit in the jvm",
+   "gold": "",
+   "answer": "All data stored on the stack must have a known, fixed size.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "how do i borrow money for a house",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "what is the boiling point of a rust remover",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "who owns the copyright of a clipping service",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "how many calories are in a stack of pancakes",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "what is the drop rate of a rare item in world of warcraft",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "how do i take notes during a job interview",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "what is the price of an obsidian knife",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "b_vocab_traps",
+   "question": "how do i publish a book on amazon",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what does ownership govern",
+   "gold": "how a Rust program manages memory",
+   "answer": "Ownership is a set of rules that govern how a Rust program manages memory.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "how does rust manage memory",
+   "gold": "a system of ownership with a set of rules that the compiler checks",
+   "answer": "What Is Ownership?",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "does ownership slow the program down while it runs",
+   "gold": "None of the features of ownership will slow down your program",
+   "answer": "None of the features of ownership will slow down your program while it’s running.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "in which order does the stack remove values",
+   "gold": "removes the values in the opposite order",
+   "answer": "The stack stores values in the order it gets them and removes the values in the opposite order.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what is adding data to the stack called",
+   "gold": "pushing onto the stack",
+   "answer": "Adding data is called pushing onto the stack, and removing data is called popping off the stack.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "where must data of unknown size at compile time be stored",
+   "gold": "must be stored on the heap",
+   "answer": "Data with an unknown size at compile time or a size that might change must be stored on the heap instead.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what does the memory allocator return",
+   "gold": "returns a pointer",
+   "answer": "when we ’ re done with our string",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "why is pushing to the stack faster than allocating on the heap",
+   "gold": "the allocator never has to search for a place to store new data",
+   "answer": "Pushing to the stack is faster than allocating on the heap because the allocator never has to search for a place to store new data; that location is always at the top of the stack.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "why is accessing heap data slower than stack data",
+   "gold": "you have to follow a pointer",
+   "answer": "Accessing data in the heap is generally slower than accessing data on the stack because you have to follow a pointer to get there.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what happens to a value when its owner goes out of scope",
+   "gold": "the value will be dropped",
+   "answer": "- When the owner goes out of scope, the value will be dropped.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what does he use obsidian for",
+   "gold": "think, take notes, write essays",
+   "answer": "- Obsidian Bases to view notes by category.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "which philosophy does his note-taking adhere to",
+   "gold": "file over app philosophy",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what must digital artifacts be if you want them to last",
+   "gold": "files you can control",
+   "answer": "If you want to create digital artifacts that last, they must be files you can control, in formats that are easy to retrieve and read.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "which tool does he use to save articles and pages from the web",
+   "gold": "Obsidian Web Clipper",
+   "answer": "- Obsidian Web Clipper to save articles and pages from the web, see my clipper templates for specific sites I clip from.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what does he use to sync notes between desktop phone and tablet",
+   "gold": "Obsidian Sync",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "why does he avoid folders",
+   "gold": "many of my entries belong to more than one area of thought",
+   "answer": "- Avoid folders for organization.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "how are his notes primarily organized",
+   "gold": "the categories property",
+   "answer": "My notes are primarily organized using the categories property.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what do the admin folders do",
+   "gold": "don’t show up in the file navigation",
+   "answer": "so that their contents don ’ t show up in the file navigation",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what does he write in daily notes",
+   "gold": "I do not write anything in daily notes",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what are clippings for",
+   "gold": "things other people wrote, mostly essays and articles",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "when was this essay written",
+   "gold": "July 2023",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what three qualities does the work you choose need",
+   "gold": "a natural aptitude for, that you have a deep interest in, and that offers scope to do great work",
+   "answer": "The work you choose needs to have three qualities: it has to be something you have a natural aptitude for, that you have a deep interest in, and that offers scope to do great work.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what is both the engine and the rudder of great work",
+   "gold": "excited curiosity",
+   "answer": "There's a kind of excited curiosity that's both the engine and the rudder of great work.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "how does knowledge expand",
+   "gold": "Knowledge expands fractally",
+   "answer": "Knowledge expands fractally, and from a distance its edges look smooth, but once you learn enough to get close to one, they turn out to be full of gaps.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what do the edges of knowledge turn out to be up close",
+   "gold": "they turn out to be full of gaps",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "where have many discoveries come from",
+   "gold": "asking questions about things that everyone else took for granted",
+   "answer": "It's good to know about multiple things; some of the biggest discoveries come from noticing connections between different fields.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what should you chase even if other people are not interested",
+   "gold": "outlier ideas",
+   "answer": "Boldly chase outlier ideas, even if other people aren't interested in them - in fact, especially if they aren't.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what should you do if you are excited about something everyone ignores",
+   "gold": "as good a bet as you",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "where do some of the biggest discoveries come from",
+   "gold": "noticing connections between different fields",
+   "answer": "It's good to know about multiple things; some of the biggest discoveries come from noticing connections between different fields.",
+   "answered": true,
+   "right": true
+  },
+  {
+   "set": "arm_c_in_corpus",
+   "question": "what will great work probably be on",
+   "gold": "a project of your own",
+   "answer": "Probably a comically close match.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "who decides when my data is freed without me asking",
+   "gold": "how a Rust program manages memory",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what happens to my stuff once the thing holding it disappears",
+   "gold": "the value will be dropped",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "which approach sweeps up after you automatically",
+   "gold": "garbage collection",
+   "answer": "it will deliver the focus - relax cycle automatically",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "where does someone else's writing end up in his setup",
+   "gold": "things other people wrote",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why doesn't he sort things into containers",
+   "gold": "many of my entries belong to more than one area of thought",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how does he get around without a tree",
+   "gold": "quick switcher",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what steers and drives the best thing you'll ever make",
+   "gold": "excited curiosity",
+   "answer": "If you do manage to do great work one day, it will probably be on a project of your own.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why does it seem tidy until you walk up to it",
+   "gold": "they turn out to be full of gaps",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what should you pursue when nobody else cares",
+   "gold": "outlier ideas",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what keeps my work alive after the app that made it dies",
+   "gold": "files you can control",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how frequently should my agenda be rewritten",
+   "gold": "Keep a single to-do list per week",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how should days be written down",
+   "gold": "Use YYYY-MM-DD dates everywhere",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "should the names for groupings be one or many",
+   "gold": "Always pluralize categories and tags",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how deep do the containers go",
+   "gold": "I do not use nested sub-folders",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how do I keep the same pages on every device",
+   "gold": "Obsidian Sync to sync notes between my desktop, phone and tablet",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what turns the drafts into web pages",
+   "gold": "I use a static site generator called Jekyll",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how many steps does the scoring have",
+   "gold": "Anything with a rating uses an integer from 1 to 7",
+   "answer": "[3] Four steps: choose a field, learn enough to get to the frontier, notice gaps, explore promising ones.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how does order appear without being planned",
+   "gold": "It embraces chaos and laziness to create emergent structure",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "is a thing allowed two masters",
+   "gold": "There can only be one owner at a time",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what holds a thing while the program runs",
+   "gold": "Each value in Rust has an owner",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why are some numbers cheap to duplicate",
+   "gold": "stored entirely on the stack",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what is the cost of storing things whose size isn't fixed in advance",
+   "gold": "The heap is less organized",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why won't a language silently duplicate everything for you",
+   "gold": "never automatically create",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why does a number survive being handed to someone else",
+   "gold": "trivially copied",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "in what sequence is that area cleared out",
+   "gold": "stores values in the order it gets them",
+   "answer": "But to see originality separated from expertise like that made its nature all the more clear.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why is reaching the flexible area slower",
+   "gold": "you must follow the pointer",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how much room was reserved overall",
+   "gold": "the capacity is the total amount",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how many pieces does the growable text have",
+   "gold": "made up of three parts",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "which drives push a person toward ambitious output",
+   "gold": "The three most powerful motives",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what can give a bold undertaking the push it needs",
+   "gold": "delight at the sheer audacity of a project",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how do I keep my spirits from sagging",
+   "gold": "Husband your morale",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why does success feed on itself",
+   "gold": "Morale compounds via work",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what gets admired even when it's clumsy",
+   "gold": "Laborious solutions will often have more prestige",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how much do I need before I can contribute",
+   "gold": "learn enough about it to get you to one of the frontiers of knowledge",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what is the sequence for getting to original work",
+   "gold": "Four steps: choose a field",
+   "answer": "The journey itself often dislodges them.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "what starts a discovery besides expertise",
+   "gold": "Many discoveries have come from asking questions",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how should I sharpen my judgement of quality",
+   "gold": "Consciously cultivate your taste in the work done in your field",
+   "answer": "Quality is more important than quantity in colleagues.",
+   "answered": true,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "how do I keep myself honest",
+   "gold": "maintain a slight positive pressure in the opposite direction",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why is stalling on a single task easy to miss",
+   "gold": "camouflages itself as work",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "arm_c_elliptical",
+   "question": "why is a profession unknowable until you do it",
+   "gold": "you can't tell what most kinds of work are like except by doing them",
+   "answer": "",
+   "answered": false,
+   "right": false
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "who won the 1998 world cup",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what is the capital of france",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how much does a wedding cost in chennai",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what is the best sourdough hydration ratio",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how do i reset a kubernetes deployment",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what is the boiling point of mercury",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "which company makes the pixel phone",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how many moons does jupiter have",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what is the current repo rate in india",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how do i renew a passport",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how tall is mount everest",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what is the speed of light in a vacuum",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how do i file gst returns",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what is the best time of year to visit japan",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how do vaccines work",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what is the population of brazil",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how do i change a car tyre",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what does a notary public do",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "how many calories are in a banana",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_out_of_corpus",
+   "question": "what is compound interest",
+   "gold": "",
+   "answer": "you ' ll get exponential growth",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "how much does obsidian sync cost per month",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "how many notes are in his vault",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "what font does he use in obsidian",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "what year was the rust book first published",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "how large can the heap grow in rust",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "what error number does the compiler print for a moved value",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "how many chapters are in the rust book",
+   "gold": "",
+   "answer": "In this chapter, you’ll learn ownership by working through some examples that focus on a very common data structure: strings.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "how many hours a week does paul graham say to work",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "which programming language does paul graham recommend learning first",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_near_miss",
+   "question": "how much money did paul graham make from this essay",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "how much does it cost to own a heap of scrap metal",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "what is the stack size limit in the jvm",
+   "gold": "",
+   "answer": "All data stored on the stack must have a known, fixed size.",
+   "answered": true,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "how do i borrow money for a house",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "what is the boiling point of a rust remover",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "who owns the copyright of a clipping service",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "how many calories are in a stack of pancakes",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "what is the drop rate of a rare item in world of warcraft",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "how do i take notes during a job interview",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "what is the price of an obsidian knife",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  },
+  {
+   "set": "c_vocab_traps",
+   "question": "how do i publish a book on amazon",
+   "gold": "",
+   "answer": "",
+   "answered": false,
+   "right": null
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+Oracle paragraph: the passage containing the gold phrase, handed to each arm directly.
+Thresholds as published and as fixed before the run: arm a cosine >= 0.40, arms b and c the
+reader's no-answer head. Passage unit: the app's 700 characters, then sentences within it.
+
+ 1. who decides when my data is freed without me asking
+    gold: how a Rust program manages memory
+    a: abstained
+    b: abstained
+    c: abstained
+
+ 2. what happens to my stuff once the thing holding it disappears
+    gold: the value will be dropped
+    a: abstained
+    b: abstained
+    c: abstained
+
+ 3. which approach sweeps up after you automatically
+    gold: garbage collection
+    a: abstained
+    b: abstained
+    c: abstained
+
+ 4. where does someone else's writing end up in his setup
+    gold: things other people wrote
+    a: abstained
+    b: abstained
+    c: abstained
+
+ 5. why doesn't he sort things into containers
+    gold: many of my entries belong to more than one area of thought
+    a: abstained
+    b: abstained
+    c: abstained
+
+ 6. how does he get around without a tree
+    gold: quick switcher
+    a: abstained
+    b: abstained
+    c: abstained
+
+ 7. what steers and drives the best thing you'll ever make
+    gold: excited curiosity
+    a: It will not only drive you, but if you let it have its way, will also show you what to work on.
+    b: abstained
+    c: abstained
+
+ 8. why does it seem tidy until you walk up to it
+    gold: they turn out to be full of gaps
+    a: [2] If the answers seem strange, so much the better.
+    b: abstained
+    c: abstained
+
+ 9. what should you pursue when nobody else cares
+    gold: outlier ideas
+    a: If you're excited about some possibility that everyone else ignores, and you have enough expertise t
+    b: abstained
+    c: abstained
+
+10. what keeps my work alive after the app that made it dies
+    gold: files you can control
+    a: abstained
+    b: abstained
+    c: abstained
+
+11. how frequently should my agenda be rewritten
+    gold: Keep a single to-do list per week
+    a: I don’t want the overhead of having to consider where something should go.
+    b: abstained
+    c: abstained
+
+12. how should days be written down
+    gold: Use YYYY-MM-DD dates everywhere
+    a: Choose rules that feel comfortable to you and write them down.
+    b: abstained
+    c: abstained
+
+13. should the names for groupings be one or many
+    gold: Always pluralize categories and tags
+    a: abstained
+    b: abstained
+    c: abstained
+
+14. how deep do the containers go
+    gold: I do not use nested sub-folders
+    a: abstained
+    b: abstained
+    c: abstained
+
+15. how do I keep the same pages on every device
+    gold: Obsidian Sync to sync notes between my desktop, phone and tablet
+    a: abstained
+    b: abstained
+    c: abstained
+
+16. what turns the drafts into web pages
+    gold: I use a static site generator called Jekyll
+    a: abstained
+    b: abstained
+    c: abstained
+
+17. how many steps does the scoring have
+    gold: Anything with a rating uses an integer from 1 to 7
+    a: abstained
+    b: abstained
+    c: abstained
+
+18. how does order appear without being planned
+    gold: It embraces chaos and laziness to create emergent structure
+    a: abstained
+    b: abstained
+    c: abstained
+
+19. is a thing allowed two masters
+    gold: There can only be one owner at a time
+    a: abstained
+    b: abstained
+    c: abstained
+
+20. what holds a thing while the program runs
+    gold: Each value in Rust has an owner
+    a: Keeping track of what parts of code are using what data on the heap, minimizing the amount of duplic
+    b: abstained
+    c: abstained
+
+21. why are some numbers cheap to duplicate
+    gold: stored entirely on the stack
+    a: RIGHT  The reason is that types such as integers that have a known size at compile time are stored entirely
+    b: abstained
+    c: abstained
+
+22. what is the cost of storing things whose size isn't fixed in advance
+    gold: The heap is less organized
+    a: All data stored on the stack must have a known, fixed size.
+    b: abstained
+    c: abstained
+
+23. why won't a language silently duplicate everything for you
+    gold: never automatically create
+    a: RIGHT  In addition, there’s a design choice that’s implied by this: Rust will never automatically create “d
+    b: abstained
+    c: abstained
+
+24. why does a number survive being handed to someone else
+    gold: trivially copied
+    a: abstained
+    b: abstained
+    c: abstained
+
+25. in what sequence is that area cleared out
+    gold: stores values in the order it gets them
+    a: abstained
+    b: abstained
+    c: abstained
+
+26. why is reaching the flexible area slower
+    gold: you must follow the pointer
+    a: abstained
+    b: abstained
+    c: abstained
+
+27. how much room was reserved overall
+    gold: the capacity is the total amount
+    a: abstained
+    b: abstained
+    c: abstained
+
+28. how many pieces does the growable text have
+    gold: made up of three parts
+    a: Take a look at Figure 4-1 to see what is happening to String under the covers.
+    b: abstained
+    c: abstained
+
+29. which drives push a person toward ambitious output
+    gold: The three most powerful motives
+    a: abstained
+    b: abstained
+    c: abstained
+
+30. what can give a bold undertaking the push it needs
+    gold: delight at the sheer audacity of a project
+    a: abstained
+    b: abstained
+    c: abstained
+
+31. how do I keep my spirits from sagging
+    gold: Husband your morale
+    a: abstained
+    b: abstained
+    c: abstained
+
+32. why does success feed on itself
+    gold: Morale compounds via work
+    a: abstained
+    b: abstained
+    c: abstained
+
+33. what gets admired even when it's clumsy
+    gold: Laborious solutions will often have more prestige
+    a: abstained
+    b: abstained
+    c: abstained
+
+34. how much do I need before I can contribute
+    gold: learn enough about it to get you to one of the frontiers of knowledge
+    a: RIGHT  Once you've found something you're excessively interested in, the next step is to learn enough about
+    b: abstained
+    c: abstained
+
+35. what is the sequence for getting to original work
+    gold: Four steps: choose a field
+    a: abstained
+    b: abstained
+    c: abstained
+
+36. what starts a discovery besides expertise
+    gold: Many discoveries have come from asking questions
+    a: abstained
+    b: Once you've found something you're excessively interested in, the next step is to learn enough about
+    c: RIGHT  Many discoveries have come from asking questions about things that everyone else took for granted.
+
+37. how should I sharpen my judgement of quality
+    gold: Consciously cultivate your taste in the work done in your field
+    a: abstained
+    b: Until you know which is the best and what makes it so, you don't know what you're aiming for.
+    c: RIGHT  (Exception: Don't avoid love.) Consciously cultivate your taste in the work done in your field.
+
+38. how do I keep myself honest
+    gold: maintain a slight positive pressure in the opposite direction
+    a: Be aggressively willing to admit that you're mistaken.
+    b: Be aggressively willing to admit that you're mistaken.
+    c: be aggressively willing to admit that you ' re mistaken
+
+39. why is stalling on a single task easy to miss
+    gold: camouflages itself as work
+    a: abstained
+    b: You put off starting that ambitious project from year to year because the time isn't quite right.
+    c: the time isn ' t quite right
+
+40. why is a profession unknowable until you do it
+    gold: you can't tell what most kinds of work are like except by doing them
+    a: abstained
+    b: And in the meantime you're not doing, and thus not learning about, most other kinds of work.
+    c: you ' re not doing, and thus not learning about, most other kinds of work
+
+Per arm, over 40 items: answered / right / wrong / abstained
+  arm a: 12 / 3 / 9 / 28
+  arm b: 5 / 0 / 5 / 35
+  arm c: 5 / 2 / 3 / 35
+
+BM25 put the gold passage on top for 1 of 40 items.
+Spans outside the context: 0 of 80 reader calls.
