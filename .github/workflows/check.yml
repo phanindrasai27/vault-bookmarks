@@ -16,6 +16,15 @@ jobs:
           java-version: '17'
       - name: Build debug APK and run local unit tests
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Render the screens
+        run: ./gradlew --no-daemon :app:testDebugUnitTest --tests "dev.vaultbookmarks.app.ScreenshotTest"
+      - name: Upload the renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vault-bookmarks-screens
+          path: /tmp/shots/*.png
+          if-no-files-found: error
 
   report-pdf:
     # 22.04 because wkhtmltopdf, which the render script needs, has no installation candidate on 24.04.
