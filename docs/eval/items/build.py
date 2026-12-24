@@ -1,4 +1,4 @@
-import re, json
+import re, json, os
 from data_a3 import A
 from data_b2 import B
 from patch import EXTRA, OVERRIDE
@@ -65,4 +65,8 @@ print("B n-sent min/max:", min(i["n"] for i in B), max(i["n"] for i in B))
 from collections import Counter
 print("A hist:", sorted(Counter(i["pos"] for i in A).items()))
 print("B hist:", sorted(Counter(i["pos"] for i in B).items()))
-json.dump({"A": A, "B": B}, open("items.json", "w"), indent=1)
+# Written beside this script rather than into the current directory, for the reason given at
+# the top of render.py: a generator that depends on where it was called from writes a plausible
+# artefact in the wrong place and says nothing.
+HERE = os.path.dirname(os.path.abspath(__file__))
+json.dump({"A": A, "B": B}, open(os.path.join(HERE, "items.json"), "w"), indent=1)
