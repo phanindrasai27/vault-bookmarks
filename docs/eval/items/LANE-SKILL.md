@@ -6,7 +6,7 @@ This is the honest list: what this lane can do, how each claim is proved, what i
 
 ## The job
 
-Write question sets for the study blind: the author has not read the study, its results, or its coverage analysis, and does not look at `docs/eval` in `phanindrasai27/truffle` or any sibling repo. The deliverable is one markdown file per request, with the items, the recorded sentence positions, per-item uncertainty notes, and a method statement that makes the work auditable without the author in the room.
+Write question sets for the study blind: the author has not read the study, its results, or its coverage analysis. Nothing enforced that separation: the instruction meant to enforce it named a repository that does not exist, so the independence rests on this record and on a separate workspace, not on a barrier. The deliverable is one markdown file per request, with the items, the recorded sentence positions, per-item uncertainty notes, and a method statement that makes the work auditable without the author in the room.
 
 ## What I can do, and the proof for each
 

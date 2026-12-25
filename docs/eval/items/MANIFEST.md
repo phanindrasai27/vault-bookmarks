@@ -16,9 +16,33 @@ The set the lane was first asked for, 20 to 30 elliptical-question items each wi
 
 ## Blindness, stated plainly
 
-The lane never opened the study, its results, its coverage analysis, any file under `docs/eval` in `phanindrasai27/truffle` or any sibling repo, and never searched the web for it. Nothing was read from the repository at all.
+The lane never opened the study, its results, its coverage analysis, or any of its files, and never searched the web for it. Nothing enforced that separation: the instruction meant to enforce it named a repository that does not exist, so the independence rests on this record and on a separate workspace, not on a barrier.
 
 One qualification, because it matters for how these files can be used: study findings arrived in the hub's messages, after both sets had been written and delivered. Those messages described results, counts and a replication. The questions and the answers predate them and were not changed by them: what was revised afterwards was the wording of fourteen Set A answering sentences, to remove the question's own vocabulary, and `revlog.md` records what that did to retrievability - items at rank 1 under all three measures fell from 14 of 32 to 0 of 32, and items at rank 1 under none rose from 10 of 32 to 21 of 32. That is a real movement in the instrument's central measurement, not a surface change, and it happened after the findings arrived. The lane was no longer blind from that point onward, and anything written after it should be read with that in mind.
+
+**A correction, 25 December 2026.** The sentence above, and the method statement in `items.md`,
+named the study's repository as `phanindrasai27/truffle`. No repository of that name exists, public
+or private, and GitHub redirects nothing from it, so it was never a renamed repository either. The
+study is in `phanindrasai27/vault-bookmarks`, and the files the sentence refers to are `docs/eval/`
+in that repository. The name came from the brief this lane was given and was copied into its method
+statement, and it was wrong in both places. The five files that carried the name no longer restate a prohibition that bound nothing; each
+now says what the record supports, in the same words, and this manifest carries the correction in
+full. Nothing else about the claim has changed.
+
+What the error does cost is the guard rather than the claim. A prohibition that names a repository
+which does not exist does not prohibit the repository that holds the study, so the lane's
+independence rests on its own account and on its having worked in a separate workspace, not on a
+barrier that would have stopped it.
+
+What the independence does rest on, since a guard that does not exist is not the whole account: the
+lane worked in its own workspace, with its own files, and produced the two sets there before any
+finding reached it; its record states that it never opened the study, and that record was written
+before it knew what the study had found; and the one change made to the sets afterwards, the
+rewording of fourteen Set A answering sentences to strip the question's own vocabulary, is recorded
+item by item in `revlog.md` with what it did to retrievability, rather than being discovered by a
+reader. The sets are weaker evidence than an enforced barrier would have made them and they are
+stronger than an unqualified claim would have been, and anyone reading them cold should weigh both
+halves.
 
 ## Where it is
 
