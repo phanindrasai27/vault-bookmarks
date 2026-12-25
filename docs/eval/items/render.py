@@ -39,7 +39,7 @@ w("Written 23 December 2026 for the elliptical-questions research lane. One file
 w("")
 w("## Provenance and independence")
 w("")
-w("- I did not open the existing study, its results, or its coverage analysis. I did not read any file under `docs/eval` in `github.com/phanindrasai27/truffle` or in any sibling repo, and I did not search the web for the study. Everything below comes from topics I already had in mind.")
+w("- I did not open the existing study, its results, or its coverage analysis, and I did not search the web for it. Nothing enforced that separation: the instruction meant to enforce it named a repository that does not exist, so the independence rests on this record and on a separate workspace, not on a barrier. Everything below comes from topics I already had in mind.")
 w("- No benchmark was reused. Every paragraph, question and note here was written for this file. Nothing is copied or paraphrased from a passage I have seen in a benchmark.")
 w("- On the correction: the first brief told me the construction rule for the question type. I had not written any items when the correction arrived, so nothing below is a rebuild of that description, and nothing below is an edit of it either. Both sets come only from the two descriptions in the corrected brief, written in the order given, Set A first.")
 w("- Set A was written in one pass with only the ordinary comprehension task in mind. I did not think about what would make an item hard, did not choose distractors, and did not plan where the answering sentence would fall. Positions were then measured, not typed: a script locates the stored answering sentence in its paragraph and reports its index. The same script checks that every recorded sentence appears verbatim in its paragraph.")
