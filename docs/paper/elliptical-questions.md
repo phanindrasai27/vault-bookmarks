@@ -39,10 +39,15 @@ number, Ushno's 41.4%.
 
 ## 1. Why the cheap gate is worth measuring
 
-A local assistant over a folder of documents fails in two ways: it answers what the documents cannot
-support, and it cites the right document while returning the wrong sentence. The first failure is a
-gate, and the gate has to run on a phone with no network. Lexical coverage is the obvious candidate:
-it is a set intersection, it costs microseconds, and it needs no model.
+There are two ways a local assistant over a folder of documents goes wrong, and only one of them is
+about search. It can retrieve the right page and still come back with a sentence from that page that
+does not answer the question; that failure belongs to the reader and to the sentence it picks, and
+Ushno (2026) measures it and puts it in his title. The other failure is settled before any passage is
+read: whether to answer at all. This report is about the second, and about the cheapest thing that
+could decide it.
+
+Whatever decides it has to run on a phone with no network, which rules out a model call. Lexical
+coverage is the obvious candidate: a set intersection, microseconds, no model.
 
 The intuition behind it is that a question phrased in the corpus's own words is answerable from the
 corpus, and a question phrased in the asker's own words is the hard case. The measurement below is
@@ -687,15 +692,19 @@ the one this section was written to test and the one the run supports.
 
 Our first comparison was ours at 73.9% against a published 41.4%, and it was wrong: their figure came
 from 29 answered questions on a different corpus with different questions. The 41.4% is Ushno (2026): 12
-of the 29 questions that study answered returned the sentence containing the gold phrase, under the same
-frozen threshold of T = 0.40 this report uses for its arm a, on 120-word chunks and the same embedding
-model.
+of the 29 questions that study answered met his secondary measure, which his paper states as questions
+that "returned the sentence containing the gold phrase", under the same frozen threshold of T = 0.40
+this report uses for its arm a, on 120-word chunks and the same embedding model.
 
-The obvious correction, that 41.4% is a property of their corpus, is also wrong. With their own retrieval
-on our corpus their method reaches 35.7% conditional and 33.3% end-to-end, and 41.4% sits inside that
-interval, so the method transfers. What changed the number was the chunk: their 120-word window against
-our 700-character BM25 paragraph. On identical chunks the two methods are indistinguishable, 17/23
-against 16/23, disagreeing on 9 of 30 and splitting 5 to 4 in their favour.
+The obvious correction, that 41.4% is a property of their corpus, is also wrong. With their own
+retrieval on our corpus their method reaches 35.7% conditional and 33.3% end-to-end, and 41.4%
+sits inside that interval, so the method transfers. That conclusion rests on a reimplementation
+and not on their code: Ushno released the paper and nothing else, so his corpus, battery and
+pre-registration commit are not available to run against, and the arm's faithfulness is argued
+from how it behaves on this report's battery rather than checked against his setup. What changed
+the number was the chunk: their 120-word window against our 700-character BM25 paragraph. On
+identical chunks the two methods are indistinguishable, 17/23 against 16/23, disagreeing on 9 of
+30 and splitting 5 to 4 in their favour.
 
 | arm | coverage | conditional accuracy | end-to-end | refused: out / near / traps |
 | --- | --- | --- | --- | --- |
