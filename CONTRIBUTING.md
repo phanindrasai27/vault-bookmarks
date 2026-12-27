@@ -24,7 +24,16 @@ build.
 ```bash
 ./gradlew testDebugUnitTest   # the JVM suite
 ./gradlew assembleDebug       # the debug APK
+./gradlew :app:testDebugUnitTest --tests "dev.vaultbookmarks.app.ScreenshotTest"   # render the screens
 ```
+
+The third command makes the screenshot a UI pull request asks for. It is the same render CI runs
+in the `unit-tests` job: `ScreenshotTest` draws the screens on the JVM from invented seed notes,
+so no device and no real vault are involved. The PNGs land in `/tmp/shots/` (`01-today.png`,
+`02-library.png`, and so on), outside the repository, and CI uploads that folder as the
+`vault-bookmarks-screens` artifact. Attach the relevant PNG to the pull request. Do not commit
+the renders from a normal run; copy one into `docs/screens/`, keeping its name, only when the
+README image itself should change.
 
 CI runs three jobs on every push and pull request (`.github/workflows/check.yml`):
 
