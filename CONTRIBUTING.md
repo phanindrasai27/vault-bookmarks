@@ -8,6 +8,18 @@ mirrored as Markdown notes into a GitHub repository you own.
 JDK 17 and Android SDK Platform 35 (`compileSdk 35`, `minSdk 26`). Gradle 8.10.2 comes from the
 wrapper, so nothing else needs installing.
 
+Before running Gradle, point `JAVA_HOME` at your JDK 17 installation and put its `bin` directory
+first on `PATH`. In a macOS or Linux shell, for example:
+
+```sh
+export JAVA_HOME=/path/to/jdk-17
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+```
+
+The version output should report `17`. On Windows, set `JAVA_HOME` to the JDK 17 directory and add
+`%JAVA_HOME%\bin` first on `Path`. In Android Studio, select JDK 17 as the Gradle JDK.
+
 ```bash
 git clone https://github.com/phanindrasai27/vault-bookmarks.git
 cd vault-bookmarks
