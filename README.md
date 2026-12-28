@@ -4,6 +4,8 @@ Vault Bookmarks is an Android app for keeping what you share. A link, a page, a 
 
 It was built for one person's phone, on Android 8.0 and up, and it ships as source you build yourself.
 
+Vault Bookmarks is one of eight repositories in the same set. If you came for the retrieval and evaluation tools rather than a phone app, [Where to start](https://github.com/phanindrasai27/evidence) says what each one answers.
+
 ## Install
 
 There is no Play Store listing and no release APK. Build it (see [Build](#build)) and install the debug APK:
