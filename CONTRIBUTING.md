@@ -3,6 +3,8 @@
 Vault Bookmarks is an Android app: share anything and it is saved, searchable on the phone, and
 mirrored as Markdown notes into a GitHub repository you own.
 
+**Where to start.** The open asks across this family, each with the command that decides it is done, are in [contributing.md](https://github.com/phanindrasai27/evidence/blob/main/contributing.md). This repository's own open asks are the issues labelled [`good first issue`](https://github.com/phanindrasai27/vault-bookmarks/labels/good%20first%20issue), and `kind:` and `size:` on each one say what it is and how long it should take.
+
 ## Set up
 
 JDK 17 and Android SDK Platform 35 (`compileSdk 35`, `minSdk 26`). Gradle 8.10.2 comes from the
