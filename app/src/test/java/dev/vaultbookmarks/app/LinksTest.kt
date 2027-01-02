@@ -20,6 +20,23 @@ class LinksTest {
     }
 
     @Test
+    fun aLinkThatEndsInAParenthesisKeepsIt() {
+        // A shared Wikipedia link ends in a paren that belongs to the URL. Dropping it as
+        // punctuation makes a link that no longer resolves.
+        assertEquals(
+            "https://en.wikipedia.org/wiki/Bracket_(disambiguation)",
+            Links.findUrl("Bracket (disambiguation) https://en.wikipedia.org/wiki/Bracket_(disambiguation)")
+        )
+        assertEquals(
+            "https://en.wikipedia.org/wiki/Bracket_(disambiguation)",
+            Links.findUrl("see (https://en.wikipedia.org/wiki/Bracket_(disambiguation))")
+        )
+        // Punctuation that closes the sentence is still dropped.
+        assertEquals("https://example.com/a", Links.findUrl("see https://example.com/a)"))
+        assertEquals("https://example.com/a", Links.findUrl("see https://example.com/a."))
+    }
+
+    @Test
     fun readsTheHostWithoutWww() {
         assertEquals("instagram.com", Links.host("https://www.instagram.com/reel/abc/"))
         assertEquals("youtu.be", Links.host("https://youtu.be/abc"))

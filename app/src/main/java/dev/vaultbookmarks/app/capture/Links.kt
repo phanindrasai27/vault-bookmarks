@@ -12,7 +12,19 @@ object Links {
     fun findUrl(text: String?): String? {
         if (text.isNullOrBlank()) return null
         val raw = URL_PATTERN.find(text)?.value ?: return null
-        return raw.trimEnd('.', ',', ')', ']', '"', '\'', '>')
+        // A trailing bracket is punctuation unless the URL opened it itself. Wikipedia's
+        // /wiki/Bracket_(disambiguation) ends in a paren that belongs to the address, and
+        // trimming it turns a working link into one that resolves nowhere.
+        var url = raw
+        val closers = mapOf(')' to '(', ']' to '[')
+        while (url.isNotEmpty()) {
+            val last = url.last()
+            if (last !in ".,)]\"'>") break
+            val opener = closers[last]
+            if (opener != null && url.count { it == opener } >= url.count { it == last }) break
+            url = url.dropLast(1)
+        }
+        return url
     }
 
     fun isHttp(url: String): Boolean = url.startsWith("http://") || url.startsWith("https://")
