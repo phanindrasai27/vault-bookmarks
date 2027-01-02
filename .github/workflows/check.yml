@@ -27,12 +27,15 @@ jobs:
       - name: Render the screens
         run: ./gradlew --no-daemon :app:testDebugUnitTest --tests "dev.vaultbookmarks.app.ScreenshotTest"
       - name: Upload the renders
+        # When the build step fails, "Render the screens" is skipped and there is nothing here to
+        # upload. Failing again on that reports one cause as two failed steps, and the second one
+        # names a missing artifact rather than the real failure. A warning keeps the signal.
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: vault-bookmarks-screens
           path: /tmp/shots/*.png
-          if-no-files-found: error
+          if-no-files-found: warn
 
   report-pdf:
     # 22.04 because wkhtmltopdf, which the render script needs, has no installation candidate on 24.04.
