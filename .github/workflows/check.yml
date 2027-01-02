@@ -1,5 +1,13 @@
 name: Android build and unit tests
-on: [push, pull_request, workflow_dispatch]
+on:
+  # A pull request starts one run from `pull_request`. A push to a branch that has a pull request
+  # open used to start a second, identical run on the same commit, 20-25 seconds later; two cold
+  # Gradle builds at once is also twice the Maven Central traffic, and one of those runs died on a
+  # 429 from repo.maven.apache.org. Main still runs on merge.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
